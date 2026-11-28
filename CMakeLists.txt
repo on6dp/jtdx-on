@@ -250,6 +250,7 @@ set (wsjtx_CXXSRCS
   bandmodeswitcher.cpp
   jttypanel.cpp
   flexpanel.cpp
+  dxclusterwindow.cpp
   jttysettings.cpp
   mainwindow_jtty.cpp
   updatecheck.cpp

@@ -66,6 +66,7 @@ class UpdateCheck;
 class BandModeSwitcher;
 class JttyPanel;
 class FlexPanel;
+class DXClusterWindow;
 class JttyHeardList;
 class QListWidget;
 class QSlider;
@@ -720,6 +721,8 @@ private:
   bool m_stopAfterQso {false};  // JTDX-VU: 1 QSO pressed during Auto CQ - stop after this QSO
   bool m_cqRunQso {false}; // JTDX-VU: this QSO answers our CQ - only then does Non-stop continue
   JttyPanel *m_jttyPanel {nullptr};   // JTDX-VU JTTY
+  DXClusterWindow *m_dxCluster {nullptr};   // ON6DP DX cluster window
+  void dxClusterSpotClicked (QString const& call, qint64 frequency, QString const& mode);
   FlexPanel *m_flexPanel {nullptr};   // JTDX-VU FlexRadio VITA-49 panel
   QAction *m_actionJTTY {nullptr};
   QAction *m_actionFT2 {nullptr};

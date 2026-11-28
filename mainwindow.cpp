@@ -68,6 +68,7 @@
 #include "bandmodeswitcher.h"
 #include "jttypanel.h"
 #include "flexpanel.h"
+#include "dxclusterwindow.h"
 #include "jttysettings.h"
 #include <QSignalBlocker>
 #include <QVBoxLayout>
@@ -1237,6 +1238,33 @@ MainWindow::MainWindow(bool multiple, QSettings * settings, QSharedMemory *shdme
     ui->menuView->addAction (flexAction);
     connect (flexAction, &QAction::triggered, this, [this] {m_flexPanel->show (); m_flexPanel->raise (); m_flexPanel->activateWindow ();});
     if (m_settings->value ("FlexPanel/Visible", false).toBool ()) QTimer::singleShot (0, m_flexPanel, &QWidget::show);
+    // ON6DP: DX cluster window - spots received from the cluster chosen in
+    // Settings > Reporting; a click on a spot tunes the rig
+    m_dxCluster = new DXClusterWindow {m_settings
+        , [this] {return m_config.dxcluster_node ();}
+        , [this] {return m_config.dxcluster_login ().isEmpty () ? m_config.my_callsign () : m_config.dxcluster_login ();}
+        , [this] (qint64 f) {
+            // FT8 / FT4 / FT2 when f lies within 4 kHz above a working frequency of that mode
+            QString found;
+            Frequency best {0};
+            for (auto const& item : m_config.frequencies ()->frequency_list ())
+              {
+                if (item.mode_ != Modes::FT8 && item.mode_ != Modes::FT4 && item.mode_ != Modes::FT2) continue;
+                if (f >= 0 && Frequency (f) >= item.frequency_ && Frequency (f) - item.frequency_ < 4000u && item.frequency_ >= best)
+                  {
+                    best = item.frequency_;
+                    found = Modes::name (item.mode_);
+                  }
+              }
+            return found;
+          }
+        , this};
+    auto dxClusterAction = new QAction {tr ("DX Cluster..."), this};
+    dxClusterAction->setMenuRole (QAction::NoRole);
+    ui->menuView->addAction (dxClusterAction);
+    connect (dxClusterAction, &QAction::triggered, this, [this] {m_dxCluster->show (); m_dxCluster->raise (); m_dxCluster->activateWindow ();});
+    connect (m_dxCluster, &DXClusterWindow::spotClicked, this, &MainWindow::dxClusterSpotClicked);
+    QTimer::singleShot (0, m_dxCluster, [this] {m_dxCluster->restoreState ();});
     // JTDX-VU: choose which wanted filters show (they take room above the Rx
     // pane) - View > Wanted filters, or right-click a filter's label.  A
     // hidden filter with text in it still applies.
@@ -3111,6 +3139,7 @@ void MainWindow::subProcessError (QProcess * process, QProcess::ProcessError)
 void MainWindow::closeEvent(QCloseEvent * e)
 {
   m_valid = false;              // suppresses subprocess errors
+  if (m_dxCluster) m_dxCluster->saveState ();
   if (m_flexPanel) {
     m_settings->setValue ("FlexPanel/Visible", m_flexPanel->isVisible ());
     if (m_flexPanel->isVisible ()) m_settings->setValue ("FlexPanel/Geometry", m_flexPanel->saveGeometry ());
@@ -3164,6 +3193,16 @@ void MainWindow::on_pbSpotDXCall_clicked ()
     QString spotInfoText=ui->spotMsgLabel->text(); spotInfoText.remove(0,6);
     spotInfoText=spotInfoText.simplified();
 
+    QString const spotCmd=QString("DX %1 %2 %3").arg(QString::number(frequency,'f',1)).arg(m_hisCall).arg(spotInfoText).simplified();
+    // the DX cluster window is connected to this cluster: use its connection
+    // (a second login with the same callsign could throw the first one out)
+    if(m_dxCluster && m_dxCluster->sendCommand(spotCmd)) {
+      ui->pbSpotDXCall->setStyleSheet(QString("QPushButton {color: %1;background: %2;border-style: outset;border-width: 1px;border-color: %3;padding: 3px}").arg(Radio::convert_dark("#000000",m_useDarkStyle),Radio::convert_dark("#c4ffc4",m_useDarkStyle),Radio::convert_dark("#808080",m_useDarkStyle)));
+      ui->pbSpotDXCall->setText(tr("Spotted"));
+      m_spotDXsummit=true;
+      return;
+    }
+
     QTcpSocket sock;
     QByteArray rx;
     QObject::connect(&sock, &QTcpSocket::readyRead, [&sock,&rx] () { rx += sock.readAll(); });
@@ -3213,8 +3252,7 @@ void MainWindow::on_pbSpotDXCall_clicked ()
       } else if(!alive) {
         why=tr("The DX cluster %1 refused the login %2").arg(hostport).arg(login);
       } else {
-        QString cmd=QString("DX %1 %2 %3").arg(QString::number(frequency,'f',1)).arg(m_hisCall).arg(spotInfoText).simplified();
-        sock.write((cmd + "\r\n").toLatin1());
+        sock.write((spotCmd + "\r\n").toLatin1());
         sock.flush();
         waitCluster(3000, 1000, QStringList {});
         ok=true;
@@ -3230,6 +3268,63 @@ void MainWindow::on_pbSpotDXCall_clicked ()
       JTDXMessageBox::critical_message(0, "", "Critical", why);
     }
   }
+}
+
+// ON6DP: a spot was clicked in the DX cluster window
+void MainWindow::dxClusterSpotClicked (QString const& call, qint64 frequency, QString const& mode)
+{
+  if (frequency <= 0) return;
+  if (m_transmitting || g_iptt == 1 || m_tune) {
+    showStatusMessage (tr ("DX cluster: no frequency change while transmitting"), 5000);
+    return;
+  }
+  Frequency const f = Frequency (frequency);
+  if (mode == "FT8" || mode == "FT4" || mode == "FT2") {
+    // dial frequency: the working frequency of this mode just below the spot,
+    // the spot is then an audio offset; otherwise the spot itself is the dial
+    auto const wanted = Modes::value (mode);
+    Frequency dial {0};
+    for (auto const& item : m_config.frequencies ()->frequency_list ()) {
+      if (item.mode_ == wanted && f >= item.frequency_ && f - item.frequency_ < 4000u && item.frequency_ >= dial) dial = item.frequency_;
+    }
+    int const offset = dial ? int (f - dial) : 0;
+    if (!dial) dial = f;
+    auto tune = [this, dial, offset, call] {
+        if (m_transmitting || g_iptt == 1) return;
+        m_bandEdited = true;
+        band_changed (dial);
+        m_wideGraph->setRxBand (m_config.bands ()->find (dial));
+        if (m_config.transceiver_online ()) m_config.force_rig_mode (dial);
+        if (offset >= 200 && offset <= 3500 && ui->RxFreqSpinBox->isEnabled ()) ui->RxFreqSpinBox->setValue (offset);
+        ui->dxCallEntry->setText (call);
+      };
+    QAction * const action = mode == "FT8" ? ui->actionFT8 : mode == "FT4" ? ui->actionFT4 : m_actionFT2;
+    if (mode != m_mode && action && action->isEnabled ()) {
+      action->trigger ();
+      QTimer::singleShot (1500, this, tune);   // after the mode switch has re-tuned
+    }
+    else tune ();
+    showStatusMessage (tr ("DX cluster: %1 on %2 kHz, %3").arg (call).arg (dial / 1000., 0, 'f', 1).arg (mode), 8000);
+    return;
+  }
+  // CW, SSB, RTTY and the rest: JTDX has nothing to decode there, so only the
+  // rig is tuned, and Enable Tx goes off so that no FT8 tones are sent there
+  if (!m_config.transceiver_online ()) {
+    showStatusMessage (tr ("DX cluster: the rig is not connected"), 5000);
+    return;
+  }
+  enableTx_mode (false);
+  Transceiver::MODE rigMode {Transceiver::UNK};
+  if (mode == "CW") rigMode = Transceiver::CW;
+  else if (mode == "RTTY") rigMode = Transceiver::FSK;
+  else if (mode == "SSB") rigMode = (f < 10000000u && !(f >= 5000000u && f < 5500000u)) ? Transceiver::LSB : Transceiver::USB;
+  Q_EMIT m_config.transceiver_frequency (f);
+  if (rigMode != Transceiver::UNK) {
+    // after the frequency command, which carries JTDX's own data mode
+    QTimer::singleShot (400, this, [this, rigMode] {Q_EMIT m_config.transceiver_mode (rigMode);});
+  }
+  ui->dxCallEntry->setText (call);
+  showStatusMessage (tr ("DX cluster: rig on %1 kHz %2 for %3 - Enable Tx is off").arg (f / 1000., 0, 'f', 1).arg (mode).arg (call), 10000);
 }
 
 void MainWindow::msgBox(QString t) { msgBox0.setText(t); msgBox0.translate_buttons(); msgBox0.exec(); }

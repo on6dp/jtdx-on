@@ -5365,6 +5365,26 @@ Serveur UDP %2:%3</translation>
         <source>Watch Lag in the status bar: if it stays above 0.4, choose fewer decoding cycles.</source>
         <translation>Surveillez le Lag dans la barre d&apos;état : s&apos;il reste au-dessus de 0,4, choisissez moins de cycles de décodage.</translation>
     </message>
+    <message>
+        <source>DX Cluster...</source>
+        <translation>DXCluster...</translation>
+    </message>
+    <message>
+        <source>DX cluster: no frequency change while transmitting</source>
+        <translation>DXCluster : pas de changement de fréquence pendant l&apos;émission</translation>
+    </message>
+    <message>
+        <source>DX cluster: %1 on %2 kHz, %3</source>
+        <translation>DXCluster : %1 sur %2 kHz, %3</translation>
+    </message>
+    <message>
+        <source>DX cluster: the rig is not connected</source>
+        <translation>DXCluster : le TRX n&apos;est pas connecté</translation>
+    </message>
+    <message>
+        <source>DX cluster: rig on %1 kHz %2 for %3 - Enable Tx is off</source>
+        <translation>DXCluster : TRX sur %1 kHz %2 pour %3 - Enable Tx est coupé</translation>
+    </message>
 </context>
 <context>
     <name>Modes</name>
@@ -9028,6 +9048,93 @@ changements de carte son</translation>
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double clic sur une couleur pour l&apos;éditer.&lt;/p&gt;&lt;p&gt;Clic droit pour insérer ou supprimer des couleurs.&lt;/p&gt;&lt;p&gt;Les couleurs du haut représentent les signaux faibles&lt;/p&gt;&lt;p&gt;et les couleurs du bas représentent les signaux forts&lt;/p&gt;&lt;p&gt;. Vous pouvez avoir jusqu&apos;à 256 couleurs.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>DXClusterWindow</name>
+    <message>
+        <source>DX Cluster</source>
+        <translation>DXCluster</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>Connecter</translation>
+    </message>
+    <message>
+        <source>Disconnect</source>
+        <translation>Déconnecter</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Effacer</translation>
+    </message>
+    <message>
+        <source>Not connected</source>
+        <translation>Non connecté</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Autres</translation>
+    </message>
+    <message>
+        <source>Spots whose mode is not recognised, and other digital modes</source>
+        <translation>Spots dont le mode n&apos;est pas reconnu, et autres modes numériques</translation>
+    </message>
+    <message>
+        <source>UTC</source>
+        <translation>UTC</translation>
+    </message>
+    <message>
+        <source>Freq</source>
+        <translation>Fréq</translation>
+    </message>
+    <message>
+        <source>DX</source>
+        <translation>DX</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Mode</translation>
+    </message>
+    <message>
+        <source>Spotter</source>
+        <translation>Spotteur</translation>
+    </message>
+    <message>
+        <source>Comment</source>
+        <translation>Commentaire</translation>
+    </message>
+    <message>
+        <source>Click a spot to tune the rig to it. FT8 / FT4 / FT2 spots also switch the mode; on a CW, SSB or RTTY spot Enable Tx is switched off.</source>
+        <translation>Cliquez sur un spot pour y accorder le TRX. Les spots FT8 / FT4 / FT2 changent aussi le mode ; sur un spot CW, SSB ou RTTY, Enable Tx est coupé.</translation>
+    </message>
+    <message>
+        <source>Show:</source>
+        <translation>Afficher :</translation>
+    </message>
+    <message>
+        <source>Connected to %1, logging in...</source>
+        <translation>Connecté à %1, identification...</translation>
+    </message>
+    <message>
+        <source>Connection to %1 lost, next try in 30 s</source>
+        <translation>Connexion à %1 perdue, nouvel essai dans 30 s</translation>
+    </message>
+    <message>
+        <source>Connected to %1 as %2</source>
+        <translation>Connecté à %1 en tant que %2</translation>
+    </message>
+    <message>
+        <source>Can not connect to %1, next try in 30 s</source>
+        <translation>Connexion impossible à %1, nouvel essai dans 30 s</translation>
+    </message>
+    <message>
+        <source>Choose a DX cluster in the Reporting tab of the settings</source>
+        <translation>Choisissez un DXCluster dans l&apos;onglet Rapports des paramètres</translation>
+    </message>
+    <message>
+        <source>Connecting to %1...</source>
+        <translation>Connexion à %1...</translation>
     </message>
 </context>
 </TS>
