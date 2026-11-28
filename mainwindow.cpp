@@ -1506,7 +1506,7 @@ MainWindow::MainWindow(bool multiple, QSettings * settings, QSharedMemory *shdme
   ui->genStdMsgsPushButton->click ();
   ui->spotMsgLabel->setTextFormat(Qt::PlainText);
   m_mslastTX = m_jtdxtime->currentMSecsSinceEpoch2();
-  m_multInst=QApplication::applicationName ().length()>7; // "JTDX-VU" + " - <rig-name>"
+  m_multInst=QApplication::applicationName ().length()>7; // "JTDX-ON" + " - <rig-name>"
   foxgen_(); ui->actionLatvian->setEnabled(false); ui->actionDutch->setEnabled(false);//temporarily disable
 
 // make sure TX hash tables are filled in at first message transmission
@@ -8597,12 +8597,12 @@ void MainWindow::handle_transceiver_failure (QString const& reason)
       showStatusMessage (tr ("FlexRadio: no audio from the radio - stopped reconnecting"));
       QTimer::singleShot (0, this, [this] {
           JTDXMessageBox::warning_message (this, tr ("FlexRadio: no audio"),
-            tr ("JTDX-VU connects to the radio, but the radio's DAX audio never reaches this computer, "
+            tr ("JTDX-ON connects to the radio, but the radio's DAX audio never reaches this computer, "
                 "so it has stopped reconnecting.\n\n"
                 "The usual cause is a firewall blocking the radio's incoming audio:\n"
                 "- Windows: Windows Security > Firewall & network protection > Allow an app through firewall: "
-                "tick Private and Public for JTDX-VU (jtdx.exe).\n"
-                "- macOS: System Settings > Network > Firewall: allow incoming connections for JTDX-VU.\n"
+                "tick Private and Public for JTDX-ON (jtdx.exe).\n"
+                "- macOS: System Settings > Network > Firewall: allow incoming connections for JTDX-ON.\n"
                 "Over a VPN, the network at the radio's end can block it too.\n\n"
                 "Click the red ERR box beside the frequency to reconnect."));
         });
@@ -8889,7 +8889,7 @@ void MainWindow::pskSetLocal ()
   // qDebug() << "To PSKreporter: local station details";
   // JTDX-VU: one fixed name per version ("JTDX-VU v0.7.6"): no rig name,
   // "tci", rc suffix or build id, which PSK Reporter lists as separate programs
-  psk_Reporter->setLocalStation(m_config.my_callsign (), m_config.my_grid (), antenna_description, "JTDX-VU v" + QCoreApplication::applicationVersion ().section ('-', 0, 0));
+  psk_Reporter->setLocalStation(m_config.my_callsign (), m_config.my_grid (), antenna_description, "JTDX-ON v" + QCoreApplication::applicationVersion ().section ('-', 0, 0));
 }
 
 void MainWindow::transmitDisplay (bool transmitting)
@@ -9588,18 +9588,18 @@ QString MainWindow::profileName () const
 
 QString MainWindow::profileIni (QString const& name) const
 {
-  return QFileInfo {m_settings->fileName ()}.dir ().absoluteFilePath (name.isEmpty () ? "JTDX-VU.ini" : "JTDX-VU - " + name + ".ini");
+  return QFileInfo {m_settings->fileName ()}.dir ().absoluteFilePath (name.isEmpty () ? "JTDX-ON.ini" : "JTDX-ON - " + name + ".ini");
 }
 
 QString MainWindow::profileData (QString const& name) const
 {
-  return QDir {m_dataDir.absoluteFilePath ("..")}.absoluteFilePath (name.isEmpty () ? "JTDX-VU" : "JTDX-VU - " + name);
+  return QDir {m_dataDir.absoluteFilePath ("..")}.absoluteFilePath (name.isEmpty () ? "JTDX-ON" : "JTDX-ON - " + name);
 }
 
 QStringList MainWindow::profileNames () const
 {
   QStringList names;
-  for (auto const& f : QFileInfo {m_settings->fileName ()}.dir ().entryList ({"JTDX-VU - *.ini"}, QDir::Files, QDir::Name))
+  for (auto const& f : QFileInfo {m_settings->fileName ()}.dir ().entryList ({"JTDX-ON - *.ini"}, QDir::Files, QDir::Name))
     {
       auto n = f.mid (10); n.chop (4);
       if (n != "test") names << n;

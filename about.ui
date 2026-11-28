@@ -20,7 +20,7 @@
    </sizepolicy>
   </property>
   <property name="windowTitle">
-   <string>About JTDX-VU</string>
+   <string>About JTDX-ON</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>

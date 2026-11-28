@@ -6990,7 +6990,7 @@ void Configuration::impl::on_LotW_CSV_fetch_push_button_clicked ()
     }
   if (!lotw_network_manager_) lotw_network_manager_ = new QNetworkAccessManager {this};
   QNetworkRequest request {url};
-  request.setHeader (QNetworkRequest::UserAgentHeader, "JTDX-VU");
+  request.setHeader (QNetworkRequest::UserAgentHeader, "JTDX-ON");
   request.setAttribute (QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::NoLessSafeRedirectPolicy);
   lotw_reply_ = lotw_network_manager_->get (request);
   connect (lotw_reply_, &QNetworkReply::finished, this, [this, reply = lotw_reply_] {on_lotw_reply (reply);});

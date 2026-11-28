@@ -562,7 +562,7 @@ bool FlexTransceiver::bind_to_gui_client ()
           if (!im.hasMatch () || it.key () == handle_) continue;
           auto const pm = prx.match (it.value ());
           QString const p = pm.hasMatch () ? pm.captured (1) : QString {};
-          if (!handle || (p == "JTDX-VU" && program != "JTDX-VU")) {handle = it.key (); id = im.captured (1); program = p;}
+          if (!handle || (p == "JTDX-ON" && program != "JTDX-ON")) {handle = it.key (); id = im.captured (1); program = p;}
         }
       if (handle) break;
       wait_ms (200);
@@ -599,7 +599,7 @@ void FlexTransceiver::drop_stale_session ()
   last_handle = handle_;
   last_host = host_;
   if (!old || old == handle_ || !same_radio) return;
-  QRegularExpression const con {"\\|client 0x([0-9A-Fa-f]+) connected .*\\bprogram=JTDX-VU\\b"};
+  QRegularExpression const con {"\\|client 0x([0-9A-Fa-f]+) connected .*\\bprogram=JTDX-ON\\b"};
   QRegularExpression const dis {"\\|client 0x([0-9A-Fa-f]+) disconnected"};
   QElapsedTimer t; t.start ();
   bool held = false;
@@ -669,7 +669,7 @@ bool FlexTransceiver::start_session ()
           client_id_.clear ();
         }
     }
-  send ("client program JTDX-VU");
+  send ("client program JTDX-ON");
   send ("sub slice all");
   send ("sub tx all");
   send ("sub radio all");

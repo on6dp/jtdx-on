@@ -47,7 +47,7 @@
 namespace
 {
   char const * const adif_file_name = "clublog_log.adi";
-  char const * const keychain_service = "JTDX-VU";
+  char const * const keychain_service = "JTDX-ON";
   char const * const clublog_password_account = "clublog-app-password";
   char const * const telegram_token_account = "telegram-bot-token";
   int const stale_hours = 24;
@@ -228,7 +228,7 @@ void ClubLog::refresh ()
     }
   QNetworkRequest request {QUrl {"https://clublog.org/getadif.php"}};
   request.setHeader (QNetworkRequest::ContentTypeHeader, "application/x-www-form-urlencoded");
-  request.setHeader (QNetworkRequest::UserAgentHeader, "JTDX-VU");
+  request.setHeader (QNetworkRequest::UserAgentHeader, "JTDX-ON");
   request.setAttribute (QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::NoLessSafeRedirectPolicy);
   QUrlQuery form;
   form.addQueryItem ("email", email_);
@@ -268,7 +268,7 @@ void ClubLog::on_adif_reply (QNetworkReply * reply)
   start = start < 0 ? 0 : start + 5;
   QByteArray out;
   out.reserve (body.size () + body.size () / 50);
-  out += "JTDX-VU Club Log export " + QDateTime::currentDateTimeUtc ().toString (Qt::ISODate).toUtf8 () + "\n<EOH>\n";
+  out += "JTDX-ON Club Log export " + QDateTime::currentDateTimeUtc ().toString (Qt::ISODate).toUtf8 () + "\n<EOH>\n";
   int count = 0;
   for (int end; (end = upper.indexOf ("<EOR>", start)) >= 0; start = end + 5)
     {

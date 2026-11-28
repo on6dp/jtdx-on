@@ -28,8 +28,8 @@
 
 namespace
 {
-  char const * const latest_release_api = "https://api.github.com/repos/vu2cpl/jtdx-vu/releases/latest";
-  char const * const releases_page = "https://github.com/vu2cpl/jtdx-vu/releases/latest";
+  char const * const latest_release_api = "https://api.github.com/repos/on6dp/jtdx-vu/releases/latest";
+  char const * const releases_page = "https://github.com/on6dp/jtdx-vu/releases/latest";
   int const timeout_ms = 10 * 1000;
   int const first_look_ms = 10 * 1000;           // the automatic look after start
   int const look_interval_ms = 3600 * 1000;      // then one every hour while running
@@ -182,7 +182,7 @@ void UpdateCheck::start (bool manual)
   started_ = started_.addMSecs (-started_.time ().msec ());
   QNetworkRequest request {QUrl {latest_release_api}};
   request.setRawHeader ("Accept", "application/vnd.github+json");
-  request.setHeader (QNetworkRequest::UserAgentHeader, QString {"JTDX-VU/" + jtdxvu_version ()});
+  request.setHeader (QNetworkRequest::UserAgentHeader, QString {"JTDX-ON/" + jtdxvu_version ()});
   request.setAttribute (QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::NoLessSafeRedirectPolicy);
   auto * reply = network_manager_->get (request);
   reply_ = reply;
@@ -253,7 +253,7 @@ void UpdateCheck::on_reply (QNetworkReply * reply)
     }
   else if (manual_)
     {
-      show_message (tr ("You're up to date (JTDX-VU %1)").arg (current), false);
+      show_message (tr ("You're up to date (JTDX-ON %1)").arg (current), false);
     }
 }
 
@@ -272,7 +272,7 @@ void UpdateCheck::show_message (QString const& text, bool warning)
 {
   if (dialog_) dialog_->close ();
   auto * box = new QMessageBox {warning ? QMessageBox::Warning : QMessageBox::Information,
-                                tr ("JTDX-VU Update"), text, QMessageBox::Ok, window_};
+                                tr ("JTDX-ON Update"), text, QMessageBox::Ok, window_};
   box->setObjectName ("jtdxvuUpdateMessage");
   box->setAttribute (Qt::WA_DeleteOnClose);
   box->setWindowModality (Qt::NonModal);   // a message box is modal by default
@@ -289,11 +289,11 @@ void UpdateCheck::show_update (QString const& tag, QString const& name, QString 
 
   auto * dialog = new QDialog {window_};
   dialog->setObjectName ("jtdxvuUpdateDialog");
-  dialog->setWindowTitle (tr ("JTDX-VU Update"));
+  dialog->setWindowTitle (tr ("JTDX-ON Update"));
   dialog->setAttribute (Qt::WA_DeleteOnClose);
   auto * layout = new QVBoxLayout {dialog};
 
-  auto * heading = new QLabel {tr ("JTDX-VU %1 is available — you have %2.").arg (latest, current_version ())};
+  auto * heading = new QLabel {tr ("JTDX-ON %1 is available — you have %2.").arg (latest, current_version ())};
   heading->setObjectName ("heading");
   heading->setTextFormat (Qt::PlainText);
   auto font = heading->font ();
@@ -302,7 +302,7 @@ void UpdateCheck::show_update (QString const& tag, QString const& name, QString 
   layout->addWidget (heading);
   // the release title, when it says more than "JTDX-VU v0.7.3"
   auto rest = name;
-  rest.remove ("JTDX-VU", Qt::CaseInsensitive);
+  rest.remove ("JTDX-ON", Qt::CaseInsensitive);
   rest.remove (tag);
   rest.remove (latest);
   if (rest.contains (QRegularExpression {"\\w"}))

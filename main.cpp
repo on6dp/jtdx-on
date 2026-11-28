@@ -73,8 +73,8 @@ namespace
 
   void migrate_legacy_jtdx_state (QDir const& config_path, QString const& settings_file)
   {
-    auto name = QCoreApplication::applicationName ();          // "JTDX-VU[ - rig]"
-    if (QFile::exists (settings_file) || !name.startsWith ("JTDX-VU")) return;
+    auto name = QCoreApplication::applicationName ();          // "JTDX-ON[ - rig]"
+    if (QFile::exists (settings_file) || !name.startsWith ("JTDX-ON")) return;
     auto legacy_name = QString {name}.replace (0, 7, "JTDX");   // "JTDX[ - rig]"
     auto legacy_ini = config_path.absoluteFilePath (legacy_name + ".ini");
     if (!QFile::exists (legacy_ini)) return;
@@ -158,7 +158,7 @@ int main(int argc, char *argv[])
                                    // that GUI has correct l18n
 
       // Override programs executable basename as application name.
-      a.setApplicationName ("JTDX-VU");
+      a.setApplicationName ("JTDX-ON");
       a.setApplicationVersion (jtdxvu_version ());
   if (version().replace("_32A","").indexOf("_") > 1) {
     #include <QDate>

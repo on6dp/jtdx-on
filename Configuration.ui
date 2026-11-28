@@ -683,7 +683,7 @@ quiet period when decoding is done.</string>
           <item row="5" column="0">
            <widget class="QCheckBox" name="check_for_updates_check_box">
             <property name="toolTip">
-             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Once a day - about 10 s after start, or later while JTDX-VU stays open - ask GitHub (api.github.com) whether a newer JTDX-VU release is out, and if so show its release notes with a Download button that opens the release page. Nothing is downloaded or installed, and nothing is shown when there is no new release, or no connection (then it tries again an hour later).&lt;/p&gt;&lt;p&gt;Help &amp;gt; Check for Updates... checks at any time.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Once a day - about 10 s after start, or later while JTDX-ON stays open - ask GitHub (api.github.com) whether a newer JTDX-ON release is out, and if so show its release notes with a Download button that opens the release page. Nothing is downloaded or installed, and nothing is shown when there is no new release, or no connection (then it tries again an hour later).&lt;/p&gt;&lt;p&gt;Help &amp;gt; Check for Updates... checks at any time.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
             </property>
             <property name="text">
              <string>Check for updates automatically</string>
@@ -3397,8 +3397,8 @@ for assessing propagation and system performance.</string>
                <item row="2" column="1">
                 <widget class="QDoubleSpinBox" name="rig_report_offset_spin_box">
                  <property name="toolTip">
-                  <string>JTDX-VU: taken off a frequency the rig REPORTS when that reading is in no amateur band
-but the corrected one is; never added to what JTDX-VU sets, and readings already in a band
+                  <string>JTDX-ON: taken off a frequency the rig REPORTS when that reading is in no amateur band
+but the corrected one is; never added to what JTDX-ON sets, and readings already in a band
 (HF on the same server) are left alone. Example: SDR-Control for Icom on QO-100 with a 2371.5 MHz
 transverter offset reports 12861.040 MHz for 10489.540 - enter 2371.5 here.</string>
                  </property>
@@ -3435,9 +3435,9 @@ transverter offset reports 12861.040 MHz for 10489.540 - enter 2371.5 here.</str
                <item row="3" column="1">
                 <widget class="QDoubleSpinBox" name="qo100_rig_spin_box">
                  <property name="toolTip">
-                  <string>JTDX-VU: QO-100 through a transverter. The frequency the RIG itself is set to for the
+                  <string>JTDX-ON: QO-100 through a transverter. The frequency the RIG itself is set to for the
 QO-100 FT8 channel (10489.540 down / 2400.040 up) - e.g. 28.540 with SDR-Control's offsets
-(RX 10461, TX 2371.5). JTDX-VU then sends the rig this IF instead of 10489.540, and shows a
+(RX 10461, TX 2371.5). JTDX-ON then sends the rig this IF instead of 10489.540, and shows a
 readback of the uplink (2400.040) or of the IF as 10489.540. 0 = off (rig takes 10489.540).</string>
                  </property>
                  <property name="alignment">

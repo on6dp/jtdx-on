@@ -1,6 +1,6 @@
 [Desktop Entry]
 Version=1.0
-Name=JTDX-VU
+Name=JTDX-ON
 Comment=JTDX-VU for VUCG - weak-signal digital modes (JTDX based)
 Exec=jtdx
 Icon=jtdx_icon

@@ -128,7 +128,7 @@ FlexPanel::FlexPanel (QSettings * settings, std::function<QString (qint64)> band
   A->setContentsMargins (6, 2, 6, 2); A->setSpacing (1);
   cb_localmute_ = new QCheckBox {tr ("Mute front speaker")};
   cb_localmute_->setToolTip (tr ("Mutes the speaker in the radio's front panel (M series only).\n"
-                                 "Line-out, headphones and the DAX audio JTDX-VU decodes are unaffected."));
+                                 "Line-out, headphones and the DAX audio JTDX-ON decodes are unaffected."));
   A->addWidget (cb_localmute_);
   l_model_ = new QLabel;
   A->addWidget (l_model_);
