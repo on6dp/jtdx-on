@@ -262,6 +262,7 @@ private slots:
   void on_actionFT8SensMin_toggled(bool checked);
   void on_actionlowFT8thresholds_toggled(bool checked);
   void on_actionFT8subpass_toggled(bool checked);
+  void on_actionMaxRxSensitivity_triggered();   // ON6DP
   void on_actionFT8EarlyStart_toggled(bool checked);
   void on_actionFT8WidebandDXCallSearch_toggled(bool checked);
   void on_actionBypass_text_filters_on_RX_frequency_toggled(bool checked);

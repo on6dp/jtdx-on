@@ -771,7 +771,7 @@
               <item>
                <widget class="QLabel" name="spotMsgLabel">
                 <property name="toolTip">
-                 <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DXSummit spot information field preview.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                 <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DX cluster spot information field preview.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
                 </property>
                 <property name="text">
                  <string>info:</string>
@@ -786,7 +786,7 @@
                 <item>
                  <widget class="QLabel" name="spotEditLabel">
                   <property name="toolTip">
-                   <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DXSummit spot line edit: mode in the information field being spotted automatically, user can add own text message in the information field. Available macros: #D is for distance, #G is for &quot;Grid1&lt;&gt;Grid2&quot;, #R is for report value. Information field preview is available.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                   <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DX cluster spot line edit: mode in the information field being spotted automatically, user can add own text message in the information field. Available macros: #D is for distance, #G is for &quot;Grid1&lt;&gt;Grid2&quot;, #R is for report value. Information field preview is available.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
                   </property>
                   <property name="text">
                    <string>edit</string>
@@ -796,7 +796,7 @@
                 <item>
                  <widget class="QLineEdit" name="spotLineEdit">
                   <property name="toolTip">
-                   <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DXSummit spot line edit: mode in the information field being spotted automatically, user can add own text message in the information field. Available macros: #D is for distance, #G is for &quot;Grid1&lt;&gt;Grid2&quot;, #R is for report value. Information field preview is available.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                   <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DX cluster spot line edit: mode in the information field being spotted automatically, user can add own text message in the information field. Available macros: #D is for distance, #G is for &quot;Grid1&lt;&gt;Grid2&quot;, #R is for report value. Information field preview is available.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
                   </property>
                  </widget>
                 </item>
@@ -1078,7 +1078,7 @@
                   </sizepolicy>
                  </property>
                  <property name="toolTip">
-                  <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Click by left mouse's button to spot DX call to dxsummit.fi (spotting shall be enabled in Reporting tab of the settings). Click by right mouse's button to add callsign to the 'Hide messages from callsigns' filter.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                  <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Click by left mouse's button to spot DX call to the chosen DX cluster (spotting shall be enabled in Reporting tab of the settings). Click by right mouse's button to add callsign to the 'Hide messages from callsigns' filter.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
                  </property>
                  <property name="text">
                   <string>DX Call</string>
@@ -4712,6 +4712,8 @@ list. The list can be maintained in Settings (F2).</string>
      <addaction name="actionFT4medium"/>
      <addaction name="actionFT4deep"/>
     </widget>
+    <addaction name="actionMaxRxSensitivity"/>
+    <addaction name="separator"/>
     <addaction name="actionInclude_averaging"/>
     <addaction name="actionInclude_correlation"/>
     <addaction name="separator"/>
@@ -5735,6 +5737,14 @@ list. The list can be maintained in Settings (F2).</string>
    </property>
    <property name="text">
     <string>minimum</string>
+   </property>
+  </action>
+  <action name="actionMaxRxSensitivity">
+   <property name="text">
+    <string>Maximum RX sensitivity</string>
+   </property>
+   <property name="toolTip">
+    <string>Set every decoder option to its most sensitive value: 3 decoding cycles, subpass, high QSO RX frequency sensitivity, deepest decoding, Hint, automatic threads. Watch Lag: if it stays above 0.4 choose lighter settings.</string>
    </property>
   </action>
   <action name="actionFT8EarlyStart">

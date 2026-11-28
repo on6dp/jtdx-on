@@ -778,6 +778,8 @@ private:
   bool tx_QSY_allowed_;
   bool spot_to_psk_reporter_;
   bool spot_to_dxsummit_;
+  QString dxcluster_node_;
+  QString dxcluster_login_;
   bool prevent_spotting_false_;
   bool filterUDP_;
   bool send_to_eqsl_;
@@ -1046,6 +1048,8 @@ bool Configuration::spot_to_psk_reporter () const
   return is_transceiver_online () && m_->spot_to_psk_reporter_;
 }
 bool Configuration::spot_to_dxsummit () const {return m_->spot_to_dxsummit_;}
+QString Configuration::dxcluster_node () const {return m_->dxcluster_node_;}
+QString Configuration::dxcluster_login () const {return m_->dxcluster_login_;}
 bool Configuration::prevent_spotting_false () const {return m_->prevent_spotting_false_;}
 bool Configuration::filterUDP () const {return m_->filterUDP_;}
 bool Configuration::monitor_off_at_startup () const {return m_->monitor_off_at_startup_;}
@@ -2178,6 +2182,10 @@ Radio::convert_dark("#fafbfe",useDarkStyle_),Radio::convert_dark("#dcdef1",useDa
   ui_->tx_QSY_check_box->setChecked (tx_QSY_allowed_);
   ui_->psk_reporter_check_box->setChecked (spot_to_psk_reporter_);
   ui_->dxsummit_check_box->setChecked (spot_to_dxsummit_);
+  // ON6DP: DX cluster choice; a node typed by the user is kept in the list
+  if (!dxcluster_node_.isEmpty () && ui_->dxcluster_combo_box->findText (dxcluster_node_) < 0) ui_->dxcluster_combo_box->addItem (dxcluster_node_);
+  if (!dxcluster_node_.isEmpty ()) ui_->dxcluster_combo_box->setCurrentText (dxcluster_node_);
+  ui_->dxcluster_login_edit->setText (dxcluster_login_);
   ui_->preventFalseUDP_check_box->setChecked (prevent_spotting_false_);
   ui_->filterUDP_check_box->setChecked (filterUDP_);
   ui_->eqsluser_edit->setText (eqsl_username_);
@@ -2589,7 +2597,10 @@ void Configuration::impl::read_settings ()
   if (lotw_users_url_.trimmed ().isEmpty ()) lotw_users_url_ = "https://lotw.arrl.org/lotw-user-activity.csv";
   lotw_days_since_upload_ = qBound (1, settings_->value ("LotWDaysSinceLastUpload", 365).toInt (), 9999);
   spot_to_psk_reporter_ = settings_->value ("PSKReporter", false).toBool ();
-  spot_to_dxsummit_ = settings_->value ("AllowSpotsDXSummit", false).toBool ();
+  // ON6DP: the DXSummit web form is replaced by a spot sent to a DX cluster (telnet)
+  spot_to_dxsummit_ = settings_->value ("AllowSpotsDXCluster", false).toBool ();
+  dxcluster_node_ = settings_->value ("DXClusterNode", "").toString ().trimmed ();
+  dxcluster_login_ = settings_->value ("DXClusterLogin", "").toString ().trimmed ().toUpper ();
   prevent_spotting_false_ = settings_->value ("preventFalseUDPspots", true).toBool ();
 
   if(settings_->value ("ApplyFiltersToUDPmessages").toString()=="false" || settings_->value ("ApplyFiltersToUDPmessages").toString()=="true")
@@ -2942,7 +2953,9 @@ void Configuration::impl::write_settings ()
   settings_->setValue ("LotWUsersURL", lotw_users_url_);
   settings_->setValue ("LotWDaysSinceLastUpload", lotw_days_since_upload_);
   settings_->setValue ("PSKReporter", spot_to_psk_reporter_);
-  settings_->setValue ("AllowSpotsDXSummit", spot_to_dxsummit_);
+  settings_->setValue ("AllowSpotsDXCluster", spot_to_dxsummit_);
+  settings_->setValue ("DXClusterNode", dxcluster_node_);
+  settings_->setValue ("DXClusterLogin", dxcluster_login_);
   settings_->setValue ("preventFalseUDPspots", prevent_spotting_false_);
   settings_->setValue ("ApplyFiltersToUDPmessages", filterUDP_);
   settings_->setValue ("EQSLSend", send_to_eqsl_);
@@ -3635,6 +3648,8 @@ void Configuration::impl::accept ()
   callsigns_ = ui_->callsigns_line_edit->text ();
   spot_to_psk_reporter_ = ui_->psk_reporter_check_box->isChecked ();
   spot_to_dxsummit_ = ui_->dxsummit_check_box->isChecked ();
+  dxcluster_node_ = ui_->dxcluster_combo_box->currentText ().trimmed ();
+  dxcluster_login_ = ui_->dxcluster_login_edit->text ().trimmed ().toUpper ();
   prevent_spotting_false_ = ui_->preventFalseUDP_check_box->isChecked ();
   filterUDP_ =  ui_->filterUDP_check_box->isChecked ();
   if(!ui_->eqsluser_edit->text ().isEmpty () && !ui_->eqslpasswd_edit->text ().isEmpty () && !ui_->eqslnick_edit->text ().isEmpty ()) send_to_eqsl_ = ui_->eqsl_check_box->isChecked ();

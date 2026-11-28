@@ -2984,8 +2984,77 @@ for assessing propagation and system performance.</string>
             </item>
             <item row="1" column="4">
              <widget class="QCheckBox" name="dxsummit_check_box">
+              <property name="toolTip">
+               <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The DX Call button of the main window sends a spot to the DX cluster chosen below.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+              </property>
               <property name="text">
-               <string>Enable DXSummit Spotting </string>
+               <string>Enable DX Cluster Spotting</string>
+              </property>
+             </widget>
+            </item>
+            <item row="2" column="4">
+             <widget class="QComboBox" name="dxcluster_combo_box">
+              <property name="toolTip">
+               <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DX cluster that receives your spots. Choose one from the list or type your own as: NAME host:port (or just host:port).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+              </property>
+              <property name="editable">
+               <bool>true</bool>
+              </property>
+              <property name="insertPolicy">
+               <enum>QComboBox::NoInsert</enum>
+              </property>
+              <item>
+               <property name="text">
+                <string notr="true">OP0P op0p.be:8000</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">VE7CC-1 dxc.ve7cc.net:23</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">W3LPL w3lpl.net:7373</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">NC7J dxc.nc7j.com:7373</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">K1TTT k1ttt.net:7373</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">GB7MBC gb7mbc.spoo.org:8000</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">DXFUN dxfun.com:8000</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">AE5E dxspots.com:23</string>
+               </property>
+              </item>
+             </widget>
+            </item>
+            <item row="3" column="4">
+             <widget class="QLineEdit" name="dxcluster_login_edit">
+              <property name="toolTip">
+               <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Callsign used to log in to the DX cluster. Leave empty to use your callsign. Use another SSID (for example -7) if you are already connected to this cluster with another program.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+              </property>
+              <property name="maxLength">
+               <number>12</number>
+              </property>
+              <property name="placeholderText">
+               <string>Cluster login (empty = my callsign)</string>
               </property>
              </widget>
             </item>

@@ -3048,8 +3048,8 @@ Erreur : %2 - %3</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="788"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DXSummit spot information field preview.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DXSummit spot information field preview.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DX cluster spot information field preview.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DX cluster spot information field preview.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="791"/>
@@ -3059,8 +3059,8 @@ Erreur : %2 - %3</translation>
     <message>
         <location filename="../mainwindow.ui" line="803"/>
         <location filename="../mainwindow.ui" line="813"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DXSummit spot line edit: mode in the information field being spotted automatically, user can add own text message in the information field. Available macros: #D is for distance, #G is for &quot;Grid1&lt;&gt;Grid2&quot;, #R is for report value. Information field preview is available.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DXSummit spot line edit : mode dans le champ d&apos;information étant repéré automatiquement, l&apos;utilisateur peut ajouter son propre message texte dans le champ d&apos;information. Macros disponibles : #D est pour la distance, #G est pour &quot;Grid1&lt;&gt;Grid2&quot;, #R est pour la valeur du rapport. L&apos;aperçu du champ d&apos;information est disponible.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DX cluster spot line edit: mode in the information field being spotted automatically, user can add own text message in the information field. Available macros: #D is for distance, #G is for &quot;Grid1&lt;&gt;Grid2&quot;, #R is for report value. Information field preview is available.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DX cluster spot line edit : mode dans le champ d&apos;information étant repéré automatiquement, l&apos;utilisateur peut ajouter son propre message texte dans le champ d&apos;information. Macros disponibles : #D est pour la distance, #G est pour &quot;Grid1&lt;&gt;Grid2&quot;, #R est pour la valeur du rapport. L&apos;aperçu du champ d&apos;information est disponible.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="806"/>
@@ -3115,8 +3115,8 @@ Erreur : %2 - %3</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1095"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Click by left mouse&apos;s button to spot DX call to dxsummit.fi (spotting shall be enabled in Reporting tab of the settings). Click by right mouse&apos;s button to add callsign to the &apos;Hide messages from callsigns&apos; filter.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Cliquez avec le bouton gauche de la souris pour envoyer ce contact à dxsummit.fi (Cette fonction doit être activé dans l&apos;onglet &quot;Report&quot; des paramètres). &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Click by left mouse&apos;s button to spot DX call to the chosen DX cluster (spotting shall be enabled in Reporting tab of the settings). Click by right mouse&apos;s button to add callsign to the &apos;Hide messages from callsigns&apos; filter.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Cliquez avec le bouton gauche de la souris pour envoyer ce contact au DXCluster choisi (cette fonction doit être activée dans l&apos;onglet &quot;Report&quot; des paramètres). &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1098"/>
@@ -4889,8 +4889,8 @@ ou sélectionnez une macro prédéfinie dans la liste déroulante.
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="2804"/>
-        <source>Can not establish/complete connection to dxsummit server</source>
-        <translation>Impossible d&apos;établir/compléter la connexion au serveur dxsummit</translation>
+        <source>Can not connect to the DX cluster %1</source>
+        <translation>Connexion impossible au DXCluster %1</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="2826"/>
@@ -5332,6 +5332,38 @@ Serveur UDP %2:%3</translation>
         <location filename="../mainwindow.cpp" line="8021"/>
         <source>WD %1m</source>
         <translation>WD %1m</translation>
+    </message>
+    <message>
+        <source>No DX cluster is chosen: see the Reporting tab of the settings</source>
+        <translation>Aucun DXCluster choisi : voir l&apos;onglet Rapports des paramètres</translation>
+    </message>
+    <message>
+        <source>The DX cluster %1 closed the connection</source>
+        <translation>Le DXCluster %1 a fermé la connexion</translation>
+    </message>
+    <message>
+        <source>The DX cluster %1 asks for a password: spotting from JTDX is not possible there</source>
+        <translation>Le DXCluster %1 demande un mot de passe : l&apos;envoi de spots depuis JTDX n&apos;y est pas possible</translation>
+    </message>
+    <message>
+        <source>The DX cluster %1 refused the login %2</source>
+        <translation>Le DXCluster %1 a refusé le login %2</translation>
+    </message>
+    <message>
+        <source>Maximum RX sensitivity</source>
+        <translation>Sensibilité RX maximale</translation>
+    </message>
+    <message>
+        <source>Set every decoder option to its most sensitive value: 3 decoding cycles, subpass, high QSO RX frequency sensitivity, deepest decoding, Hint, automatic threads. Watch Lag: if it stays above 0.4 choose lighter settings.</source>
+        <translation>Règle toutes les options du décodeur sur leur valeur la plus sensible : 3 cycles de décodage, subpass, sensibilité haute sur la fréquence RX du QSO, décodage le plus profond, Hint, threads automatiques. Surveillez le Lag : s&apos;il reste au-dessus de 0,4, choisissez des réglages plus légers.</translation>
+    </message>
+    <message>
+        <source>Decoder set to maximum RX sensitivity</source>
+        <translation>Décodeur réglé sur la sensibilité RX maximale</translation>
+    </message>
+    <message>
+        <source>Watch Lag in the status bar: if it stays above 0.4, choose fewer decoding cycles.</source>
+        <translation>Surveillez le Lag dans la barre d&apos;état : s&apos;il reste au-dessus de 0,4, choisissez moins de cycles de décodage.</translation>
     </message>
 </context>
 <context>
@@ -7530,8 +7562,8 @@ pour évaluer la propagation et les performances des systèmes.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2878"/>
-        <source>Enable DXSummit Spotting </source>
-        <translation>Activer l&apos;envoi sur DXSummit </translation>
+        <source>Enable DX Cluster Spotting</source>
+        <translation>Activer l&apos;envoi au DXCluster</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2885"/>
@@ -8929,6 +8961,22 @@ soundcard changes</source>
         <translation>Rejeter ou appliquer les changements de configuration, notamment
 la réinitialisation de l&apos;interface radio et l&apos;application de toute
 changements de carte son</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The DX Call button of the main window sends a spot to the DX cluster chosen below.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Le bouton DX Call de la fenêtre principale envoie un spot au DXCluster choisi ci-dessous.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DX cluster that receives your spots. Choose one from the list or type your own as: NAME host:port (or just host:port).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DXCluster qui reçoit vos spots. Choisissez-en un dans la liste ou saisissez le vôtre sous la forme : NOM hôte:port (ou simplement hôte:port).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Callsign used to log in to the DX cluster. Leave empty to use your callsign. Use another SSID (for example -7) if you are already connected to this cluster with another program.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Indicatif utilisé pour se connecter au DXCluster. Laissez vide pour utiliser votre indicatif. Utilisez un autre SSID (par exemple -7) si vous êtes déjà connecté à ce cluster avec un autre programme.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Cluster login (empty = my callsign)</source>
+        <translation>Login cluster (vide = mon indicatif)</translation>
     </message>
 </context>
 <context>

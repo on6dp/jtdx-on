@@ -22,6 +22,9 @@
 #include <QNetworkReply>
 #include <QUrl>
 #include <QUrlQuery>
+#include <QTcpSocket>
+#include <QElapsedTimer>
+#include <QEventLoop>
 #include <QStandardPaths>
 #include <QDir>
 #include <QDebug>
@@ -1757,7 +1760,7 @@ void MainWindow::readSettings()
   ui->actionMyCallRXFwindow->setChecked(m_settings->value("ShowMyCallMessagesRxWindow",true).toBool());
   ui->actionWantedCallRXFwindow->setChecked(m_settings->value("ShowWantedCallMessagesRxWindow",true).toBool());
 
-  m_ft8Sensitivity=m_settings->value("FT8Sensitivity",1).toInt();
+  m_ft8Sensitivity=m_settings->value("FT8Sensitivity",2).toInt();
   if(!(m_ft8Sensitivity>=0 && m_ft8Sensitivity<=2)) m_ft8Sensitivity=0;
   if(m_ft8Sensitivity==0) ui->actionFT8SensMin->setChecked(true);
   else if(m_ft8Sensitivity==1) ui->actionlowFT8thresholds->setChecked(true);
@@ -1792,17 +1795,17 @@ void MainWindow::readSettings()
   if(nDTcenter>-201 && nDTcenter<251) ui->DTCenterSpinBox->setValue(static_cast<double>(nDTcenter/100.));
   else ui->DTCenterSpinBox->setValue(0.0);
 
-  m_nFT8Cycles=m_settings->value("NFT8Cycles",1).toInt(); if(!(m_nFT8Cycles>=1 && m_nFT8Cycles<=3)) m_nFT8Cycles=1;
+  m_nFT8Cycles=m_settings->value("NFT8Cycles",3).toInt(); if(!(m_nFT8Cycles>=1 && m_nFT8Cycles<=3)) m_nFT8Cycles=1;
   if(m_nFT8Cycles==1) ui->actionDecFT8cycles1->setChecked(true);
   else if(m_nFT8Cycles==2) ui->actionDecFT8cycles2->setChecked(true);
   else if(m_nFT8Cycles==3) ui->actionDecFT8cycles3->setChecked(true);
 
-  m_nFT8SWLCycles=m_settings->value("NFT8SWLCycles",1).toInt(); if(!(m_nFT8SWLCycles>=1 && m_nFT8SWLCycles<=3)) m_nFT8SWLCycles=1;
+  m_nFT8SWLCycles=m_settings->value("NFT8SWLCycles",3).toInt(); if(!(m_nFT8SWLCycles>=1 && m_nFT8SWLCycles<=3)) m_nFT8SWLCycles=1;
   if(m_nFT8SWLCycles==1) ui->actionDecFT8SWLcycles1->setChecked(true);
   else if(m_nFT8SWLCycles==2) ui->actionDecFT8SWLcycles2->setChecked(true);
   else if(m_nFT8SWLCycles==3) ui->actionDecFT8SWLcycles3->setChecked(true);
 
-  m_nFT8RXfSens=m_settings->value("NFT8QSORXfreqSensitivity",2).toInt(); if(!(m_nFT8RXfSens>=1 && m_nFT8RXfSens<=3)) m_nFT8RXfSens=1;
+  m_nFT8RXfSens=m_settings->value("NFT8QSORXfreqSensitivity",3).toInt(); if(!(m_nFT8RXfSens>=1 && m_nFT8RXfSens<=3)) m_nFT8RXfSens=1;
   if(m_nFT8RXfSens==1) ui->actionRXfLow->setChecked(true);
   else if(m_nFT8RXfSens==2) ui->actionRXfMedium->setChecked(true);
   else if(m_nFT8RXfSens==3) ui->actionRXfHigh->setChecked(true);
@@ -3143,44 +3146,89 @@ void MainWindow::on_bypassButton_clicked (bool checked) { ui->actionBypass_all_t
 
 void MainWindow::on_pbSpotDXCall_clicked ()
 {
+  // ON6DP: the spot goes to the DX cluster chosen in Settings > Reporting (telnet),
+  // no longer to the DXSummit web form.
   if(m_config.spot_to_dxsummit() && !m_spotDXsummit && !m_hisCall.isEmpty() && !m_config.my_callsign().isEmpty ()) {
-    QUrl url("http://www.dxsummit.fi/SendSpot.aspx");
+    // node is "NAME host:port" or "host:port"
+    QString hostport=m_config.dxcluster_node().simplified().section(' ',-1);
+    QString host=hostport.section(':',0,0);
+    quint16 port=hostport.section(':',1,1).toUShort();
+    if(port==0) port=7300;
+    if(host.isEmpty()) {
+      JTDXMessageBox::warning_message(0, "", tr("No DX cluster is chosen: see the Reporting tab of the settings"));
+      return;
+    }
+    QString login=m_config.dxcluster_login();
+    if(login.isEmpty()) login=m_config.my_callsign();
     double frequency=(m_freqNominal + ui->RxFreqSpinBox->value())/1000.0;
-    QUrlQuery query;
-    query.addQueryItem("callSign", m_config.my_callsign());
-    query.addQueryItem("dxCallSign", m_hisCall);
-    query.addQueryItem("frequency", QString::number(frequency,'f',1));
     QString spotInfoText=ui->spotMsgLabel->text(); spotInfoText.remove(0,6);
-    query.addQueryItem("info", spotInfoText);
-    url.setQuery(query.query());
-    QEventLoop eventLoop;
-    QTimer timer;
-    timer.setSingleShot(true);
-    QNetworkAccessManager mgr;
-    QNetworkRequest req( url );
-    QNetworkReply *reply = mgr.get(req);
-    QObject::connect(&timer, SIGNAL(timeout()), &eventLoop, SLOT(quit()));
-    QObject::connect( reply, SIGNAL(finished()), &eventLoop, SLOT(quit()) );
-    timer.start(10*1000);
-    eventLoop.exec( QEventLoop::ExcludeUserInputEvents );
-    if(timer.isActive()) {
-      timer.stop();
-//    if (reply->error() == QNetworkReply::NoError) {
-//      printf("Success : %s\n",reply->readAll().toStdString().c_str());
-//    } else {
-//      printf("Failure : %s\n",reply->errorString().toStdString().c_str());
-//    }
+    spotInfoText=spotInfoText.simplified();
+
+    QTcpSocket sock;
+    QByteArray rx;
+    QObject::connect(&sock, &QTcpSocket::readyRead, [&sock,&rx] () { rx += sock.readAll(); });
+    // Wait with a running event loop (decoding goes on), user input held back.
+    // Ends when one of the words is seen in what the cluster sent, after quietMs
+    // with nothing new (0 = not used), or after maxMs. False = connection lost.
+    auto waitCluster = [&sock,&rx] (int maxMs, int quietMs, QStringList const& seen) -> bool {
+      QElapsedTimer total; total.start();
+      QElapsedTimer quiet; quiet.start();
+      int had=rx.size();
+      while(total.elapsed() < maxMs) {
+        QEventLoop loop;
+        QTimer::singleShot(100, &loop, &QEventLoop::quit);
+        loop.exec(QEventLoop::ExcludeUserInputEvents);
+        if(sock.state() != QAbstractSocket::ConnectedState) return false;
+        if(rx.size() != had) { had=rx.size(); quiet.restart(); }
+        QString text=QString::fromLatin1(rx).toLower();
+        for(QString const& word : seen) if(text.contains(word)) return true;
+        if(quietMs > 0 && quiet.elapsed() >= quietMs) return true;
+      }
+      return true;
+    };
+
+    bool ok=false;
+    QString why;
+    sock.connectToHost(host, port);
+    {
+      QElapsedTimer t; t.start();
+      while(sock.state() != QAbstractSocket::ConnectedState && sock.state() != QAbstractSocket::UnconnectedState && t.elapsed() < 8000) {
+        QEventLoop loop;
+        QTimer::singleShot(100, &loop, &QEventLoop::quit);
+        loop.exec(QEventLoop::ExcludeUserInputEvents);
+      }
+    }
+    if(sock.state() != QAbstractSocket::ConnectedState) {
+      why=tr("Can not connect to the DX cluster %1").arg(hostport);
+    } else if(!waitCluster(3000, 0, QStringList {"login", "call"})) {
+      // no login prompt ("login:", "Please enter your call:"...) and the line dropped
+      why=tr("The DX cluster %1 closed the connection").arg(hostport);
+    } else {
+      rx.clear();
+      sock.write((login + "\r\n").toLatin1());
+      // welcome text; a password request means this call can not spot here from JTDX
+      bool alive=waitCluster(6000, 1200, QStringList {"password"});
+      if(QString::fromLatin1(rx).toLower().contains("password")) {
+        why=tr("The DX cluster %1 asks for a password: spotting from JTDX is not possible there").arg(hostport);
+      } else if(!alive) {
+        why=tr("The DX cluster %1 refused the login %2").arg(hostport).arg(login);
+      } else {
+        QString cmd=QString("DX %1 %2 %3").arg(QString::number(frequency,'f',1)).arg(m_hisCall).arg(spotInfoText).simplified();
+        sock.write((cmd + "\r\n").toLatin1());
+        sock.flush();
+        waitCluster(3000, 1000, QStringList {});
+        ok=true;
+        if(sock.state() == QAbstractSocket::ConnectedState) { sock.write("bye\r\n"); sock.flush(); sock.disconnectFromHost(); }
+      }
+    }
+    sock.abort();
+    if(ok) {
       ui->pbSpotDXCall->setStyleSheet(QString("QPushButton {color: %1;background: %2;border-style: outset;border-width: 1px;border-color: %3;padding: 3px}").arg(Radio::convert_dark("#000000",m_useDarkStyle),Radio::convert_dark("#c4ffc4",m_useDarkStyle),Radio::convert_dark("#808080",m_useDarkStyle)));
       ui->pbSpotDXCall->setText(tr("Spotted"));
       m_spotDXsummit=true;
     } else {
-   // timeout
-     QObject::disconnect(reply, SIGNAL(finished()), &eventLoop, SLOT(quit()));
-
-     reply->abort();
-     JTDXMessageBox::critical_message(0, "", "Critical", tr("Can not establish/complete connection to dxsummit server"));
+      JTDXMessageBox::critical_message(0, "", "Critical", why);
     }
-    delete reply;
   }
 }
 
@@ -7205,6 +7253,23 @@ void MainWindow::on_actionDecFT8SWLcycles3_triggered() { m_nFT8SWLCycles=3; ui->
 void MainWindow::on_actionRXfLow_triggered() { m_nFT8RXfSens=1; ui->actionRXfLow->setChecked(true); }
 void MainWindow::on_actionRXfMedium_triggered() { m_nFT8RXfSens=2; ui->actionRXfMedium->setChecked(true); }
 void MainWindow::on_actionRXfHigh_triggered() { m_nFT8RXfSens=3; ui->actionRXfHigh->setChecked(true); }
+
+// ON6DP: one click sets every decoder option to its most sensitive value
+void MainWindow::on_actionMaxRxSensitivity_triggered()
+{
+  on_actionDeepestDecode_triggered();
+  on_actionDecFT8cycles3_triggered();
+  on_actionDecFT8SWLcycles3_triggered();
+  on_actionRXfHigh_triggered();
+  ui->actionFT8subpass->setChecked(true);
+  ui->actionFT8WidebandDXCallSearch->setChecked(true);
+  on_actionFT4deep_triggered();
+  ui->actionMTAuto->setChecked(true); on_actionMTAuto_triggered();
+  ui->candListSpinBox->setValue(100);
+  if(!m_hint) ui->hintButton->click();
+  JTDXMessageBox::information_message(this, "", tr("Decoder set to maximum RX sensitivity"),
+      tr("Watch Lag in the status bar: if it stays above 0.4, choose fewer decoding cycles."));
+}
 
 void MainWindow::on_actionFT4fast_triggered() { m_nFT4depth=1; ui->actionFT4fast->setChecked(true); }
 void MainWindow::on_actionFT4medium_triggered() { m_nFT4depth=2; ui->actionFT4medium->setChecked(true); }

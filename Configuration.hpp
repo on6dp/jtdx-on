@@ -138,7 +138,9 @@ public:
   bool id_after_73 () const;
   bool tx_QSY_allowed () const;
   bool spot_to_psk_reporter () const;
-  bool spot_to_dxsummit () const;
+  bool spot_to_dxsummit () const;   // ON6DP: now "spot to the chosen DX cluster"
+  QString dxcluster_node () const;  // ON6DP: "NAME host:port" or "host:port"
+  QString dxcluster_login () const; // ON6DP: login callsign, empty = my callsign
   bool prevent_spotting_false () const;
   bool filterUDP () const;
   bool send_to_eqsl () const;
