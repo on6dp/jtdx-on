@@ -148,6 +148,11 @@
 #include <QFileDialog>
 #include <QFileSystemModel>
 #include <QDir>
+#include <QFile>
+#include <QPushButton>
+#include <QEventLoop>
+#include <QCoreApplication>
+#include <QUrl>
 #include <QTemporaryFile>
 #include <QFormLayout>
 #include <QString>
@@ -462,6 +467,7 @@ private:
   Q_SLOT void on_CAT_poll_interval_spin_box_valueChanged (int);
   Q_SLOT void on_split_mode_button_group_buttonClicked (int);
   Q_SLOT void on_test_CAT_push_button_clicked ();
+  void hamlib_update (bool revert);   // ON6DP: replace / restore libhamlib-4.dll (Windows)
   Q_SLOT void on_test_PTT_push_button_clicked (bool checked);
   Q_SLOT void on_force_DTR_combo_box_currentIndexChanged (int);
   Q_SLOT void on_force_RTS_combo_box_currentIndexChanged (int);
@@ -1471,6 +1477,21 @@ Configuration::impl::impl (Configuration * self, QSettings * settings, QWidget *
   , default_audio_output_device_selected_ {false}
 {
   ui_->setupUi (this);
+#ifdef Q_OS_WIN
+  {
+    // ON6DP: Hamlib is a DLL of its own, so a newer one can replace it without
+    // a new JTDX build - as "Update Hamlib" / "Revert Update" in WSJT-X
+    auto update = new QPushButton {tr ("Update Hamlib"), this};
+    update->setToolTip (tr ("Download the latest Hamlib 4.7 library (daily build of the Hamlib project) and use it "
+                            "from the next start of the program. The library in use now is kept for \"Revert Hamlib update\"."));
+    auto revert = new QPushButton {tr ("Revert Hamlib update"), this};
+    revert->setToolTip (tr ("Put back the Hamlib library that came with the program."));
+    ui_->horizontalLayout_11->addWidget (update);
+    ui_->horizontalLayout_11->addWidget (revert);
+    connect (update, &QPushButton::clicked, this, [this] {hamlib_update (false);});
+    connect (revert, &QPushButton::clicked, this, [this] {hamlib_update (true);});
+  }
+#endif
   // JTDX-VU: a scroll across the page must not change a setting - a wheel
   // over the Rig box moved a profile from Hamlib NET rigctl to the Flex rig
   // (2026-10-13). A box takes the wheel only once it has been clicked.
@@ -5480,6 +5501,97 @@ void Configuration::impl::on_CAT_poll_interval_spin_box_valueChanged (int /* val
 void Configuration::impl::on_split_mode_button_group_buttonClicked (int /* id */)
 {
   set_rig_invariants ();
+}
+
+// ON6DP: Windows keeps a loaded DLL open but lets it be renamed, so the
+// library in use is moved aside and the other one takes its name; the swap
+// takes effect at the next start. The library shipped with the program is
+// kept as libhamlib-4.dll.orig.
+void Configuration::impl::hamlib_update (bool revert)
+{
+  QDir const dir {QCoreApplication::applicationDirPath ()};
+  QString const dll = dir.absoluteFilePath ("libhamlib-4.dll");
+  QString const orig = dll + ".orig";
+  QString const fresh = dll + ".new";
+  QString const aside = dll + ".old";
+  if (!QFile::exists (dll))
+    {
+      JTDXMessageBox::warning_message (this, "", tr ("Hamlib update"), tr ("%1 was not found.").arg (dll));
+      return;
+    }
+  if (revert)
+    {
+      if (!QFile::exists (orig))
+        {
+          JTDXMessageBox::information_message (this, "", tr ("Hamlib update"), tr ("The Hamlib library that came with the program is the one in use: nothing to revert."));
+          return;
+        }
+      QFile::remove (aside);
+      if (!QFile::rename (dll, aside) || !QFile::rename (orig, dll))
+        {
+          if (!QFile::exists (dll)) QFile::rename (aside, dll);   // put it back
+          JTDXMessageBox::warning_message (this, "", tr ("Hamlib update"), tr ("The files in %1 could not be renamed.").arg (dir.absolutePath ()));
+          return;
+        }
+      JTDXMessageBox::information_message (this, "", tr ("Hamlib update"), tr ("The original Hamlib library is back. Close and restart the program to use it."));
+      return;
+    }
+
+  QNetworkAccessManager manager;
+  QNetworkRequest request {QUrl {"https://hamlib.sourceforge.net/snapshots-4.7/dll64/libhamlib-4.dll"}};
+  request.setAttribute (QNetworkRequest::FollowRedirectsAttribute, true);
+  request.setHeader (QNetworkRequest::UserAgentHeader, "JTDX-ON");
+  QEventLoop loop;
+  QTimer timeout;
+  timeout.setSingleShot (true);
+  auto reply = manager.get (request);
+  connect (reply, &QNetworkReply::finished, &loop, &QEventLoop::quit);
+  connect (&timeout, &QTimer::timeout, &loop, &QEventLoop::quit);
+  timeout.start (90 * 1000);
+  setCursor (Qt::WaitCursor);
+  loop.exec (QEventLoop::ExcludeUserInputEvents);
+  unsetCursor ();
+  bool const finished = timeout.isActive ();
+  timeout.stop ();
+  QByteArray const data = finished && reply->error () == QNetworkReply::NoError ? reply->readAll () : QByteArray {};
+  QString const error = finished ? reply->errorString () : tr ("no answer within 90 s");
+  if (!finished) reply->abort ();
+  reply->deleteLater ();
+  // a Windows 64-bit DLL: "MZ", then "PE\0\0" and machine 0x8664 at the offset stored at 0x3c
+  bool valid = data.size () > 1000000 && data.startsWith ("MZ");
+  if (valid)
+    {
+      quint32 const pe = quint8 (data[0x3c]) | quint8 (data[0x3d]) << 8 | quint8 (data[0x3e]) << 16 | quint32 (quint8 (data[0x3f])) << 24;
+      valid = pe + 6 < quint32 (data.size ()) && data.mid (pe, 4) == QByteArray ("PE\0\0", 4)
+        && quint8 (data[pe + 4]) == 0x64 && quint8 (data[pe + 5]) == 0x86;
+    }
+  if (!valid)
+    {
+      JTDXMessageBox::warning_message (this, "", tr ("Hamlib update")
+                                       , data.isEmpty () ? tr ("The download failed: %1").arg (error)
+                                                         : tr ("What was downloaded is not a 64-bit Hamlib library; nothing was changed."));
+      return;
+    }
+  QFile::remove (fresh);
+  QFile out {fresh};
+  if (!out.open (QIODevice::WriteOnly) || out.write (data) != data.size ())
+    {
+      JTDXMessageBox::warning_message (this, "", tr ("Hamlib update"), tr ("Cannot write in %1.").arg (dir.absolutePath ()));
+      return;
+    }
+  out.close ();
+  // the first update keeps the shipped library as .orig, later ones the replaced one as .old
+  QString const kept = QFile::exists (orig) ? aside : orig;
+  if (kept == aside) QFile::remove (aside);
+  if (!QFile::rename (dll, kept) || !QFile::rename (fresh, dll))
+    {
+      if (!QFile::exists (dll)) QFile::rename (kept, dll);   // put it back
+      JTDXMessageBox::warning_message (this, "", tr ("Hamlib update"), tr ("The files in %1 could not be renamed.").arg (dir.absolutePath ()));
+      return;
+    }
+  JTDXMessageBox::information_message (this, "", tr ("Hamlib update")
+                                       , tr ("The new Hamlib library is installed (%1 bytes). Close and restart the program to use it. "
+                                             "If rig control then fails, use \"Revert Hamlib update\".").arg (data.size ()));
 }
 
 void Configuration::impl::on_test_CAT_push_button_clicked ()

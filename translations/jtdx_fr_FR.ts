@@ -327,6 +327,62 @@ Format:
         <source>Rig failure</source>
         <translation>défaut Trx</translation>
     </message>
+    <message>
+        <source>Update Hamlib</source>
+        <translation>Mettre à jour Hamlib</translation>
+    </message>
+    <message>
+        <source>Download the latest Hamlib 4.7 library (daily build of the Hamlib project) and use it from the next start of the program. The library in use now is kept for &quot;Revert Hamlib update&quot;.</source>
+        <translation>Télécharge la dernière bibliothèque Hamlib 4.7 (compilation quotidienne du projet Hamlib) et l&apos;utilise au prochain démarrage du programme. La bibliothèque actuelle est conservée pour « Annuler la mise à jour Hamlib ».</translation>
+    </message>
+    <message>
+        <source>Revert Hamlib update</source>
+        <translation>Annuler la mise à jour Hamlib</translation>
+    </message>
+    <message>
+        <source>Put back the Hamlib library that came with the program.</source>
+        <translation>Remet la bibliothèque Hamlib livrée avec le programme.</translation>
+    </message>
+    <message>
+        <source>Hamlib update</source>
+        <translation>Mise à jour Hamlib</translation>
+    </message>
+    <message>
+        <source>%1 was not found.</source>
+        <translation>%1 est introuvable.</translation>
+    </message>
+    <message>
+        <source>The Hamlib library that came with the program is the one in use: nothing to revert.</source>
+        <translation>La bibliothèque Hamlib livrée avec le programme est celle en service : rien à annuler.</translation>
+    </message>
+    <message>
+        <source>The files in %1 could not be renamed.</source>
+        <translation>Impossible de renommer les fichiers dans %1.</translation>
+    </message>
+    <message>
+        <source>The original Hamlib library is back. Close and restart the program to use it.</source>
+        <translation>La bibliothèque Hamlib d&apos;origine est remise. Fermez et relancez le programme pour l&apos;utiliser.</translation>
+    </message>
+    <message>
+        <source>no answer within 90 s</source>
+        <translation>pas de réponse en 90 s</translation>
+    </message>
+    <message>
+        <source>The download failed: %1</source>
+        <translation>Le téléchargement a échoué : %1</translation>
+    </message>
+    <message>
+        <source>What was downloaded is not a 64-bit Hamlib library; nothing was changed.</source>
+        <translation>Le fichier téléchargé n&apos;est pas une bibliothèque Hamlib 64 bits ; rien n&apos;a été modifié.</translation>
+    </message>
+    <message>
+        <source>Cannot write in %1.</source>
+        <translation>Impossible d&apos;écrire dans %1.</translation>
+    </message>
+    <message>
+        <source>The new Hamlib library is installed (%1 bytes). Close and restart the program to use it. If rig control then fails, use &quot;Revert Hamlib update&quot;.</source>
+        <translation>La nouvelle bibliothèque Hamlib est installée (%1 octets). Fermez et relancez le programme pour l&apos;utiliser. Si le pilotage du TRX ne fonctionne plus ensuite, utilisez « Annuler la mise à jour Hamlib ».</translation>
+    </message>
 </context>
 <context>
     <name>CountryDat</name>
