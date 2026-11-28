@@ -66,6 +66,8 @@ namespace
     for (auto const& e : src.entryInfoList (QDir::AllEntries | QDir::Hidden | QDir::NoDotAndDotDot))
       {
         auto target = QDir {to}.absoluteFilePath (e.fileName ());
+        // ON6DP: not the saved audio, the monthly decode journals or a lock file
+        if ((e.isDir () && e.fileName () == "save") || e.fileName ().endsWith ("ALL.TXT") || e.fileName ().endsWith (".lock")) continue;
         if (e.isDir ()) copy_tree (e.absoluteFilePath (), target);
         else if (!QFile::exists (target)) QFile::copy (e.absoluteFilePath (), target);
       }
@@ -77,12 +79,21 @@ namespace
     if (QFile::exists (settings_file) || !name.startsWith ("JTDX-ON")) return;
     auto legacy_name = QString {name}.replace (0, 7, "JTDX");   // "JTDX[ - rig]"
     auto legacy_ini = config_path.absoluteFilePath (legacy_name + ".ini");
-    if (!QFile::exists (legacy_ini)) return;
-
     QDir data_dir {QStandardPaths::writableLocation (QStandardPaths::DataLocation)};
     auto legacy_data = QDir {data_dir.absoluteFilePath ("..")}.absoluteFilePath (legacy_name);
-    if (QDir {legacy_data}.exists () && !data_dir.exists ())
-      copy_tree (legacy_data, data_dir.absolutePath ());
+    // ON6DP: on Windows each program has its own folder for settings AND data
+    // (AppData/Local/JTDX), so the stock JTDX .ini is in that folder, not beside
+    // ours, and our own folder exists already when we get here
+    bool own_folder = false;
+    if (!QFile::exists (legacy_ini))
+      {
+        legacy_ini = QDir {legacy_data}.absoluteFilePath (legacy_name + ".ini");
+        own_folder = true;
+      }
+    if (!QFile::exists (legacy_ini)) return;
+
+    if (QDir {legacy_data}.exists () && (own_folder || !data_dir.exists ()))
+      copy_tree (legacy_data, data_dir.absolutePath ());   // the log and the rest; nothing is overwritten
 
     QFile in {legacy_ini};
     QFile out {settings_file};

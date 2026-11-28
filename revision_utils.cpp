@@ -94,5 +94,5 @@ QString program_title (QString const& revision)
 {
   // JTDX-VU: short title; the JTDX / WSJT-X credits live in Help > About
   Q_UNUSED (revision);
-  return QCoreApplication::applicationName () + " for VUCG V" + QCoreApplication::applicationVersion ();
+  return QCoreApplication::applicationName () + " by ON6DP v" + QCoreApplication::applicationVersion ();
 }

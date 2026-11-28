@@ -16,7 +16,7 @@ CAboutDlg::CAboutDlg(QWidget *parent) :
 
   ui->labelTxt->setText ("<html><h2>"
                          + QCoreApplication::applicationName () + " v"
-                         + QCoreApplication::applicationVersion () + "  for VUCG community" + "</h2>\n\n"
+                         + QCoreApplication::applicationVersion () + "  by ON6DP" + "</h2>\n\n"
                          "Built by VU2CPL on JTDX v" + version () + " " + revision () + ",<br>"
                          "derivative work based on JTDX by HF community and WSJT-X by K1JT.<br><br>"
                          "It is modified WSJT-X software forked from WSJT-X v1.7 r6462, <br>"
