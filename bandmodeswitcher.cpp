@@ -39,7 +39,7 @@ BandModeSwitcher::BandModeSwitcher (QSettings * settings, bool dark, QWidget * p
 {
   settings_->beginGroup ("Switcher");
   show_bands_ = settings_->value ("ShowBands", true).toBool ();
-  show_modes_ = settings_->value ("ShowModes", true).toBool ();
+  show_modes_ = settings_->value ("ShowModes", false).toBool ();   // ON6DP: off unless asked for, the Mode menu is enough
   bands_ = settings_->value ("Bands", QStringList {"160m", "80m", "40m", "30m", "20m", "17m",
                                                    "15m", "12m", "10m", "6m"}).toStringList ();
   modes_ = settings_->value ("Modes", QStringList {"FT8", "FT4"}).toStringList ();
