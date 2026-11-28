@@ -1314,6 +1314,18 @@ MainWindow::MainWindow(bool multiple, QSettings * settings, QSharedMemory *shdme
                             "time limit in Settings > JTTY (5 min by default)."));
     ui->menuAutoSeq->addSeparator ();
     ui->menuAutoSeq->addAction (action);
+    // ON6DP: answer a second caller in parallel
+    m_actionMultiAnswer = new QAction {tr ("Answer 2 callers at once (FT8, second signal 60 Hz higher)"), this};
+    m_actionMultiAnswer->setCheckable (true);
+    m_actionMultiAnswer->setChecked (m_settings->value ("MultiAnswer/Enabled", false).toBool ());
+    m_actionMultiAnswer->setToolTip (tr ("FT8: when two stations call you in the same period, AutoSeq answers the first as usual "
+                                         "and the second one on a second signal 60 Hz higher, with standard messages. "
+                                         "Each signal then carries half the amplitude (about 6 dB less)."));
+    ui->menuAutoSeq->addAction (m_actionMultiAnswer);
+    connect (m_actionMultiAnswer, &QAction::toggled, this, [this] (bool on) {
+        m_settings->setValue ("MultiAnswer/Enabled", on);
+        if (!on) s2Clear ("switched off");
+      });
     // "Auto CQ": Call Non-Stop in the FT modes, JTTY Auto CQ in JTTY.  It sits
     // in the right-hand button column directly under Monitor, in every mode,
     // so it is always in the same place (JTTY hides Bypass / 1 QSO / AnsB4,
@@ -3270,6 +3282,188 @@ void MainWindow::on_pbSpotDXCall_clicked ()
   }
 }
 
+// ---------------------------------------------------------------------------
+// ON6DP: second stream - a second caller answered in parallel with the main
+// QSO. AutoSeq and the Tx1-Tx6 messages go on handling one station exactly as
+// before; this is a small, separate sequencer for one more station, whose
+// message is added to the transmitted FT8 wave 60 Hz from ours.
+//   caller sends  MYCALL HIS GRID    we send  HIS MYCALL -NN   (Report)
+//   caller sends  MYCALL HIS R-NN    we send  HIS MYCALL RR73  (RR73, logged)
+// or, when he opens with a report:
+//   caller sends  MYCALL HIS -NN     we send  HIS MYCALL R-NN  (RReport)
+//   caller sends  MYCALL HIS RR73    logged, we send  HIS MYCALL 73  (Bye)
+// ---------------------------------------------------------------------------
+void MainWindow::s2Clear (QString const& why)
+{
+  if (m_s2.state != Stream2::Idle && m_config.write_decoded_debug ()) writeToALLTXT ("Second stream: " + m_s2.call + " dropped, " + why);
+  m_s2 = Stream2 {};
+}
+
+void MainWindow::s2Decoded (QString const& message, int snr)
+{
+  static QRegularExpression const grid_re {"^[A-R]{2}[0-9]{2}$"};
+  static QRegularExpression const rpt_re {"^[+-][0-9]{2}$"};
+  static QRegularExpression const rrpt_re {"^R[+-][0-9]{2}$"};
+  QString text = message;
+  text.remove (QChar {'<'}); text.remove (QChar {'>'});
+  auto const words = text.simplified ().split (' ', SkipEmptyParts);
+  if (words.size () < 3 || Radio::base_callsign (words.at (0)) != m_baseCall) return;
+  QString const call = words.at (1);
+  QString const payload = words.at (2);
+  QString const base = Radio::base_callsign (call);
+  if (base.isEmpty () || base == m_baseCall) return;
+  if (!m_hisCall.isEmpty () && base == Radio::base_callsign (m_hisCall)) return;   // the main QSO's station
+  bool const isGrid = payload != "RR73" && grid_re.match (payload).hasMatch ();
+  bool const isRpt = rpt_re.match (payload).hasMatch ();
+  bool const isRRpt = rrpt_re.match (payload).hasMatch ();
+  bool const isEnd = payload == "RR73" || payload == "RRR" || payload == "73";
+  auto const now = m_jtdxtime->currentDateTimeUtc2 ();
+
+  if (m_s2.state != Stream2::Idle && base == Radio::base_callsign (m_s2.call)) {
+    m_s2.active = now;
+    switch (m_s2.state) {
+      case Stream2::Report:
+        if (isRRpt) { m_s2.rptRcvd = payload.mid (1); m_s2.state = Stream2::RR73; m_s2.tries = 0; }
+        break;
+      case Stream2::RReport:
+        if (isEnd) {
+          s2Log ();
+          if (payload == "73") s2Clear ("QSO complete");
+          else { m_s2.state = Stream2::Bye; m_s2.tries = 0; }
+        }
+        break;
+      case Stream2::RR73:
+      case Stream2::Bye:
+        if (payload == "73") s2Clear ("QSO complete");
+        break;
+      default: break;
+    }
+    return;
+  }
+  if (m_s2.state != Stream2::Idle) return;       // busy with somebody else
+  if (isRRpt && base == m_s2LastLogged) {
+    // he did not copy our RR73: send it again, the QSO is in the log already
+    m_s2 = Stream2 {};
+    m_s2.state = Stream2::RR73; m_s2.call = call; m_s2.logged = true; m_s2.started = now; m_s2.active = now;
+    return;
+  }
+  if (isGrid || isRpt) m_s2Callers.append (Stream2Caller {call, isGrid ? payload : QString {}, payload, snr});
+}
+
+void MainWindow::s2DecodeFinished ()
+{
+  auto const callers = m_s2Callers;
+  m_s2Callers.clear ();
+  if (!m_actionMultiAnswer || !m_actionMultiAnswer->isChecked ()) return;
+  auto const now = m_jtdxtime->currentDateTimeUtc2 ();
+  QString const mainBase = m_hisCall.isEmpty () ? QString {} : Radio::base_callsign (m_hisCall);
+  if (m_s2.state != Stream2::Idle) {
+    if (!mainBase.isEmpty () && mainBase == Radio::base_callsign (m_s2.call)) s2Clear ("taken over by the main QSO");
+    else if (m_s2.active.isValid () && m_s2.active.secsTo (now) > 120) s2Clear ("no activity for 2 minutes");
+    if (m_s2.state != Stream2::Idle) return;
+  }
+  if (m_mode != "FT8" || m_modeTx != "FT8" || m_houndMode || !m_enableTx || !m_bMyCallStd) return;
+  for (auto const& c : callers) {
+    QString const base = Radio::base_callsign (c.call);
+    if (base == mainBase || !stdCall (c.call)) continue;
+    if (!ui->actionAnswerWorkedB4->isChecked () && base == m_s2LastLogged) continue;
+    m_s2 = Stream2 {};
+    m_s2.call = c.call;
+    m_s2.grid = c.grid;
+    m_s2.rptSent = QString::asprintf ("%+03d", qBound (-30, c.snr, 30));
+    if (c.grid.isEmpty ()) { m_s2.state = Stream2::RReport; m_s2.rptRcvd = c.payload; }
+    else m_s2.state = Stream2::Report;
+    m_s2.started = now;
+    m_s2.active = now;
+    showStatusMessage (tr ("Second signal: answering %1 as well").arg (c.call), 10000);
+    if (m_config.write_decoded_debug ()) writeToALLTXT ("Second stream: answering " + c.call);
+    break;
+  }
+}
+
+// The second message of the Tx period that is starting, empty when there is
+// none. Called once per period: it counts the tries and ends the exchange.
+QString MainWindow::s2NextMessage ()
+{
+  if (m_s2.state == Stream2::Idle || !m_actionMultiAnswer || !m_actionMultiAnswer->isChecked () || m_tune) return QString {};
+  QString const head = m_s2.call + " " + m_config.my_callsign () + " ";
+  QString msg;
+  m_s2.active = m_jtdxtime->currentDateTimeUtc2 ();
+  ++m_s2.tries;
+  switch (m_s2.state) {
+    case Stream2::Report:  msg = head + m_s2.rptSent; break;
+    case Stream2::RReport: msg = head + "R" + m_s2.rptSent; break;
+    case Stream2::RR73:
+      msg = head + "RR73";
+      s2Log ();                         // logged when RR73 goes out, as the main QSO is
+      s2Clear ("RR73 sent");            // he asks again with R-NN if he missed it
+      return msg;
+    case Stream2::Bye:
+      msg = head + "73";
+      s2Clear ("73 sent");
+      return msg;
+    default: return QString {};
+  }
+  if (m_s2.tries >= 5) {
+    showStatusMessage (tr ("Second signal: no answer from %1, dropped").arg (m_s2.call), 10000);
+    s2Clear ("no answer after 5 tries");  // this last one is still sent
+  }
+  return msg;
+}
+
+// Adds m_s2TxMsg, 60 Hz from the main signal at f0, to the FT8 wave just
+// generated; both at half amplitude so that the sum stays within full scale.
+void MainWindow::s2MixWave (float f0)
+{
+  char message2[38]; char msgsent2[38]; char bits2[77]; int itone2[79];
+  ba2msg (m_s2TxMsg.toLatin1 (), message2);
+  int i3=0; int n3=0; int ntxhash=1;
+  genft8_ (message2, &i3, &n3, &ntxhash, msgsent2, bits2, itone2, 37, 37);
+  int nsym=79; int nsps=4*1920; float fsample=48000.0; float bt=2.0; int icmplx=0; int nwave=nsym*nsps;
+  float f2 = f0 + 60.0f;
+  if (f2 > 2900.0f) f2 = f0 - 60.0f;      // keep it inside the transmit passband
+  if (m_s2Wave.size () < nwave) m_s2Wave.resize (nwave);
+  gen_ft8wave_ (itone2, &nsym, &nsps, &bt, &fsample, &f2, m_s2Wave.data (), m_s2Wave.data (), &icmplx, &nwave);
+  float const * second = m_s2Wave.constData ();
+  for (int i = 0; i < nwave; ++i) foxcom_.wave[i] = 0.5f * (foxcom_.wave[i] + second[i]);
+}
+
+void MainWindow::s2Log ()
+{
+  if (m_s2.logged || m_s2.call.isEmpty ()) return;
+  m_s2.logged = true;
+  m_s2LastLogged = Radio::base_callsign (m_s2.call);
+  auto const off = m_jtdxtime->currentDateTimeUtc2 ();
+  auto const on = m_s2.started.isValid () ? m_s2.started : off;
+  QString const call = m_s2.call, grid = m_s2.grid, sent = m_s2.rptSent, rcvd = m_s2.rptRcvd;
+  Frequency const freq = m_freqNominal + ui->TxFreqSpinBox->value () + 60;
+  auto doLog = [this, call, grid, sent, rcvd, on, off, freq] {
+      // the log window serves the main QSO too: keep its duplicate guard and
+      // the look of the DX Call box as they were
+      auto const keepKey = m_lastLoggedKey;
+      auto const keepCall = m_lastloggedcall;
+      auto const keepTime = m_lastloggedtime;
+      bool const keepLogged = m_qsoLogged;
+      auto const keepStyle = ui->dxCallEntry->styleSheet ();
+      m_logDlg->initLogQSO (call, grid, "FT8", sent, rcvd, QString {}, QString {}, on, off, freq, true);
+      m_lastLoggedKey = keepKey;
+      m_lastloggedcall = keepCall;
+      m_lastloggedtime = keepTime;
+      m_qsoLogged = keepLogged;
+      ui->dxCallEntry->setStyleSheet (keepStyle);
+      showStatusMessage (tr ("Second signal: %1 logged").arg (call), 10000);
+    };
+  if (!m_logDlg->isVisible ()) { doLog (); return; }
+  // the log window is open for the main QSO: wait until it is closed
+  auto timer = new QTimer {this};
+  connect (timer, &QTimer::timeout, this, [this, timer, doLog] {
+      if (m_logDlg->isVisible ()) return;
+      timer->stop (); timer->deleteLater ();
+      doLog ();
+    });
+  timer->start (2000);
+}
+
 // ON6DP: a spot was clicked in the DX cluster window
 void MainWindow::dxClusterSpotClicked (QString const& call, qint64 frequency, QString const& mode)
 {
@@ -4500,6 +4694,8 @@ void MainWindow::readFromStdout()                             //readFromStdout
 //  printf("%s(%0.1f) Timing decode stop, %d candidates\n",m_jtdxtime->currentDateTimeUtc2().toString("hh:mm:ss.zzz").toStdString().c_str(),m_jtdxtime->GetOffset(),m_ncand);
       if (!m_manualDecode) queuePickHeard ();   // JTDX-VU: ahead of AutoSeq's own picks
       if (m_autoseq && !m_processAuto_done && !m_manualDecode) { m_processAuto_done = true; process_Auto(); }
+      if (!m_manualDecode && !m_diskData) s2DecodeFinished ();   // ON6DP: after AutoSeq has made its own pick
+      else m_s2Callers.clear ();
       m_okToPost=true;
       m_RxLog=0;
       m_startAnother=m_loopall;
@@ -4631,6 +4827,10 @@ void MainWindow::readFromStdout()                             //readFromStdout
       auto decodedtextmsg = decodedtext.message();
       bool mycallinmsg = false;
       if (!m_baseCall.isEmpty () && Radio::base_callsign (decodedtext.call()) == m_baseCall) mycallinmsg = true;
+      // ON6DP: second stream - every message addressed to us
+      if (mycallinmsg && !decodedtext.isDebug () && !m_manualDecode && !m_diskData && m_mode == "FT8"
+          && m_actionMultiAnswer && m_actionMultiAnswer->isChecked ())
+        s2Decoded (decodedtextmsg, decodedtext.snr ());
 
       // extract de
       QString deCall="";
@@ -5148,6 +5348,10 @@ void MainWindow::guiUpdate()
         genft8_(message,&i3,&n3,&ntxhash,msgsent,const_cast<char *> (ft8msgbits),const_cast<int *> (itone),37,37);
         int nsym=79; int nsps=4*1920; float fsample=48000.0; float bt=2.0; float f0=ui->TxFreqSpinBox->value() - m_XIT; int icmplx=0; int nwave=nsym*nsps;
         gen_ft8wave_(const_cast<int *>(itone),&nsym,&nsps,&bt,&fsample,&f0,foxcom_.wave,foxcom_.wave,&icmplx,&nwave);
+        // ON6DP: second stream. A new Tx period decides its message once; a
+        // restart inside the period (main message changed) sends the same one
+        if (!m_restart) m_s2TxMsg = (m_mode == "FT8" && !m_houndMode) ? s2NextMessage () : QString {};
+        if (!m_s2TxMsg.isEmpty ()) s2MixWave (f0);
       }
       else if(m_modeTx=="FT4") {
         int ichk=0; char ft4msgbits[77]; int ntxhash=1;
@@ -5174,6 +5378,10 @@ void MainWindow::guiUpdate()
     m_currentMessage = m_curMsgTx;
     if(m_tune) { m_currentMessage = tr("TUNE"); m_currentMessageType = -1; m_nlasttx=0; }
     last_tx_label->setText(tr("LastTx: ") + m_currentMessage.trimmed());
+    if(!m_tune && m_modeTx=="FT8" && !m_s2TxMsg.isEmpty()) {   // ON6DP: both messages of this period
+      last_tx_label->setText(tr("LastTx: ") + m_currentMessage.trimmed() + "  +  " + m_s2TxMsg);
+      if(!m_restart) writeToALLTXT("Second signal (+60 Hz): " + m_s2TxMsg);
+    }
 	
     if(m_restart && !haltedEmpty) {
       QFile f {m_dataDir.absoluteFilePath (m_jtdxtime->currentDateTimeUtc2().toString("yyyyMM_")+"ALL.TXT")};

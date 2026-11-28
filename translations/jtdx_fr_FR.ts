@@ -5385,6 +5385,26 @@ Serveur UDP %2:%3</translation>
         <source>DX cluster: rig on %1 kHz %2 for %3 - Enable Tx is off</source>
         <translation>DXCluster : TRX sur %1 kHz %2 pour %3 - Enable Tx est coupé</translation>
     </message>
+    <message>
+        <source>Answer 2 callers at once (FT8, second signal 60 Hz higher)</source>
+        <translation>Répondre à 2 stations à la fois (FT8, second signal 60 Hz plus haut)</translation>
+    </message>
+    <message>
+        <source>FT8: when two stations call you in the same period, AutoSeq answers the first as usual and the second one on a second signal 60 Hz higher, with standard messages. Each signal then carries half the amplitude (about 6 dB less).</source>
+        <translation>FT8 : quand deux stations vous appellent dans la même période, AutoSeq répond à la première comme d&apos;habitude et à la seconde sur un second signal 60 Hz plus haut, avec des messages standard. Chaque signal a alors la moitié de l&apos;amplitude (environ 6 dB de moins).</translation>
+    </message>
+    <message>
+        <source>Second signal: answering %1 as well</source>
+        <translation>Second signal : réponse à %1 en parallèle</translation>
+    </message>
+    <message>
+        <source>Second signal: no answer from %1, dropped</source>
+        <translation>Second signal : pas de réponse de %1, abandonné</translation>
+    </message>
+    <message>
+        <source>Second signal: %1 logged</source>
+        <translation>Second signal : %1 enregistré dans le log</translation>
+    </message>
 </context>
 <context>
     <name>Modes</name>

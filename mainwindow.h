@@ -722,6 +722,29 @@ private:
   bool m_cqRunQso {false}; // JTDX-VU: this QSO answers our CQ - only then does Non-stop continue
   JttyPanel *m_jttyPanel {nullptr};   // JTDX-VU JTTY
   DXClusterWindow *m_dxCluster {nullptr};   // ON6DP DX cluster window
+  // ON6DP: a second caller answered at the same time as the main QSO, on its
+  // own FT8 signal 60 Hz from ours (standard messages, as MSHV's multi answer)
+  struct Stream2 {
+    enum State {Idle, Report, RReport, RR73, Bye};
+    State state {Idle};
+    QString call, grid, rptSent, rptRcvd;
+    int tries {0};
+    bool logged {false};
+    QDateTime started, active;
+  } m_s2;
+  struct Stream2Caller {QString call, grid, payload; int snr;};
+  QList<Stream2Caller> m_s2Callers;   // stations that called us in this decode
+  QString m_s2LastLogged;             // base call, to repeat RR73 when asked again
+  QString m_s2TxMsg;                  // second message of the current Tx period, empty = none
+  QVector<float> m_s2Wave;
+  int m_s2PendingLogs {0};
+  QAction * m_actionMultiAnswer {nullptr};
+  void s2Decoded (QString const& message, int snr);
+  void s2DecodeFinished ();
+  void s2Clear (QString const& why);
+  void s2Log ();
+  QString s2NextMessage ();
+  void s2MixWave (float f0);
   void dxClusterSpotClicked (QString const& call, qint64 frequency, QString const& mode);
   FlexPanel *m_flexPanel {nullptr};   // JTDX-VU FlexRadio VITA-49 panel
   QAction *m_actionJTTY {nullptr};
