@@ -3010,6 +3010,11 @@ for assessing propagation and system performance.</string>
               </item>
               <item>
                <property name="text">
+                <string notr="true">ON0DXC on0dxc.no-ip.org:7300</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
                 <string notr="true">VE7CC-1 dxc.ve7cc.net:23</string>
                </property>
               </item>
