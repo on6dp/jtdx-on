@@ -1,3 +1,5 @@
+> **Note JTDX-ON :** notes de développement d'origine de JTDX-VU (VU2CPL), conservées telles quelles pour référence.
+
 # HANDOVER — JTDX-VU
 
 Last updated: 2026-11-25
