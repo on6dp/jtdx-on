@@ -42,10 +42,13 @@ améliorations. Tout cela est le travail de VU2CPL ; la description complète es
 
 ## Télécharger et installer
 
-Tant qu'aucune version n'est publiée dans **Releases**, les programmes compilés se trouvent dans
-l'onglet [Actions](https://github.com/on6dp/jtdx-on/actions) : ouvrez la dernière compilation
-« windows » réussie, puis téléchargez **JTDX-ON-windows-x64** dans la section *Artifacts* (il faut être
-connecté à GitHub). L'archive contient :
+Les versions publiées sont dans [Releases](https://github.com/on6dp/jtdx-on/releases).
+
+Entre deux versions, les compilations de test se trouvent dans l'onglet
+[Actions](https://github.com/on6dp/jtdx-on/actions) : ouvrez la dernière compilation « windows » réussie,
+puis téléchargez **JTDX-ON-windows-x64** dans la section *Artifacts* (il faut être connecté à GitHub).
+
+Les fichiers proposés :
 
 - `JTDX-ON-<version>-windows-x64-setup.exe` : l'installateur. Windows peut afficher « éditeur
   inconnu » car le programme n'est pas signé : *Informations complémentaires* → *Exécuter quand même*.
