@@ -1,13 +1,85 @@
 # JTDX-ON
 
+**English** · [Français](#français)
+
+**JTDX-ON** is a build of JTDX for Windows 10 / 11 (64-bit) put together by Paul, **ON6DP**.
+It starts from [JTDX-VU](https://github.com/vu2cpl/jtdx-vu) by Manoj, VU2CPL, itself based on
+JTDX 2.2.159, and adds a DX cluster window, a second FT8 answer signal and a few practical tools.
+
+> **Status: test version (1.0.0-rc1).** The JTDX-ON additions compile and are being tried on the air.
+> They have not yet been proven by long use. Keep your usual JTDX installed alongside: JTDX-ON does
+> not change it.
+
+## What JTDX-ON adds
+
+- **DX cluster window** (View → DX Cluster...). It stays connected to the chosen cluster and lists the
+  spots as they arrive. Check boxes filter by mode: FT8, FT4, FT2, CW, SSB, RTTY, other. A click on an
+  FT8 / FT4 / FT2 spot switches mode and frequency; a click on a CW, SSB or RTTY spot sets the rig's
+  frequency and mode and switches "Enable Tx" off.
+- **Spots sent to a DX cluster** instead of DXSummit (Settings → Reporting). A list of clusters is
+  offered (ON0DXC, OP0P, VE7CC-1, W3LPL...), or type your own as `NAME host:port`.
+- **Answer 2 callers at once in FT8** (AutoSeq menu). When two stations call in the same period, the
+  second one gets its standard messages on a second signal, 60 Hz higher. Each signal then goes out at
+  half amplitude (about 6 dB less). Off by default.
+- **Maximum RX sensitivity** (Decode menu). One click sets every decoder option to its most sensitive
+  value; these are also the settings of a new installation.
+- **Hamlib update** (Settings → Radio). Two buttons: download the Hamlib project's latest 4.7 library,
+  or go back to the one shipped with the program.
+- **Windows installer** with desktop and Start menu shortcuts, no administrator rights needed.
+- **Settings and log taken over** from your JTDX at first start (folder `AppData\Local\JTDX`); nothing
+  is changed in that original folder.
+
+## What JTDX-ON inherits from JTDX-VU
+
+The **FT2** and **JTTY** modes, Club Log DXCC status and alerts, DXCC country and US state display,
+band buttons, FlexRadio and TCI support, and many other improvements. All of this is VU2CPL's work;
+the full description is in [docs/README-JTDX-VU.md](docs/README-JTDX-VU.md).
+
+## Download and install
+
+Published versions are in [Releases](https://github.com/on6dp/jtdx-on/releases).
+
+Between versions, test builds are in the [Actions](https://github.com/on6dp/jtdx-on/actions) tab: open
+the latest successful "windows" run, then download **JTDX-ON-windows-x64** from the *Artifacts*
+section (you must be signed in to GitHub).
+
+The files offered:
+
+- `JTDX-ON-<version>-windows-x64-setup.exe`: the installer. Windows may show "unknown publisher"
+  because the program is not signed: *More info* → *Run anyway*.
+- `JTDX-ON-<version>-windows-x64.zip`: the version without installation. Unzip it into a folder and
+  run `bin\jtdx.exe`.
+
+Settings and log are in `C:\Users\<you>\AppData\Local\JTDX-ON`. The log file `wsjtx_log.adi` must be
+directly in that folder, not in the `save` subfolder.
+
+## Building
+
+The Windows build is done by GitHub Actions (`.github/workflows/windows.yml`) with MSYS2 UCRT64, Qt 5,
+gfortran and Hamlib 4.7; the installer is made by Inno Setup (`jtdx-on.iss`). The macOS and Linux
+builds described in the JTDX-VU documentation have not been carried over or tested for JTDX-ON.
+
+## Credits and licence
+
+- **JTDX-ON**: Paul, ON6DP.
+- **JTDX-VU**: Manoj Ramawarrier, VU2CPL — [vu2cpl/jtdx-vu](https://github.com/vu2cpl/jtdx-vu).
+- **JTDX**: Igor Chernikov UA3DJY, Arvo Järve ES1JA and the HF community —
+  [jtdx-project/jtdx](https://github.com/jtdx-project/jtdx).
+- **WSJT-X**: Joe Taylor K1JT, Bill Somerville G4WJS, Steve Franke K9AN, Nico Palermo IV3NWV and the
+  WSJT-X team. The JTTY mode comes from WSJT-X 3.2.
+
+Licence: GNU GPL v3 (file `COPYING`). The original JTDX `README` and `INSTALL` files are kept
+unchanged.
+
+---
+
+# Français
+
+[English](#jtdx-on) · **Français**
+
 **JTDX-ON** est une version de JTDX préparée par Paul, **ON6DP**, pour Windows 10 / 11 (64 bits).
 Elle part de [JTDX-VU](https://github.com/vu2cpl/jtdx-vu) de Manoj, VU2CPL, lui-même dérivé de
 JTDX 2.2.159, et y ajoute une fenêtre DXCluster, une double réponse en FT8 et quelques outils pratiques.
-
-*JTDX-ON is a Windows build of JTDX by ON6DP, based on JTDX-VU by VU2CPL (itself based on JTDX 2.2.159).
-It adds a DX cluster window, a second FT8 answer signal, a maximum-sensitivity preset and a Hamlib
-updater. This page is in French; the inherited features are documented in English in
-[docs/README-JTDX-VU.md](docs/README-JTDX-VU.md).*
 
 > **État : version de test (1.0.0-rc1).** Les nouveautés de JTDX-ON compilent et sont en cours d'essai
 > sur l'air. Elles n'ont pas encore été validées par un usage prolongé. Gardez votre JTDX habituel
@@ -37,7 +109,7 @@ updater. This page is in French; the inherited features are documented in Englis
 
 Les modes **FT2** et **JTTY**, le statut DXCC Club Log et ses alertes, l'affichage du pays DXCC et de
 l'État américain, les boutons de bande, la prise en charge FlexRadio et TCI, et beaucoup d'autres
-améliorations. Tout cela est le travail de VU2CPL ; la description complète est dans
+améliorations. Tout cela est le travail de VU2CPL ; la description complète (en anglais) est dans
 [docs/README-JTDX-VU.md](docs/README-JTDX-VU.md).
 
 ## Télécharger et installer
