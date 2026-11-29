@@ -28,8 +28,8 @@
 
 namespace
 {
-  char const * const latest_release_api = "https://api.github.com/repos/on6dp/jtdx-vu/releases/latest";
-  char const * const releases_page = "https://github.com/on6dp/jtdx-vu/releases/latest";
+  char const * const latest_release_api = "https://api.github.com/repos/on6dp/jtdx-on/releases/latest";
+  char const * const releases_page = "https://github.com/on6dp/jtdx-on/releases/latest";
   int const timeout_ms = 10 * 1000;
   int const first_look_ms = 10 * 1000;           // the automatic look after start
   int const look_interval_ms = 3600 * 1000;      // then one every hour while running
