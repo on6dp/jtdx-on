@@ -2,6 +2,8 @@
 
 **English** · [Français](#français)
 
+### ⬇ [Download JTDX-ON / Télécharger JTDX-ON](https://github.com/on6dp/jtdx-on/releases)
+
 **JTDX-ON** is a build of JTDX for Windows 10 / 11 (64-bit) put together by Paul, **ON6DP**.
 It starts from [JTDX-VU](https://github.com/vu2cpl/jtdx-vu) by Manoj, VU2CPL, itself based on
 JTDX 2.2.159, and adds a DX cluster window, a second FT8 answer signal and a few practical tools.

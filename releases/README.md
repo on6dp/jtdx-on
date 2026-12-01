@@ -1,0 +1,18 @@
+# JTDX-ON — downloads / téléchargements
+
+**All versions are on the Releases page / Toutes les versions sont sur la page Releases :**
+
+## → https://github.com/on6dp/jtdx-on/releases
+
+| Version | Date | Files / Fichiers |
+|---|---|---|
+| 1.0.0-rc1 (test) | 2026-12-01 | [installer + zip](https://github.com/on6dp/jtdx-on/releases/tag/v1.0.0-rc1) |
+
+- `JTDX-ON-<version>-windows-x64-setup.exe` — Windows installer / installateur Windows.
+- `JTDX-ON-<version>-windows-x64.zip` — no installation: unzip, run `bin\jtdx.exe` / sans installation : décompresser, lancer `bin\jtdx.exe`.
+
+The program files are not stored in this folder: GitHub keeps them on the Releases page, where they
+download in one click without a GitHub account.
+
+Les fichiers du programme ne sont pas rangés dans ce dossier : GitHub les conserve sur la page
+Releases, où ils se téléchargent en un clic, sans compte GitHub.

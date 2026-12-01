@@ -7,10 +7,10 @@
 # certificate never goes into GitHub secrets.
 name: macos
 
+# ON6DP: JTDX-ON is built for Windows only for now; the macOS build is not
+# adapted to the new name, so it no longer starts on a version tag.
 on:
   workflow_dispatch:
-  push:
-    tags: ['v*']
 
 permissions:
   contents: write
