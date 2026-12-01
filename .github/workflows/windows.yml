@@ -6,6 +6,11 @@ name: windows
 
 on:
   workflow_dispatch:
+    inputs:
+      release:
+        description: "Publish as this release tag (for example v1.0.0-rc1); empty = test build only"
+        required: false
+        default: ""
   push:
     tags: ['v*']
 
@@ -158,13 +163,16 @@ jobs:
             JTDX-ON-*-windows-x64-setup.exe
 
       - name: Attach to release
-        if: startsWith(github.ref, 'refs/tags/')
+        if: startsWith(github.ref, 'refs/tags/') || inputs.release != ''
         shell: bash   # Git Bash has gh; the MSYS2 shell does not
         env:
           GH_TOKEN: ${{ github.token }}
+          RELEASE_INPUT: ${{ inputs.release }}
         run: |
-          # ON6DP: a tag with -rc is published as a pre-release; installer attached too
-          PRE=""; case "$GITHUB_REF_NAME" in *-rc*|*-beta*) PRE="--prerelease";; esac
+          # ON6DP: a tag with -rc is published as a pre-release; installer attached too.
+          # Started by hand with a release tag, the tag is created on this commit.
+          TAG="${RELEASE_INPUT:-$GITHUB_REF_NAME}"
+          PRE=""; case "$TAG" in *-rc*|*-beta*) PRE="--prerelease";; esac
           cat > notes.md <<'NOTES'
           **Windows 10 / 11 (64-bit)**
 
@@ -177,6 +185,6 @@ jobs:
           See the [README](https://github.com/on6dp/jtdx-on#readme) for what JTDX-ON adds. / Voir le README pour les nouveautés.
           NOTES
           sed -i 's/^          //' notes.md
-          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "JTDX-ON $GITHUB_REF_NAME" --notes-file notes.md $PRE
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --target "$GITHUB_SHA" --title "JTDX-ON $TAG" --notes-file notes.md $PRE
           FILES="$(ls JTDX-ON-*-windows-x64.zip JTDX-ON-*-windows-x64.zip.sha256 JTDX-ON-*-windows-x64-setup.exe 2>/dev/null)"
-          gh release upload "$GITHUB_REF_NAME" $FILES --clobber
+          gh release upload "$TAG" $FILES --clobber
