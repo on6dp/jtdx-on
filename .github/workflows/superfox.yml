@@ -1,0 +1,29 @@
+# JTDX-ON: quick check of the stand-alone SuperFox decoder (superfox/).
+# Builds sfrx and sfoxsim on Linux, makes a test signal and decodes it.
+name: superfox
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [superfox]
+    paths: ['superfox/**', '.github/workflows/superfox.yml']
+
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq gfortran libfftw3-dev libboost-dev cmake
+      - name: Build
+        run: |
+          cmake -S superfox -B sfb -DCMAKE_BUILD_TYPE=Release
+          cmake --build sfb -j4 2>&1 | tail -60
+          ls -la sfb/sfrx sfb/sfoxsim
+      - name: Self-test
+        run: |
+          mkdir t && cd t
+          ../sfb/sfoxsim 750 0.0 AW K1JT 5 1 0 0 1 -10 || true
+          ls -la
+          for f in *.wav; do echo "== $f"; ../sfb/sfrx 750 10 "$f" | tee out.txt; done
+          grep -q "K1JT" out.txt
