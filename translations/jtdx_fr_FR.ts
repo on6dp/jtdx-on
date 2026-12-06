@@ -5442,6 +5442,24 @@ Serveur UDP %2:%3</translation>
         <translation>DXCluster : TRX sur %1 kHz %2 pour %3 - Enable Tx est coupé</translation>
     </message>
     <message>
+        <source>Enable Super Hound mode (decode SuperFox)</source>
+        <translation>Activer le mode Super Hound (décodage SuperFox)</translation>
+    </message>
+    <message>
+        <source>FT8: also decode the SuperFox signal of a DXpedition (1.5 kHz wide, even periods).
+The Fox is searched around the Rx frequency (normally 750 Hz).</source>
+        <translation>FT8 : décoder aussi le signal SuperFox d&apos;une DXpédition (1,5 kHz de large, périodes paires).
+Le Fox est cherché autour de la fréquence Rx (normalement 750 Hz).</translation>
+    </message>
+    <message>
+        <source>Super Hound</source>
+        <translation>Super Hound</translation>
+    </message>
+    <message>
+        <source>The SuperFox decoder (sfrx) could not be started.</source>
+        <translation>Le décodeur SuperFox (sfrx) n&apos;a pas pu démarrer.</translation>
+    </message>
+    <message>
         <source>Answer 2 callers at once (FT8, second signal 60 Hz higher)</source>
         <translation>Répondre à 2 stations à la fois (FT8, second signal 60 Hz plus haut)</translation>
     </message>

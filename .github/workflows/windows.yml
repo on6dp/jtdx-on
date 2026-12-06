@@ -107,6 +107,7 @@ jobs:
           # installs before that are what we need
           cmake --install build || true
           test -f stage/bin/jtdx.exe
+          test -f stage/bin/sfrx.exe || cp build/superfox/sfrx.exe stage/bin/
           VER=$(sed -n 's/^set (JTDXVU_VERSION \(.*\))/\1/p' Versions.cmake)
           echo "VER=$VER" >> $GITHUB_ENV
           # CMake's fixup_bundle already copies DLLs + platform plugin; add
@@ -137,6 +138,15 @@ jobs:
           test -n "$(ls stage/bin | grep -i libssl)"
           cp COPYING stage/
           cp README.md stage/JTDX-ON-README.md
+
+      # ON6DP: the SuperFox decoder as it is shipped must decode a generated signal
+      - name: SuperFox self-test
+        run: |
+          mkdir sft && cd sft
+          ../build/superfox/sfoxsim.exe 750 0.0 AW K1JT 5 1 0 0 1 -12 || true
+          ../stage/bin/sfrx.exe 750 50 000000_000000.wav | tee out.txt
+          test "$(grep -c 'K1JT' out.txt)" -ge 6
+          cd .. && rm -rf sft
 
       - name: Package
         run: |

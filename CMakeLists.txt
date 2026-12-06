@@ -821,6 +821,8 @@ endif (WIN32)
 # sub-directories
 #
 add_subdirectory (samples)
+# ON6DP: stand-alone SuperFox decoder (sfrx), from WSJT-X sources
+add_subdirectory (superfox)
 if (WSJT_GENERATE_DOCS)
   add_subdirectory (doc)
 endif (WSJT_GENERATE_DOCS)

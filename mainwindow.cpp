@@ -1325,6 +1325,26 @@ MainWindow::MainWindow(bool multiple, QSettings * settings, QSharedMemory *shdme
         m_settings->setValue ("MultiAnswer/Enabled", on);
         if (!on) s2Clear ("switched off");
       });
+    // ON6DP: Super Hound (receive side of SuperFox)
+    m_actionSuperHound = new QAction {tr ("Enable Super Hound mode (decode SuperFox)"), this};
+    m_actionSuperHound->setCheckable (true);
+    m_actionSuperHound->setChecked (m_settings->value ("SuperHound/Enabled", false).toBool ());
+    m_actionSuperHound->setToolTip (tr ("FT8: also decode the SuperFox signal of a DXpedition (1.5 kHz wide, even periods).\n"
+                                        "The Fox is searched around the Rx frequency (normally 750 Hz)."));
+    ui->menuDXpedition->addAction (m_actionSuperHound);
+    connect (m_actionSuperHound, &QAction::toggled, this, [this] (bool on) {
+        m_settings->setValue ("SuperHound/Enabled", on);
+        if (on && m_mode == "FT8") ui->RxFreqSpinBox->setValue (750);
+      });
+    m_sfrxProc.setProcessChannelMode (QProcess::SeparateChannels);
+    connect (&m_sfrxProc, static_cast<void (QProcess::*) (int, QProcess::ExitStatus)> (&QProcess::finished),
+             this, [this] (int, QProcess::ExitStatus) { sfFinished (); });
+    connect (&m_sfrxProc, &QProcess::errorOccurred, this, [this] (QProcess::ProcessError e) {
+        if (e == QProcess::FailedToStart) {
+          m_actionSuperHound->setChecked (false);
+          JTDXMessageBox::warning_message (this, "", tr ("Super Hound"), tr ("The SuperFox decoder (sfrx) could not be started."));
+        }
+      });
     // "Auto CQ": Call Non-Stop in the FT modes, JTTY Auto CQ in JTTY.  It sits
     // in the right-hand button column directly under Monitor, in every mode,
     // so it is always in the same place (JTTY hides Bypass / 1 QSO / AnsB4,
@@ -4001,6 +4021,60 @@ void MainWindow::freezeDecode(int n)                          //freezeDecode()
   }
 }
 
+// ON6DP: Super Hound.  The period's audio is written to a .wav in the temporary
+// folder and decoded by sfrx, a program of its own built from the WSJT-X
+// SuperFox sources; what it prints is shown like any other FT8 decode.
+void MainWindow::sfStart ()
+{
+  if (!m_actionSuperHound || !m_actionSuperHound->isChecked () || m_mode != "FT8") return;
+  if (dec_data.params.newdat == 0 || dec_data.params.nagain != 0) return;   // only once per period
+  if (m_sfrxProc.state () != QProcess::NotRunning) return;
+  int const nutc = dec_data.params.nutc;
+  if (!m_diskData && (nutc % 100) % 30 != 0) return;      // a SuperFox transmits in the even periods
+  int const nmax = 15 * 12000;
+  int have = m_diskData ? nmax : qBound (0, int (dec_data.params.npts8) * 8, nmax);
+  QVector<qint16> wave (nmax, 0);
+  memcpy (wave.data (), dec_data.d2, have * sizeof (qint16));
+  QDir dir {m_config.temp_dir ()};
+  if (!m_sfWav.isEmpty ()) QFile::remove (m_sfWav);
+  m_sfWav = dir.absoluteFilePath (QString ("%1_%2.wav")
+                                  .arg (m_jtdxtime->currentDateTimeUtc2 ().toString ("yyMMdd"))
+                                  .arg (nutc, 6, 10, QChar {'0'}));
+  QFile f {m_sfWav};
+  if (!f.open (QIODevice::WriteOnly)) return;
+  QDataStream out {&f};
+  out.setByteOrder (QDataStream::LittleEndian);
+  quint32 const bytes = nmax * 2;
+  f.write ("RIFF", 4); out << quint32 (36 + bytes);
+  f.write ("WAVEfmt ", 8); out << quint32 (16) << quint16 (1) << quint16 (1) << quint32 (12000) << quint32 (24000) << quint16 (2) << quint16 (16);
+  f.write ("data", 4); out << bytes;
+  f.write (reinterpret_cast<char const *> (wave.constData ()), bytes);
+  f.close ();
+  m_sfrxProc.setWorkingDirectory (dir.absolutePath ());
+  m_sfrxProc.start (QDir::toNativeSeparators (m_appDir) + QDir::separator () + "sfrx",
+                    {QString::number (ui->RxFreqSpinBox->value ()), "50", QFileInfo {m_sfWav}.fileName ()});
+}
+
+void MainWindow::sfFinished ()
+{
+  QByteArray const all = m_sfrxProc.readAllStandardOutput ();
+  // sfrx prints   hhmmss snr  dt freq ~  message
+  static QRegularExpression const re {R"(^\s*(\d{6})\s+(-?\d+)\s+(-?\d+\.\d)\s+(\d+)\s+~\s+(.+?)\s*$)"};
+  for (auto const& raw : all.split ('\n')) {
+    auto const m = re.match (QString::fromLatin1 (raw));
+    if (!m.hasMatch ()) continue;
+    QString const msg = m.captured (5);
+    if (msg.startsWith ('$')) continue;      // "$VERIFY$ call otp": the Fox's signature, not checked here
+    m_sfLines << QString ("%1%2%3%4 ~ %5 \n")
+                   .arg (m.captured (1))
+                   .arg (m.captured (2).toInt (), 4)
+                   .arg (m.captured (3).toDouble (), 5, 'f', 1)
+                   .arg (m.captured (4).toInt (), 5)
+                   .arg (msg.leftJustified (26, ' ')).toLatin1 ();
+  }
+  if (!m_sfLines.isEmpty ()) readFromStdout ();
+}
+
 void MainWindow::decode()                                       //decode()
 {
   if (m_mode == "JTTY") { m_manualDecode=false; return; }   // JTDX-VU: JTTY decodes in dataSink, never with jtdxjt9
@@ -4150,6 +4224,7 @@ void MainWindow::decode()                                       //decode()
   }
   memcpy(to, from, qMin(mem_jtdxjt9->size(), size));
   QFile {m_config.temp_dir ().absoluteFilePath (".lock")}.remove (); // Allow jtdxjt9 to start
+  sfStart ();   // ON6DP: Super Hound
   if(m_config.write_decoded_debug()) {
     QString swl{""}, cycles{""};
     if(m_mode=="FT8") {
@@ -4674,8 +4749,9 @@ void MainWindow::process_Auto()
 
 void MainWindow::readFromStdout()                             //readFromStdout
 {
-  while(proc_jtdxjt9.canReadLine()) {
-    QByteArray t=proc_jtdxjt9.readLine();
+  while(!m_sfLines.isEmpty () || proc_jtdxjt9.canReadLine()) {
+    // ON6DP: SuperFox messages from sfrx go through the same path as jtdxjt9's
+    QByteArray t=!m_sfLines.isEmpty () ? m_sfLines.takeFirst () : proc_jtdxjt9.readLine();
     if(t.startsWith("<DecodeFinished>")) {
       dec_data.params.nstophint=1;
       m_bDecoded = t.mid (20).trimmed ().toInt () > 0;

@@ -739,6 +739,13 @@ private:
   QVector<float> m_s2Wave;
   int m_s2PendingLogs {0};
   QAction * m_actionMultiAnswer {nullptr};
+  // ON6DP: Super Hound - SuperFox signals are decoded by the separate sfrx program
+  QAction * m_actionSuperHound {nullptr};
+  QProcess m_sfrxProc;
+  QList<QByteArray> m_sfLines;
+  QString m_sfWav;
+  void sfStart ();
+  void sfFinished ();
   void s2Decoded (QString const& message, int snr);
   void s2DecodeFinished ();
   void s2Clear (QString const& why);
