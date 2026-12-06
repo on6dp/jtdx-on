@@ -282,3 +282,34 @@ int killbyname(const char *szToTerminate)
   FreeLibrary(hInstLib);
   return 0;
 }
+
+
+// ON6DP: stop every process called szName whose program file lies in the
+// folder szDir (and nowhere else), so that only this installation's own
+// leftover decoders go - never those of another JTDX installed elsewhere.
+// Returns the number of processes stopped.
+int killinfolder(const char *szName, const char *szDir)
+{
+  int stopped=0;
+  size_t dirLen=strlen(szDir);
+  HANDLE snap=CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS,0);
+  if(snap==INVALID_HANDLE_VALUE) return 0;
+  PROCESSENTRY32 pe;
+  pe.dwSize=sizeof(pe);
+  if(Process32First(snap,&pe)) {
+    do {
+      if(_stricmp(pe.szExeFile,szName)!=0) continue;
+      HANDLE h=OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION|PROCESS_TERMINATE,FALSE,pe.th32ProcessID);
+      if(!h) continue;
+      char path[MAX_PATH*2];
+      DWORD len=sizeof(path);
+      if(QueryFullProcessImageNameA(h,0,path,&len) && len>dirLen
+         && _strnicmp(path,szDir,dirLen)==0 && (path[dirLen]=='\\' || path[dirLen]=='/')) {
+        if(TerminateProcess(h,0)) ++stopped;
+      }
+      CloseHandle(h);
+    } while(Process32Next(snap,&pe));
+  }
+  CloseHandle(snap);
+  return stopped;
+}

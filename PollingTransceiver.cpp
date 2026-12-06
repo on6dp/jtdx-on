@@ -295,8 +295,18 @@ void PollingTransceiver::handle_timeout ()
     {
       message = tr ("Unexpected rig error");
     }
-  if (!message.isEmpty ())
+  // ON6DP: one bad answer is not a lost rig. When another program shares the
+  // CAT port (a serial port splitter), its answers arrive mixed with ours and a
+  // poll fails now and then; the next one succeeds. Only several failed polls
+  // in a row mean that the rig is gone. Commands (frequency, mode, PTT) are
+  // not covered: an error there is still reported at once.
+  if (message.isEmpty ())
     {
+      poll_failures_ = 0;
+    }
+  else if (++poll_failures_ >= 6)
+    {
+      poll_failures_ = 0;
       offline (message);
     }
   }

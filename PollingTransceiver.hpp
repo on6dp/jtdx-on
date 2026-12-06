@@ -72,6 +72,7 @@ private:
   Transceiver::TransceiverState next_state_;
 
   unsigned retries_;            // number of incorrect polls left
+  unsigned poll_failures_ {0};  // ON6DP: polls failed in a row
   std::string debug_file_;
   JTDXDateTime * m_jtdxtime;
 

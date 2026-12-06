@@ -6,6 +6,7 @@
 
 | Version | Date | Files / Fichiers |
 |---|---|---|
+| 1.0.0-rc3 (test) | 2026-12-06 | [installer + zip](https://github.com/on6dp/jtdx-on/releases/tag/v1.0.0-rc3) — CAT port shared with another program / port CAT partagé avec un autre programme |
 | 1.0.0-rc2 (test) | 2026-12-06 | [installer + zip](https://github.com/on6dp/jtdx-on/releases/tag/v1.0.0-rc2) — runs beside a stock JTDX / cohabite avec un JTDX d'origine |
 | 1.0.0-rc1 (test) | 2026-12-01 | [installer + zip](https://github.com/on6dp/jtdx-on/releases/tag/v1.0.0-rc1) |
 

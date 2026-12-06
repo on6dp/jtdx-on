@@ -1051,21 +1051,13 @@ MainWindow::MainWindow(bool multiple, QSettings * settings, QSharedMemory *shdme
 #ifdef WIN32
   if (!m_multiple)
     {
-      while(true)
-        {
-          // ON6DP: our decoder has its own name (jtdxonjt9.exe), so a stock JTDX
-          // running beside us keeps its jtdxjt9.exe and does not take ours.
-          // 0 = a decoder left over from an earlier run was stopped: go on
-          // quietly and look for another; 603 = none left; anything else is a
-          // real error, reported once.
-          int iret=killbyname("jtdxonjt9.exe");
-          if(iret == 603) break;
-          if(iret == 0) continue;
-          JTDXMessageBox::warning_message (this, "", tr ("Error Killing jtdxonjt9.exe Process")
-                                         , tr ("KillByName return code: %1")
-                                         .arg (iret));
-          break;
-        }
+      // ON6DP: stop the decoders an earlier run of THIS installation left behind
+      // (under the present name and the one used up to 1.0.0-rc1). They are told
+      // apart by the folder of their program file, so a stock JTDX installed
+      // elsewhere keeps its own jtdxjt9.exe.
+      QByteArray const ownDir = QDir::toNativeSeparators (m_appDir).toLocal8Bit ();
+      killinfolder ("jtdxonjt9.exe", ownDir.constData ());
+      killinfolder ("jtdxjt9.exe", ownDir.constData ());
     }
 #endif
 

@@ -1,7 +1,7 @@
 # JTDX-VU version (what the operator sees: title, About, Info.plist, PSK Reporter,
 # the zip names). Test builds before a release are X.Y.Z-rcN; the release is X.Y.Z.
 # ON6DP: JTDX-ON 1.0.0 starts from JTDX-VU 0.7.7-rc1
-set (JTDXVU_VERSION 1.0.0-rc2)
+set (JTDXVU_VERSION 1.0.0-rc3)
 
 # Version number components (upstream JTDX base, left as released)
 set (WSJTX_VERSION_MAJOR 2)

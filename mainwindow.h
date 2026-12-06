@@ -995,6 +995,7 @@ private:
 };
 
 extern int killbyname(const char* progName);
+extern int killinfolder(const char* progName, const char* folder);   // ON6DP
 extern void getDev(int* numDevices,char hostAPI_DeviceName[][50],
                    int minChan[], int maxChan[],
                    int minSpeed[], int maxSpeed[]);
