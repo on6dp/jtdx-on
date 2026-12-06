@@ -18,7 +18,7 @@ jobs:
       - name: Build
         run: |
           cmake -S superfox -B sfb -DCMAKE_BUILD_TYPE=Release
-          cmake --build sfb -j4 2>&1 | tail -60
+          cmake --build sfb -j4 -- -k 2>&1 | grep -E "Error|error|undefined|Built target" | head -80 || true
           ls -la sfb/sfrx sfb/sfoxsim
       - name: Self-test
         run: |

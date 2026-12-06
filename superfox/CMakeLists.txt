@@ -26,8 +26,14 @@ file (GLOB SFOX_F90
   ${W}/superfox/*.f90 ${W}/superfox/qpc/*.f90)
 # include files and the two main programs are not library sources
 set (SFOX_NOT_SOURCES
-  ${W}/pfx.f90 ${W}/jt9sync.f90 ${W}/ft4/ft4_params.f90 ${W}/ft8/ft8_params.f90
-  ${W}/superfox/ft8_params.f90 ${W}/superfox/gtag.f90
+  ${W}/ft4/ft4_params.f90
+  ${W}/ft8/ft8_params.f90
+  ${W}/ft8/ldpc_174_91_c_generator.f90
+  ${W}/ft8/ldpc_174_91_c_parity.f90
+  ${W}/jt9sync.f90
+  ${W}/pfx.f90
+  ${W}/superfox/ft8_params.f90
+  ${W}/superfox/gtag.f90
   ${W}/superfox/sfrx.f90 ${W}/superfox/sfoxsim.f90)
 list (REMOVE_ITEM SFOX_F90 ${SFOX_NOT_SOURCES})
 file (GLOB SFOX_C ${W}/superfox/qpc/*.c)
