@@ -822,7 +822,22 @@ endif (WIN32)
 #
 add_subdirectory (samples)
 # ON6DP: stand-alone SuperFox decoder (sfrx), from WSJT-X sources
-add_subdirectory (superfox)
+# It is configured and built as a project of its own (own build folder): its
+# Fortran modules have the same names as JTDX's (packjt77...) and must not meet.
+include (ExternalProject)
+ExternalProject_Add (superfox
+  SOURCE_DIR ${CMAKE_SOURCE_DIR}/superfox
+  BINARY_DIR ${CMAKE_BINARY_DIR}/superfox
+  CMAKE_ARGS
+    -DCMAKE_BUILD_TYPE=Release
+    -DCMAKE_C_COMPILER=${CMAKE_C_COMPILER}
+    -DCMAKE_CXX_COMPILER=${CMAKE_CXX_COMPILER}
+    -DCMAKE_Fortran_COMPILER=${CMAKE_Fortran_COMPILER}
+    -DCMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}
+  BUILD_ALWAYS 1
+  INSTALL_COMMAND ""
+  )
+install (PROGRAMS ${CMAKE_BINARY_DIR}/superfox/sfrx${CMAKE_EXECUTABLE_SUFFIX} DESTINATION ${CMAKE_INSTALL_BINDIR})
 if (WSJT_GENERATE_DOCS)
   add_subdirectory (doc)
 endif (WSJT_GENERATE_DOCS)
