@@ -13,7 +13,7 @@ QSharedMemory mem_jtdxjt9;
 
 // Semaphore not changed, as the acquire/release calls do not 
 // appear to be used anywhere.  
-QSystemSemaphore sem_jtdxjt9("sem_jtdxjt9", 1, QSystemSemaphore::Open);
+QSystemSemaphore sem_jtdxjt9("sem_jtdxonjt9", 1, QSystemSemaphore::Open);   // ON6DP: not shared with a stock JTDX
 
 extern "C" {
   bool attach_jtdxjt9_();

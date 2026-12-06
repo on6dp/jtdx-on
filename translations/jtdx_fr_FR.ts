@@ -4820,8 +4820,8 @@ ou sélectionnez une macro prédéfinie dans la liste déroulante.
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="969"/>
-        <source>Error Killing jtdxjt9.exe Process</source>
-        <translation>Processus d&apos;élimination des erreurs jtdxjt9.exe</translation>
+        <source>Error Killing jtdxonjt9.exe Process</source>
+        <translation>Impossible d&apos;arrêter le décodeur jtdxonjt9.exe resté en mémoire</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="947"/>

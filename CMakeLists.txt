@@ -1199,6 +1199,9 @@ add_executable (rjtty lib/jtty/tools/rjtty.f90)
 target_link_libraries (rjtty wsjt_fort wsjt_cxx ${FFTW3_LIBRARIES})
 
 add_executable (jtdxjt9 lib/jt9.f90 lib/jt9a.f90 ${jt9_CXXSRCS} jtdx.rc ${jtdjt9_VERSION_RESOURCES})
+# ON6DP: the program file is jtdxonjt9, so that JTDX-ON and a stock JTDX do not
+# stop each other's decoder (both look for theirs by file name at start)
+set_target_properties (jtdxjt9 PROPERTIES OUTPUT_NAME jtdxonjt9)
 if (${OPENMP_FOUND} OR APPLE)
   if (APPLE)
     # On  Mac  we don't  have  working  OpenMP  support in  the  C/C++

@@ -8,7 +8,7 @@
 It starts from [JTDX-VU](https://github.com/vu2cpl/jtdx-vu) by Manoj, VU2CPL, itself based on
 JTDX 2.2.159, and adds a DX cluster window, a second FT8 answer signal and a few practical tools.
 
-> **Status: test version (1.0.0-rc1).** The JTDX-ON additions compile and are being tried on the air.
+> **Status: test version (1.0.0-rc2).** The JTDX-ON additions compile and are being tried on the air.
 > They have not yet been proven by long use. Keep your usual JTDX installed alongside: JTDX-ON does
 > not change it.
 
@@ -83,7 +83,7 @@ unchanged.
 Elle part de [JTDX-VU](https://github.com/vu2cpl/jtdx-vu) de Manoj, VU2CPL, lui-même dérivé de
 JTDX 2.2.159, et y ajoute une fenêtre DXCluster, une double réponse en FT8 et quelques outils pratiques.
 
-> **État : version de test (1.0.0-rc1).** Les nouveautés de JTDX-ON compilent et sont en cours d'essai
+> **État : version de test (1.0.0-rc2).** Les nouveautés de JTDX-ON compilent et sont en cours d'essai
 > sur l'air. Elles n'ont pas encore été validées par un usage prolongé. Gardez votre JTDX habituel
 > installé à côté : JTDX-ON ne le modifie pas.
 
