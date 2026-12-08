@@ -1434,7 +1434,7 @@
 }</string>
                 </property>
                 <property name="text">
-                 <string>Hound</string>
+                 <string>Fox/Hound</string>
                 </property>
                 <property name="checkable">
                  <bool>true</bool>

@@ -1332,10 +1332,19 @@ MainWindow::MainWindow(bool multiple, QSettings * settings, QSharedMemory *shdme
     m_actionSuperHound->setToolTip (tr ("FT8: also decode the SuperFox signal of a DXpedition (1.5 kHz wide, even periods).\n"
                                         "The Fox is searched around the Rx frequency (normally 750 Hz)."));
     ui->menuDXpedition->addAction (m_actionSuperHound);
+    // the same thing as a button under Fox/Hound: green = on
+    m_superFoxButton = new QPushButton {tr ("SuperFox"), this};
+    m_superFoxButton->setCheckable (true);
+    m_superFoxButton->setMaximumHeight (40);
+    m_superFoxButton->setToolTip (m_actionSuperHound->toolTip ());
+    ui->gridLayout->addWidget (m_superFoxButton, 5, 2);
+    connect (m_superFoxButton, &QPushButton::clicked, m_actionSuperHound, &QAction::setChecked);
     connect (m_actionSuperHound, &QAction::toggled, this, [this] (bool on) {
         m_settings->setValue ("SuperHound/Enabled", on);
         if (on && m_mode == "FT8") ui->RxFreqSpinBox->setValue (750);
+        sfButtonLook ();
       });
+    sfButtonLook ();
     m_sfrxProc.setProcessChannelMode (QProcess::SeparateChannels);
     connect (&m_sfrxProc, static_cast<void (QProcess::*) (int, QProcess::ExitStatus)> (&QProcess::finished),
              this, [this] (int, QProcess::ExitStatus) { sfFinished (); });
@@ -4019,6 +4028,15 @@ void MainWindow::freezeDecode(int n)                          //freezeDecode()
     if((n%100)==2) on_DecodeButton_clicked (true);
     dec_data.params.nagainfil=1;
   }
+}
+
+void MainWindow::sfButtonLook ()
+{
+  if (!m_superFoxButton || !m_actionSuperHound) return;
+  bool const on = m_actionSuperHound->isChecked ();
+  m_superFoxButton->setChecked (on);
+  if (on) m_superFoxButton->setStyleSheet (QString ("QPushButton {color: %1;background: %2;border-style: solid;border-width: 1px;border-radius: 5px;border-color: %3;min-width: 5em;padding: 3px}").arg (Radio::convert_dark ("#000000", m_useDarkStyle), Radio::convert_dark ("#00ff00", m_useDarkStyle), Radio::convert_dark ("#000000", m_useDarkStyle)));
+  else m_superFoxButton->setStyleSheet (QString ("QPushButton {color: %1;background: %2;border-style: solid;border-width: 1px;border-color: %3;min-width: 5em;padding: 3px}").arg (Radio::convert_dark ("#000000", m_useDarkStyle), Radio::convert_dark ("#e1e1e1", m_useDarkStyle), Radio::convert_dark ("#adadad", m_useDarkStyle)));
 }
 
 // ON6DP: Super Hound.  The period's audio is written to a .wav in the temporary
