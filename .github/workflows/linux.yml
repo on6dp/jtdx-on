@@ -64,7 +64,7 @@ jobs:
           cpack -G DEB
           ls -la *.deb
           dpkg-deb -I JTDX-ON-*.deb
-          dpkg-deb -c JTDX-ON-*.deb | awk '{print $6}' | grep -E "bin/|applications|pixmaps" 
+          dpkg-deb -c JTDX-ON-*.deb | grep -E "bin/|applications|pixmaps"
           ldd jtdx | grep -i hamlib && { echo "hamlib is not static"; exit 1; } || true
           sha256sum JTDX-ON-*.deb > "$(ls JTDX-ON-*.deb).sha256"
 
@@ -77,7 +77,8 @@ jobs:
           export DEBIAN_FRONTEND=noninteractive
           apt-get update -qq
           apt-get install -y -qq /w/jtdx-on.deb xvfb > /dev/null
-          ls -la /usr/bin/jtdx /usr/bin/jtdxonjt9 /usr/bin/sfrx
+          dpkg -L jtdx-on | grep -E "bin/" || true
+          ls -la /usr/local/bin/jtdx /usr/local/bin/jtdxonjt9 /usr/local/bin/sfrx
           set +e
           HOME=/tmp timeout 20 xvfb-run -a jtdx > /tmp/out.txt 2>&1
           rc=$?
