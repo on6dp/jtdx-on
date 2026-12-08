@@ -1,7 +1,8 @@
 [Desktop Entry]
 Version=1.0
 Name=JTDX-ON
-Comment=JTDX-VU for VUCG - weak-signal digital modes (JTDX based)
+Comment=JTDX-ON by ON6DP - weak-signal digital modes (FT8, FT4, FT2, JTTY...)
+Comment[fr]=JTDX-ON par ON6DP - modes numériques signaux faibles (FT8, FT4, FT2, JTTY...)
 Exec=jtdx
 Icon=jtdx_icon
 Terminal=false
