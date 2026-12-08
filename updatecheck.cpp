@@ -9,6 +9,7 @@
 #include <QNetworkReply>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QJsonArray>
 #include <QJsonParseError>
 #include <QRegularExpression>
 #include <QDateTime>
@@ -28,8 +29,8 @@
 
 namespace
 {
-  char const * const latest_release_api = "https://api.github.com/repos/on6dp/jtdx-on/releases/latest";
-  char const * const releases_page = "https://github.com/on6dp/jtdx-on/releases/latest";
+  char const * const latest_release_api = "https://api.github.com/repos/on6dp/jtdx-on/releases?per_page=1";   // ON6DP: the newest one, test versions included (/latest answers 404 while there are only pre-releases)
+  char const * const releases_page = "https://github.com/on6dp/jtdx-on/releases";
   int const timeout_ms = 10 * 1000;
   int const first_look_ms = 10 * 1000;           // the automatic look after start
   int const look_interval_ms = 3600 * 1000;      // then one every hour while running
@@ -231,9 +232,9 @@ void UpdateCheck::on_reply (QNetworkReply * reply)
 
   QJsonParseError error;
   auto const document = QJsonDocument::fromJson (body, &error);
-  auto const release = document.object ();
+  auto const release = document.isArray () ? document.array ().at (0).toObject () : document.object ();
   auto const tag = release.value ("tag_name").toString ().trimmed ();
-  if (error.error != QJsonParseError::NoError || !document.isObject () || tag.isEmpty ())
+  if (error.error != QJsonParseError::NoError || tag.isEmpty ())
     {
       report_failure (tr ("unexpected reply from GitHub"));
       return;
