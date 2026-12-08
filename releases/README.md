@@ -6,12 +6,14 @@
 
 | Version | Date | Files / Fichiers |
 |---|---|---|
+| 1.0.0-rc5 (test) | 2026-12-08 | [installer + zip + Linux .deb](https://github.com/on6dp/jtdx-on/releases/tag/v1.0.0-rc5) — first Linux package, SuperFox and Fox/Hound buttons, DX cluster comments aligned / premier paquet Linux, boutons SuperFox et Fox/Hound, commentaires DXCluster alignés |
 | 1.0.0-rc4 (test) | 2026-12-08 | [installer + zip](https://github.com/on6dp/jtdx-on/releases/tag/v1.0.0-rc4) — Super Hound: SuperFox decoding / décodage SuperFox (menu DXpedition) |
 | 1.0.0-rc3 (test) | 2026-12-06 | [installer + zip](https://github.com/on6dp/jtdx-on/releases/tag/v1.0.0-rc3) — CAT port shared with another program / port CAT partagé avec un autre programme |
 | 1.0.0-rc2 (test) | 2026-12-06 | [installer + zip](https://github.com/on6dp/jtdx-on/releases/tag/v1.0.0-rc2) — runs beside a stock JTDX / cohabite avec un JTDX d'origine |
 | 1.0.0-rc1 (test) | 2026-12-01 | [installer + zip](https://github.com/on6dp/jtdx-on/releases/tag/v1.0.0-rc1) |
 
 - `JTDX-ON-<version>-windows-x64-setup.exe` — Windows installer / installateur Windows.
+- `JTDX-ON-<version>-linux-amd64.deb` — Ubuntu 22.04+ / Debian 12+ / Mint 21+ : `sudo apt install ./JTDX-ON-<version>-linux-amd64.deb`
 - `JTDX-ON-<version>-windows-x64.zip` — no installation: unzip, run `bin\jtdx.exe` / sans installation : décompresser, lancer `bin\jtdx.exe`.
 
 The program files are not stored in this folder: GitHub keeps them on the Releases page, where they

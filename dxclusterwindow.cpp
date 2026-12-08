@@ -10,6 +10,7 @@
 #include <QTimer>
 #include <QSettings>
 #include <QRegularExpression>
+#include <QFontDatabase>
 
 namespace
 {
@@ -296,6 +297,9 @@ void DXClusterWindow::addSpot (QString const& utc, double kHz, QString const& ca
       auto item = new QTableWidgetItem {cells.at (col)};
       if (col == ColFreq) item->setTextAlignment (Qt::AlignRight | Qt::AlignVCenter);
       if (col == ColCall) {auto f = item->font (); f.setBold (true); item->setFont (f);}
+      // the cluster lays the comment out in columns (mode, report, state...): a
+      // fixed-pitch font keeps them under one another
+      if (col == cells.size () - 1) {auto f = QFontDatabase::systemFont (QFontDatabase::FixedFont); if (table_->font ().pointSizeF () > 0) f.setPointSizeF (table_->font ().pointSizeF ()); f.setBold (item->font ().bold ()); item->setFont (f);}
       table_->setItem (row, col, item);
     }
   table_->setRowHidden (row, !modeShown (mode));

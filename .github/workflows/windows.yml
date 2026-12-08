@@ -187,6 +187,7 @@ jobs:
           **Windows 10 / 11 (64-bit)**
 
           - `JTDX-ON-…-windows-x64-setup.exe` — installer (desktop and Start menu shortcuts, no administrator rights). / Installateur (raccourcis bureau et menu Démarrer, sans droits administrateur).
+          - `JTDX-ON-…-linux-amd64.deb` — Ubuntu 22.04+ / Debian 12+ / Mint 21+: `sudo apt install ./JTDX-ON-…-linux-amd64.deb` (added a few minutes after the Windows files / ajouté quelques minutes après les fichiers Windows).
           - `JTDX-ON-…-windows-x64.zip` — no installation: unzip and run `bin\jtdx.exe`. / Sans installation : décompresser et lancer `bin\jtdx.exe`.
 
           The program is not signed: Windows may show "unknown publisher" → *More info* → *Run anyway*.

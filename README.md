@@ -55,11 +55,26 @@ The files offered:
 Settings and log are in `C:\Users\<you>\AppData\Local\JTDX-ON`. The log file `wsjtx_log.adi` must be
 directly in that folder, not in the `save` subfolder.
 
+### Linux (Ubuntu / Debian / Mint, 64-bit PC)
+
+From 1.0.0-rc5 there is a package `JTDX-ON-<version>-linux-amd64.deb` on the Releases page, for
+Ubuntu 22.04 or newer, Debian 12 or newer and Linux Mint 21 or newer. In a terminal, in the folder of
+the download:
+
+    sudo apt install ./JTDX-ON-<version>-linux-amd64.deb
+
+Then start **JTDX-ON** from the applications menu, or type `jtdx`. For the CAT serial port, add
+yourself once to the `dialout` group (`sudo usermod -aG dialout $USER`, then log out and in).
+Settings and log are in `~/.local/share/JTDX-ON` and `~/.config/JTDX-ON.ini`. Hamlib 4.7 is built
+in. The package is installed and started automatically on each of these systems when it is built, but
+it has not been used on the air yet: reports are welcome.
+
 ## Building
 
 The Windows build is done by GitHub Actions (`.github/workflows/windows.yml`) with MSYS2 UCRT64, Qt 5,
-gfortran and Hamlib 4.7; the installer is made by Inno Setup (`jtdx-on.iss`). The macOS and Linux
-builds described in the JTDX-VU documentation have not been carried over or tested for JTDX-ON.
+gfortran and Hamlib 4.7; the installer is made by Inno Setup (`jtdx-on.iss`). The Linux package is
+built the same way (`.github/workflows/linux.yml`, Ubuntu 22.04, Hamlib linked statically). The macOS
+build described in the JTDX-VU documentation has not been carried over or tested for JTDX-ON.
 
 ## Credits and licence
 
@@ -132,12 +147,27 @@ Les fichiers proposés :
 Les réglages et le log sont dans `C:\Users\<vous>\AppData\Local\JTDX-ON`. Le fichier de log
 `wsjtx_log.adi` doit se trouver directement dans ce dossier, pas dans le sous-dossier `save`.
 
+### Linux (Ubuntu / Debian / Mint, PC 64 bits)
+
+À partir de la 1.0.0-rc5, la page Releases propose un paquet `JTDX-ON-<version>-linux-amd64.deb`,
+pour Ubuntu 22.04 ou plus récent, Debian 12 ou plus récent et Linux Mint 21 ou plus récent. Dans un
+terminal, dans le dossier du téléchargement :
+
+    sudo apt install ./JTDX-ON-<version>-linux-amd64.deb
+
+Lancez ensuite **JTDX-ON** depuis le menu des applications, ou tapez `jtdx`. Pour le port série du
+CAT, ajoutez-vous une fois au groupe `dialout` (`sudo usermod -aG dialout $USER`, puis fermez et
+rouvrez la session). Réglages et log sont dans `~/.local/share/JTDX-ON` et `~/.config/JTDX-ON.ini`.
+Hamlib 4.7 est intégré. À chaque fabrication, le paquet est installé et démarré automatiquement sur
+chacun de ces systèmes, mais il n'a pas encore servi sur l'air : les retours sont bienvenus.
+
 ## Compiler
 
 La compilation Windows est faite par GitHub Actions (`.github/workflows/windows.yml`) avec MSYS2
 UCRT64, Qt 5, gfortran et Hamlib 4.7 ; l'installateur est produit par Inno Setup (`jtdx-on.iss`).
-Les compilations macOS et Linux décrites dans la documentation de JTDX-VU n'ont pas été reprises ni
-testées pour JTDX-ON.
+Le paquet Linux est fabriqué de la même façon (`.github/workflows/linux.yml`, Ubuntu 22.04, Hamlib
+lié statiquement). La compilation macOS décrite dans la documentation de JTDX-VU n'a pas été reprise
+ni testée pour JTDX-ON.
 
 ## Crédits et licence
 
