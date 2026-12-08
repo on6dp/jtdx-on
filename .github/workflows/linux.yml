@@ -1,0 +1,108 @@
+# JTDX-ON for Linux PCs (x86-64): a .deb for Ubuntu 22.04+ / Debian 12+ / Mint 21+.
+# Built on Ubuntu 22.04 (the oldest of them, so the package runs on the newer
+# ones), with Hamlib 4.7.2 linked in statically: the distributions' own Hamlib
+# is older and the package then needs none.
+# Runs on demand; with a "release" tag the .deb is added to that release.
+name: linux
+
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: 'Existing release tag to add the .deb to (e.g. v1.0.0-rc4); empty = build only'
+        required: false
+        default: ''
+  push:
+    branches: [linux]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq build-essential gfortran cmake ninja-build pkg-config \
+            qtbase5-dev qtmultimedia5-dev libqt5serialport5-dev libqt5websockets5-dev qttools5-dev qttools5-dev-tools \
+            libqt5svg5-dev libqt5multimedia5-plugins libfftw3-dev libboost-all-dev libusb-1.0-0-dev libudev-dev \
+            libreadline-dev xvfb
+
+      - name: Hamlib (static)
+        run: |
+          curl -sSfL -o hamlib.tar.gz https://github.com/Hamlib/Hamlib/releases/download/4.7.2/hamlib-4.7.2.tar.gz
+          echo "ae1fcf2dbc80ea0786ea8f047b09399c3f7737d1930442f61a031708ed33e88f  hamlib.tar.gz" | sha256sum -c -
+          tar xzf hamlib.tar.gz
+          cd hamlib-4.7.2
+          CFLAGS="-g -O2 -fPIC -include assert.h" ./configure --prefix="$HOME/hamlib" --enable-static --disable-shared \
+            --without-readline --without-indi --without-cxx-binding > /dev/null
+          make -j 4 > /dev/null
+          make install > /dev/null
+          ls -la "$HOME/hamlib/lib"
+
+      - name: Configure
+        run: |
+          export PKG_CONFIG_PATH="$HOME/hamlib/lib/pkgconfig"
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_PREFIX_PATH="$HOME/hamlib" \
+            -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+            -DWSJT_GENERATE_DOCS=OFF -DWSJT_SKIP_MANPAGES=ON \
+            -DCMAKE_INSTALL_PREFIX=/usr
+
+      - name: Build
+        run: cmake --build build -j 4 2>&1 | grep -vE "Warning:|warning:|^\s*$|\|\s|~|\^|note:" | tail -150; test ${PIPESTATUS[0]} -eq 0
+
+      - name: Package
+        run: |
+          cd build
+          cpack -G DEB
+          ls -la *.deb
+          dpkg-deb -I JTDX-ON-*.deb
+          dpkg-deb -c JTDX-ON-*.deb | grep -E "bin/|applications|pixmaps"
+          ldd jtdx | grep -i hamlib && { echo "hamlib is not static"; exit 1; } || true
+          sha256sum JTDX-ON-*.deb > "$(ls JTDX-ON-*.deb).sha256"
+
+      # install the package on clean systems and start the program for 20 s
+      - name: Install test
+        run: |
+          cp build/JTDX-ON-*.deb jtdx-on.deb
+          cat > t.sh <<'EOS'
+          set -e
+          export DEBIAN_FRONTEND=noninteractive
+          apt-get update -qq
+          apt-get install -y -qq /w/jtdx-on.deb xvfb > /dev/null
+          dpkg -L jtdx-on | grep -E "bin/" || true
+          ls -la /usr/local/bin/jtdx /usr/local/bin/jtdxonjt9 /usr/local/bin/sfrx
+          set +e
+          HOME=/tmp timeout 20 xvfb-run -a jtdx > /tmp/out.txt 2>&1
+          rc=$?
+          tail -15 /tmp/out.txt
+          echo "exit code $rc (124 = still running after 20 s)"
+          test $rc -eq 124
+          EOS
+          for img in ubuntu:22.04 ubuntu:24.04 debian:12 debian:13; do
+            echo "::group::$img"
+            docker run --rm -v "$PWD:/w" "$img" bash /w/t.sh
+            echo "::endgroup::"
+          done
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jtdx-on-linux-amd64
+          path: |
+            build/JTDX-ON-*.deb
+            build/JTDX-ON-*.deb.sha256
+
+      - name: Attach to release
+        if: github.event_name == 'workflow_dispatch' && inputs.release != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release }}
+        run: gh release upload "$TAG" build/JTDX-ON-*.deb build/JTDX-ON-*.deb.sha256 --clobber
