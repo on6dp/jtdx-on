@@ -6,6 +6,7 @@
 
 | Version | Date | Files / Fichiers |
 |---|---|---|
+| 1.0.0-rc6 (test) | 2026-12-08 | [installer + zip + Linux .deb](https://github.com/on6dp/jtdx-on/releases/tag/v1.0.0-rc6) — QSOs sent to SWISSLOG Web (File menu) / envoi des QSO à SWISSLOG Web (menu Fichier) |
 | 1.0.0-rc5 (test) | 2026-12-08 | [installer + zip + Linux .deb](https://github.com/on6dp/jtdx-on/releases/tag/v1.0.0-rc5) — first Linux package, SuperFox and Fox/Hound buttons, DX cluster comments aligned / premier paquet Linux, boutons SuperFox et Fox/Hound, commentaires DXCluster alignés |
 | 1.0.0-rc4 (test) | 2026-12-08 | [installer + zip](https://github.com/on6dp/jtdx-on/releases/tag/v1.0.0-rc4) — Super Hound: SuperFox decoding / décodage SuperFox (menu DXpedition) |
 | 1.0.0-rc3 (test) | 2026-12-06 | [installer + zip](https://github.com/on6dp/jtdx-on/releases/tag/v1.0.0-rc3) — CAT port shared with another program / port CAT partagé avec un autre programme |

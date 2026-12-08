@@ -722,6 +722,13 @@ private:
   bool m_cqRunQso {false}; // JTDX-VU: this QSO answers our CQ - only then does Non-stop continue
   JttyPanel *m_jttyPanel {nullptr};   // JTDX-VU JTTY
   DXClusterWindow *m_dxCluster {nullptr};   // ON6DP DX cluster window
+  // ON6DP: logged QSOs sent to SWISSLOG Web (POST <url>/api/ext/qso, ADIF)
+  QNetworkAccessManager * m_swNet {nullptr};
+  bool m_swBusy {false};
+  void swSettingsDialog ();
+  void swQueue (QByteArray const& adif);
+  void swFlush ();
+  QString swPendingFile () const;
   // ON6DP: a second caller answered at the same time as the main QSO, on its
   // own FT8 signal 60 Hz from ours (standard messages, as MSHV's multi answer)
   struct Stream2 {

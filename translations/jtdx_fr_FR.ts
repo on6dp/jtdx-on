@@ -5460,6 +5460,70 @@ Le Fox est cherché autour de la fréquence Rx (normalement 750 Hz).</translatio
         <translation>Le décodeur SuperFox (sfrx) n&apos;a pas pu démarrer.</translation>
     </message>
     <message>
+        <source>SWISSLOG Web...</source>
+        <translation>SWISSLOG Web...</translation>
+    </message>
+    <message>
+        <source>SWISSLOG Web</source>
+        <translation>SWISSLOG Web</translation>
+    </message>
+    <message>
+        <source>SWISSLOG Web: %1 added, %2 already there, %3 refused</source>
+        <translation>SWISSLOG Web : %1 ajouté(s), %2 déjà présent(s), %3 refusé(s)</translation>
+    </message>
+    <message>
+        <source>SWISSLOG Web: the key is refused - the QSO is kept and will be sent later</source>
+        <translation>SWISSLOG Web : clé refusée - le QSO est gardé et sera envoyé plus tard</translation>
+    </message>
+    <message>
+        <source>SWISSLOG Web: not sent (%1) - the QSO is kept and will be sent later</source>
+        <translation>SWISSLOG Web : non envoyé (%1) - le QSO est gardé et sera envoyé plus tard</translation>
+    </message>
+    <message>
+        <source>Send every logged QSO to SWISSLOG Web</source>
+        <translation>Envoyer chaque QSO enregistré à SWISSLOG Web</translation>
+    </message>
+    <message>
+        <source>In SWISSLOG Web: File &gt; External programs (API)... &gt; Create the key</source>
+        <translation>Dans SWISSLOG Web : Fichier › Programmes externes (API)… › Créer la clé</translation>
+    </message>
+    <message>
+        <source>Test the key</source>
+        <translation>Tester la clé</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adresse</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Clé</translation>
+    </message>
+    <message>
+        <source>QSOs waiting to be sent: %1</source>
+        <translation>QSO en attente d&apos;envoi : %1</translation>
+    </message>
+    <message>
+        <source>OK - log %1, SWISSLOG Web %2</source>
+        <translation>OK - carnet %1, SWISSLOG Web %2</translation>
+    </message>
+    <message>
+        <source>The key is refused</source>
+        <translation>La clé est refusée</translation>
+    </message>
+    <message>
+        <source>No answer (%1)</source>
+        <translation>Pas de réponse (%1)</translation>
+    </message>
+    <message>
+        <source>SuperFox</source>
+        <translation>SuperFox</translation>
+    </message>
+    <message>
+        <source>Fox/Hound</source>
+        <translation>Fox/Hound</translation>
+    </message>
+    <message>
         <source>Answer 2 callers at once (FT8, second signal 60 Hz higher)</source>
         <translation>Répondre à 2 stations à la fois (FT8, second signal 60 Hz plus haut)</translation>
     </message>

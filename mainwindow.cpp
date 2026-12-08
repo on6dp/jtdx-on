@@ -72,6 +72,14 @@
 #include "jttysettings.h"
 #include <QSignalBlocker>
 #include <QVBoxLayout>
+#include <QFormLayout>
+#include <QDialogButtonBox>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QCheckBox>
+#include <QLabel>
+#include <QPushButton>
+#include <QDialog>
 #include <QHash>
 #include "signalmeter.h"
 #include "HelpTextWindow.hpp"
@@ -1155,6 +1163,15 @@ MainWindow::MainWindow(bool multiple, QSettings * settings, QSharedMemory *shdme
   connect (m_clubLog, &ClubLog::status_message, this, [this] (QString const& message) {
       statusBar ()->showMessage (message, 15000);
     });
+  {
+    // ON6DP: SWISSLOG Web
+    m_swNet = new QNetworkAccessManager {this};
+    auto action = new QAction {tr ("SWISSLOG Web..."), this};
+    action->setMenuRole (QAction::NoRole);
+    ui->menuFile->insertAction (ui->actionSettings, action);
+    connect (action, &QAction::triggered, this, [this] { swSettingsDialog (); });
+    QTimer::singleShot (20000, this, [this] { swFlush (); });   // QSOs left from an earlier session
+  }
   {
     auto action = new QAction {tr ("Club Log && Alerts..."), this};
     action->setMenuRole (QAction::NoRole);
@@ -4028,6 +4045,124 @@ void MainWindow::freezeDecode(int n)                          //freezeDecode()
     if((n%100)==2) on_DecodeButton_clicked (true);
     dec_data.params.nagainfil=1;
   }
+}
+
+// ON6DP: SWISSLOG Web.  Every logged QSO is first written to a small waiting
+// file, then the whole file is posted; it is emptied only when the server has
+// answered, so a QSO made without Internet goes out with the next one.
+QString MainWindow::swPendingFile () const
+{
+  return m_dataDir.absoluteFilePath ("swisslogweb_pending.adi");
+}
+
+void MainWindow::swQueue (QByteArray const& adif)
+{
+  if (!m_settings->value ("SwisslogWeb/Enabled", false).toBool ()) return;
+  QFile f {swPendingFile ()};
+  if (f.open (QIODevice::WriteOnly | QIODevice::Append)) { f.write (adif.trimmed () + "\n"); f.close (); }
+  swFlush ();
+}
+
+void MainWindow::swFlush ()
+{
+  if (m_swBusy || !m_swNet || !m_settings->value ("SwisslogWeb/Enabled", false).toBool ()) return;
+  QString const key = m_settings->value ("SwisslogWeb/Key").toString ().trimmed ();
+  QString base = m_settings->value ("SwisslogWeb/Url", "https://swisslog.on6dp.be").toString ().trimmed ();
+  while (base.endsWith ('/')) base.chop (1);
+  QFile f {swPendingFile ()};
+  if (key.isEmpty () || base.isEmpty () || !f.open (QIODevice::ReadOnly)) return;
+  QList<QByteArray> lines;
+  for (auto const& l : f.readAll ().split ('\n')) if (!l.trimmed ().isEmpty ()) lines << l.trimmed ();
+  f.close ();
+  if (lines.isEmpty ()) { QFile::remove (swPendingFile ()); return; }
+  int const sent = qMin (lines.size (), 1000);      // the server takes 1000 QSOs at most
+  QNetworkRequest req {QUrl {base + "/api/ext/qso"}};
+  req.setHeader (QNetworkRequest::ContentTypeHeader, "text/plain; charset=utf-8");
+  req.setRawHeader ("Authorization", "Bearer " + key.toUtf8 ());
+  req.setHeader (QNetworkRequest::UserAgentHeader, "JTDX-ON");
+  m_swBusy = true;
+  auto reply = m_swNet->post (req, lines.mid (0, sent).join ('\n'));
+  QTimer::singleShot (30000, reply, &QNetworkReply::abort);
+  connect (reply, &QNetworkReply::finished, this, [this, reply, sent] {
+      m_swBusy = false;
+      int const code = reply->attribute (QNetworkRequest::HttpStatusCodeAttribute).toInt ();
+      auto const obj = QJsonDocument::fromJson (reply->readAll ()).object ();
+      QString const err = reply->errorString ();
+      reply->deleteLater ();
+      if (code == 200 || code == 422) {
+        // answered: these records are done (added, duplicate or refused for good)
+        QFile f {swPendingFile ()};
+        QList<QByteArray> rest;
+        if (f.open (QIODevice::ReadOnly)) {
+          for (auto const& l : f.readAll ().split ('\n')) if (!l.trimmed ().isEmpty ()) rest << l.trimmed ();
+          f.close ();
+        }
+        rest = rest.mid (sent);
+        if (rest.isEmpty ()) QFile::remove (swPendingFile ());
+        else if (f.open (QIODevice::WriteOnly | QIODevice::Truncate)) { f.write (rest.join ('\n') + "\n"); f.close (); }
+        statusBar ()->showMessage (tr ("SWISSLOG Web: %1 added, %2 already there, %3 refused")
+                                   .arg (obj.value ("added").toInt ()).arg (obj.value ("duplicates").toInt ())
+                                   .arg (obj.value ("rejected").toInt ()), 15000);
+        if (!rest.isEmpty ()) swFlush ();
+      }
+      else if (code == 401)
+        statusBar ()->showMessage (tr ("SWISSLOG Web: the key is refused - the QSO is kept and will be sent later"), 30000);
+      else
+        statusBar ()->showMessage (tr ("SWISSLOG Web: not sent (%1) - the QSO is kept and will be sent later")
+                                   .arg (code ? QString::number (code) : err), 30000);
+    });
+}
+
+void MainWindow::swSettingsDialog ()
+{
+  QDialog dlg {this};
+  dlg.setWindowTitle (tr ("SWISSLOG Web"));
+  auto form = new QFormLayout {&dlg};
+  auto enable = new QCheckBox {tr ("Send every logged QSO to SWISSLOG Web"), &dlg};
+  enable->setChecked (m_settings->value ("SwisslogWeb/Enabled", false).toBool ());
+  auto url = new QLineEdit {m_settings->value ("SwisslogWeb/Url", "https://swisslog.on6dp.be").toString (), &dlg};
+  auto key = new QLineEdit {m_settings->value ("SwisslogWeb/Key").toString (), &dlg};
+  key->setEchoMode (QLineEdit::Password);
+  key->setMinimumWidth (320);
+  key->setToolTip (tr ("In SWISSLOG Web: File > External programs (API)... > Create the key"));
+  auto test = new QPushButton {tr ("Test the key"), &dlg};
+  auto result = new QLabel {&dlg};
+  result->setWordWrap (true);
+  int waiting = 0;
+  { QFile f {swPendingFile ()}; if (f.open (QIODevice::ReadOnly)) waiting = f.readAll ().count ("<EOR>"); }
+  form->addRow (enable);
+  form->addRow (tr ("Address"), url);
+  form->addRow (tr ("Key"), key);
+  form->addRow (test, result);
+  form->addRow (new QLabel {tr ("QSOs waiting to be sent: %1").arg (waiting), &dlg});
+  auto buttons = new QDialogButtonBox {QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dlg};
+  form->addRow (buttons);
+  connect (buttons, &QDialogButtonBox::accepted, &dlg, &QDialog::accept);
+  connect (buttons, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);
+  connect (test, &QPushButton::clicked, &dlg, [this, url, key, result, &dlg] {
+      QString base = url->text ().trimmed ();
+      while (base.endsWith ('/')) base.chop (1);
+      QNetworkRequest req {QUrl {base + "/api/ext/ping"}};
+      req.setRawHeader ("Authorization", "Bearer " + key->text ().trimmed ().toUtf8 ());
+      req.setHeader (QNetworkRequest::UserAgentHeader, "JTDX-ON");
+      result->setText (tr ("..."));
+      auto reply = m_swNet->get (req);
+      QTimer::singleShot (15000, reply, &QNetworkReply::abort);
+      connect (reply, &QNetworkReply::finished, &dlg, [reply, result] {
+          int const code = reply->attribute (QNetworkRequest::HttpStatusCodeAttribute).toInt ();
+          auto const obj = QJsonDocument::fromJson (reply->readAll ()).object ();
+          if (code == 200 && obj.value ("ok").toBool ())
+            result->setText (tr ("OK - log %1, SWISSLOG Web %2").arg (obj.value ("carnet").toString (), obj.value ("version").toString ()));
+          else if (code == 401) result->setText (tr ("The key is refused"));
+          else result->setText (tr ("No answer (%1)").arg (code ? QString::number (code) : reply->errorString ()));
+          reply->deleteLater ();
+        });
+    });
+  if (dlg.exec () != QDialog::Accepted) return;
+  m_settings->setValue ("SwisslogWeb/Enabled", enable->isChecked ());
+  m_settings->setValue ("SwisslogWeb/Url", url->text ().trimmed ());
+  m_settings->setValue ("SwisslogWeb/Key", key->text ().trimmed ());
+  swFlush ();
 }
 
 void MainWindow::sfButtonLook ()
@@ -7290,6 +7425,7 @@ void MainWindow::acceptQSO2(QDateTime const& QSO_date_off, QString const& call, 
     if(-1 == sock.writeDatagram (myadif2, QHostAddress {m_config.udp2_server_name()}, m_config.udp2_server_port()))
       { JTDXMessageBox::warning_message (this, "", tr ("Error sending QSO ADIF data to secondary UDP server"), tr ("Write returned \"%1\"").arg (sock.errorString ())); }
   }
+  swQueue (myadif2);   // ON6DP: SWISSLOG Web
   if (m_config.send_to_eqsl())
       Eqsl->upload(m_config.eqsl_username(),m_config.eqsl_passwd(),m_config.eqsl_nickname(),call,mode,QSO_date_on,rpt_sent,m_config.bands ()->find (log_freq),eqslcomments);
   ui->dxCallEntry->setStyleSheet(QString("QLineEdit {color: %1; background: %2}").arg(Radio::convert_dark("#000000",m_useDarkStyle),Radio::convert_dark("#7fff7f",m_useDarkStyle)));
