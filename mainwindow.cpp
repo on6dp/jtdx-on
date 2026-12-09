@@ -64,6 +64,7 @@
 #include "wsprnet.h"
 #include "eqsl.h"
 #include "clublog.h"
+#include "scoreboard.h"
 #include "updatecheck.h"
 #include "bandmodeswitcher.h"
 #include "jttypanel.h"
@@ -1171,6 +1172,19 @@ MainWindow::MainWindow(bool multiple, QSettings * settings, QSharedMemory *shdme
     ui->menuFile->insertAction (ui->actionSettings, action);
     connect (action, &QAction::triggered, this, [this] { swSettingsDialog (); });
     QTimer::singleShot (20000, this, [this] { swFlush (); });   // QSOs left from an earlier session
+  }
+  {
+    // ON6DP: live contest score posted to an online scoreboard
+    m_scoreBoard = new ScoreBoard {m_settings, this};
+    connect (m_scoreBoard, &ScoreBoard::status_message, this, [this] (QString const& message) {
+        statusBar ()->showMessage (message, 15000);
+      });
+    auto action = new QAction {tr ("Contest scoreboard..."), this};
+    action->setMenuRole (QAction::NoRole);
+    ui->menuFile->insertAction (ui->actionSettings, action);
+    connect (action, &QAction::triggered, this, [this] {
+        m_scoreBoard->settings_dialog (this, m_config.my_callsign (), m_config.my_grid ());
+      });
   }
   {
     auto action = new QAction {tr ("Club Log && Alerts..."), this};
@@ -7426,6 +7440,13 @@ void MainWindow::acceptQSO2(QDateTime const& QSO_date_off, QString const& call, 
       { JTDXMessageBox::warning_message (this, "", tr ("Error sending QSO ADIF data to secondary UDP server"), tr ("Write returned \"%1\"").arg (sock.errorString ())); }
   }
   swQueue (myadif2);   // ON6DP: SWISSLOG Web
+  if (m_scoreBoard && m_scoreBoard->enabled ()) {   // ON6DP: contest score
+    QString country;
+    m_logBook.getDXCC (call, country);
+    auto const items = country.split (',');
+    m_scoreBoard->add_qso (call, grid, m_config.bands ()->find (log_freq), mode, QSO_date_on
+                           , items.size () > 2 ? ADIF::dxccKey (items) : country, my_grid);
+  }
   if (m_config.send_to_eqsl())
       Eqsl->upload(m_config.eqsl_username(),m_config.eqsl_passwd(),m_config.eqsl_nickname(),call,mode,QSO_date_on,rpt_sent,m_config.bands ()->find (log_freq),eqslcomments);
   ui->dxCallEntry->setStyleSheet(QString("QLineEdit {color: %1; background: %2}").arg(Radio::convert_dark("#000000",m_useDarkStyle),Radio::convert_dark("#7fff7f",m_useDarkStyle)));

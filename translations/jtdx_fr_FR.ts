@@ -5460,6 +5460,10 @@ Le Fox est cherché autour de la fréquence Rx (normalement 750 Hz).</translatio
         <translation>Le décodeur SuperFox (sfrx) n&apos;a pas pu démarrer.</translation>
     </message>
     <message>
+        <source>Contest scoreboard...</source>
+        <translation>Score Board de contest...</translation>
+    </message>
+    <message>
         <source>SWISSLOG Web...</source>
         <translation>SWISSLOG Web...</translation>
     </message>
@@ -9293,6 +9297,183 @@ changements de carte son</translation>
     <message>
         <source>Connecting to %1...</source>
         <translation>Connexion à %1...</translation>
+    </message>
+</context>
+<context>
+    <name>ScoreBoard</name>
+    <message>
+        <source>Contest %1: %2 QSOs, %3 points</source>
+        <translation>Contest %1 : %2 QSO, %3 points</translation>
+    </message>
+    <message>
+        <source>Contest %1: %2 QSOs, %3 points x %4 mults = %5</source>
+        <translation>Contest %1 : %2 QSO, %3 points x %4 multis = %5</translation>
+    </message>
+    <message>
+        <source>Scoreboard: check the address and the callsign</source>
+        <translation>Score Board : vérifiez l&apos;adresse et l&apos;indicatif</translation>
+    </message>
+    <message>
+        <source>Scoreboard: score sent at %1 UTC (%2)</source>
+        <translation>Score Board : score envoyé à %1 UTC (%2)</translation>
+    </message>
+    <message>
+        <source>Scoreboard: sending failed (%1)</source>
+        <translation>Score Board : échec de l&apos;envoi (%1)</translation>
+    </message>
+    <message>
+        <source>Contest scoreboard</source>
+        <translation>Score Board de contest</translation>
+    </message>
+    <message>
+        <source>Online scoreboard</source>
+        <translation>Score Board en ligne</translation>
+    </message>
+    <message>
+        <source>Score the contest and send my score to the scoreboard</source>
+        <translation>Calculer le score du contest et l&apos;envoyer au Score Board</translation>
+    </message>
+    <message>
+        <source> min</source>
+        <translation> min</translation>
+    </message>
+    <message>
+        <source>Address:</source>
+        <translation>Adresse :</translation>
+    </message>
+    <message>
+        <source>User (callsign):</source>
+        <translation>Utilisateur (indicatif) :</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Mot de passe :</translation>
+    </message>
+    <message>
+        <source>Send every:</source>
+        <translation>Envoyer toutes les :</translation>
+    </message>
+    <message>
+        <source>The account is the one registered on the scoreboard site.</source>
+        <translation>Le compte est celui enregistré sur le site du Score Board.</translation>
+    </message>
+    <message>
+        <source>Contest</source>
+        <translation>Contest</translation>
+    </message>
+    <message>
+        <source>WW Digi (distance points, grid fields per band)</source>
+        <translation>WW Digi (points à la distance, champs de locator par bande)</translation>
+    </message>
+    <message>
+        <source>Other contest (set the rules below)</source>
+        <translation>Autre contest (règles à définir ci-dessous)</translation>
+    </message>
+    <message>
+        <source>Contest name as the scoreboard knows it (Cabrillo contest ID), for example WW-DIGI</source>
+        <translation>Nom du contest tel que le Score Board le connaît (identifiant Cabrillo), par exemple WW-DIGI</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Aucun</translation>
+    </message>
+    <message>
+        <source>DXCC countries</source>
+        <translation>Pays DXCC</translation>
+    </message>
+    <message>
+        <source>Grid fields (JO)</source>
+        <translation>Champs de locator (JO)</translation>
+    </message>
+    <message>
+        <source>Grid squares (JO20)</source>
+        <translation>Carrés locator (JO20)</translation>
+    </message>
+    <message>
+        <source>Multipliers count again on each band</source>
+        <translation>Les multiplicateurs comptent à nouveau sur chaque bande</translation>
+    </message>
+    <message>
+        <source>A station may be worked once per mode on each band (FT8 and FT4)</source>
+        <translation>Une station peut être contactée une fois par mode sur chaque bande (FT8 et FT4)</translation>
+    </message>
+    <message>
+        <source>Rules:</source>
+        <translation>Règles :</translation>
+    </message>
+    <message>
+        <source>Contest ID:</source>
+        <translation>Identifiant du contest :</translation>
+    </message>
+    <message>
+        <source>Start (UTC):</source>
+        <translation>Début (UTC) :</translation>
+    </message>
+    <message>
+        <source>End (UTC):</source>
+        <translation>Fin (UTC) :</translation>
+    </message>
+    <message>
+        <source>Points per QSO:</source>
+        <translation>Points par QSO :</translation>
+    </message>
+    <message>
+        <source>Multipliers:</source>
+        <translation>Multiplicateurs :</translation>
+    </message>
+    <message>
+        <source>Only QSOs logged between start and end are counted.</source>
+        <translation>Seuls les QSO enregistrés entre le début et la fin sont comptés.</translation>
+    </message>
+    <message>
+        <source>My entry</source>
+        <translation>Ma participation</translation>
+    </message>
+    <message>
+        <source>Assisted</source>
+        <translation>Assisté</translation>
+    </message>
+    <message>
+        <source>Callsign:</source>
+        <translation>Indicatif :</translation>
+    </message>
+    <message>
+        <source>Locator:</source>
+        <translation>Locator :</translation>
+    </message>
+    <message>
+        <source>Power:</source>
+        <translation>Puissance :</translation>
+    </message>
+    <message>
+        <source>Club:</source>
+        <translation>Club :</translation>
+    </message>
+    <message>
+        <source>Score</source>
+        <translation>Score</translation>
+    </message>
+    <message>
+        <source>Send now</source>
+        <translation>Envoyer maintenant</translation>
+    </message>
+    <message>
+        <source>Clear the contest QSOs...</source>
+        <translation>Effacer les QSO du contest...</translation>
+    </message>
+    <message>
+        <source> (%1 dupes not counted)</source>
+        <translation> (%1 doubles non comptés)</translation>
+    </message>
+    <message>
+        <source>Clear the %1 QSOs kept for the contest score?
+The JTDX-ON log itself is not touched.</source>
+        <translation>Effacer les %1 QSO gardés pour le score du contest ?
+Le log de JTDX-ON lui-même n&apos;est pas touché.</translation>
+    </message>
+    <message>
+        <source>The contest end is not after its start: no QSO will be counted.</source>
+        <translation>La fin du contest n&apos;est pas après son début : aucun QSO ne sera compté.</translation>
     </message>
 </context>
 </TS>

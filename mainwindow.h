@@ -62,6 +62,7 @@ class WSPRBandHopping;
 class HelpTextWindow;
 class EQSL;
 class ClubLog;
+class ScoreBoard;
 class UpdateCheck;
 class BandModeSwitcher;
 class JttyPanel;
@@ -703,6 +704,7 @@ private:
   WSPRNet *wsprNet;
   EQSL *Eqsl;
   ClubLog *m_clubLog {nullptr};  // JTDX-VU
+  ScoreBoard *m_scoreBoard {nullptr};  // ON6DP: live contest score
   UpdateCheck *m_updateCheck {nullptr};  // JTDX-VU: Help > Check for Updates..., automatic daily check
   BandModeSwitcher *m_switcher {nullptr};  // JTDX-VU
   bool m_nonstop {false};  // JTDX-VU Non-stop (Tx watchdog still applies)
