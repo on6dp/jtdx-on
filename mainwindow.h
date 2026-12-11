@@ -727,6 +727,8 @@ private:
   // ON6DP: logged QSOs sent to SWISSLOG Web (POST <url>/api/ext/qso, ADIF)
   QNetworkAccessManager * m_swNet {nullptr};
   bool m_swBusy {false};
+  QString m_swLast;          // result of the last sending, shown in the SWISSLOG Web window
+  QTimer m_swRetry;          // tries again every minute while QSOs are waiting
   void swSettingsDialog ();
   void swQueue (QByteArray const& adif);
   void swFlush ();

@@ -1172,6 +1172,8 @@ MainWindow::MainWindow(bool multiple, QSettings * settings, QSharedMemory *shdme
     ui->menuFile->insertAction (ui->actionSettings, action);
     connect (action, &QAction::triggered, this, [this] { swSettingsDialog (); });
     QTimer::singleShot (20000, this, [this] { swFlush (); });   // QSOs left from an earlier session
+    m_swRetry.setInterval (60000);
+    connect (&m_swRetry, &QTimer::timeout, this, [this] { swFlush (); });
   }
   {
     // ON6DP: live contest score posted to an online scoreboard
@@ -4088,7 +4090,9 @@ void MainWindow::swFlush ()
   QList<QByteArray> lines;
   for (auto const& l : f.readAll ().split ('\n')) if (!l.trimmed ().isEmpty ()) lines << l.trimmed ();
   f.close ();
-  if (lines.isEmpty ()) { QFile::remove (swPendingFile ()); return; }
+  if (lines.isEmpty ()) { QFile::remove (swPendingFile ()); m_swRetry.stop (); return; }
+  m_swRetry.start ();
+  auto const started = QDateTime::currentMSecsSinceEpoch ();
   int const sent = qMin (lines.size (), 1000);      // the server takes 1000 QSOs at most
   QNetworkRequest req {QUrl {base + "/api/ext/qso"}};
   req.setHeader (QNetworkRequest::ContentTypeHeader, "text/plain; charset=utf-8");
@@ -4097,8 +4101,10 @@ void MainWindow::swFlush ()
   m_swBusy = true;
   auto reply = m_swNet->post (req, lines.mid (0, sent).join ('\n'));
   QTimer::singleShot (30000, reply, &QNetworkReply::abort);
-  connect (reply, &QNetworkReply::finished, this, [this, reply, sent] {
+  connect (reply, &QNetworkReply::finished, this, [this, reply, sent, started] {
       m_swBusy = false;
+      QString const took = QString::number ((QDateTime::currentMSecsSinceEpoch () - started) / 1000., 'f', 1);
+      QString const at = QDateTime::currentDateTimeUtc ().toString ("hh:mm:ss");
       int const code = reply->attribute (QNetworkRequest::HttpStatusCodeAttribute).toInt ();
       auto const obj = QJsonDocument::fromJson (reply->readAll ()).object ();
       QString const err = reply->errorString ();
@@ -4112,18 +4118,22 @@ void MainWindow::swFlush ()
           f.close ();
         }
         rest = rest.mid (sent);
-        if (rest.isEmpty ()) QFile::remove (swPendingFile ());
+        if (rest.isEmpty ()) { QFile::remove (swPendingFile ()); m_swRetry.stop (); }
         else if (f.open (QIODevice::WriteOnly | QIODevice::Truncate)) { f.write (rest.join ('\n') + "\n"); f.close (); }
-        statusBar ()->showMessage (tr ("SWISSLOG Web: %1 added, %2 already there, %3 refused")
+        QString const msg = tr ("SWISSLOG Web: %1 added, %2 already there, %3 refused")
                                    .arg (obj.value ("added").toInt ()).arg (obj.value ("duplicates").toInt ())
-                                   .arg (obj.value ("rejected").toInt ()), 15000);
+                                   .arg (obj.value ("rejected").toInt ());
+        m_swLast = tr ("%1 UTC - %2 - answer in %3 s").arg (at, msg, took);
+        statusBar ()->showMessage (msg, 15000);
         if (!rest.isEmpty ()) swFlush ();
       }
-      else if (code == 401)
-        statusBar ()->showMessage (tr ("SWISSLOG Web: the key is refused - the QSO is kept and will be sent later"), 30000);
-      else
-        statusBar ()->showMessage (tr ("SWISSLOG Web: not sent (%1) - the QSO is kept and will be sent later")
-                                   .arg (code ? QString::number (code) : err), 30000);
+      else {
+        QString const msg = code == 401
+          ? tr ("SWISSLOG Web: the key is refused - the QSO is kept and will be sent later")
+          : tr ("SWISSLOG Web: not sent (%1) - the QSO is kept and will be sent later").arg (code ? QString::number (code) : err);
+        m_swLast = tr ("%1 UTC - %2 - answer in %3 s").arg (at, msg, took);
+        statusBar ()->showMessage (msg, 30000);
+      }
     });
 }
 
@@ -4149,6 +4159,9 @@ void MainWindow::swSettingsDialog ()
   form->addRow (tr ("Key"), key);
   form->addRow (test, result);
   form->addRow (new QLabel {tr ("QSOs waiting to be sent: %1").arg (waiting), &dlg});
+  auto last = new QLabel {tr ("Last sending: %1").arg (m_swLast.isEmpty () ? tr ("none since the program was started") : m_swLast), &dlg};
+  last->setWordWrap (true);
+  form->addRow (last);
   auto buttons = new QDialogButtonBox {QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dlg};
   form->addRow (buttons);
   connect (buttons, &QDialogButtonBox::accepted, &dlg, &QDialog::accept);

@@ -5504,6 +5504,18 @@ Le Fox est cherché autour de la fréquence Rx (normalement 750 Hz).</translatio
         <translation>Clé</translation>
     </message>
     <message>
+        <source>%1 UTC - %2 - answer in %3 s</source>
+        <translation>%1 UTC - %2 - réponse en %3 s</translation>
+    </message>
+    <message>
+        <source>Last sending: %1</source>
+        <translation>Dernier envoi : %1</translation>
+    </message>
+    <message>
+        <source>none since the program was started</source>
+        <translation>aucun depuis le démarrage du programme</translation>
+    </message>
+    <message>
         <source>QSOs waiting to be sent: %1</source>
         <translation>QSO en attente d&apos;envoi : %1</translation>
     </message>
