@@ -4,11 +4,15 @@
 
 ### ⬇ [Download JTDX-ON / Télécharger JTDX-ON](https://github.com/on6dp/jtdx-on/releases)
 
-**JTDX-ON** is a build of JTDX for Windows 10 / 11 (64-bit) put together by Paul, **ON6DP**.
+**JTDX-ON** is a build of JTDX for Windows 10 / 11 and Linux (64-bit) put together by Paul, **ON6DP**.
 It starts from [JTDX-VU](https://github.com/vu2cpl/jtdx-vu) by Manoj, VU2CPL, itself based on
-JTDX 2.2.159, and adds a DX cluster window, a second FT8 answer signal and a few practical tools.
+JTDX 2.2.159, and adds a DX cluster window, a second FT8 answer signal, SuperFox decoding and a few
+practical tools.
 
-> **Status: test version (1.0.0-rc3).** The JTDX-ON additions compile and are being tried on the air.
+**User guide (in French):** [docs/GUIDE.fr.md](docs/GUIDE.fr.md). The same guide opens inside the
+program with F1 (Help menu).
+
+> **Status: test versions (release candidates).** The JTDX-ON additions compile and are being tried on the air.
 > They have not yet been proven by long use. Keep your usual JTDX installed alongside: JTDX-ON does
 > not change it.
 
@@ -27,6 +31,16 @@ JTDX 2.2.159, and adds a DX cluster window, a second FT8 answer signal and a few
   value; these are also the settings of a new installation.
 - **Hamlib update** (Settings → Radio). Two buttons: download the Hamlib project's latest 4.7 library,
   or go back to the one shipped with the program.
+- **Super Hound: SuperFox decoding** (SuperFox button, or DXpedition menu). In FT8 the SuperFox signal
+  of a DXpedition is decoded by WSJT-X's own decoder, built as a separate program, and its messages
+  are shown as ordinary FT8 decodes. The Fox's signature is not verified, and JTDX-ON does not
+  transmit as Fox or SuperFox.
+- **QSOs sent to SWISSLOG Web** (File → SWISSLOG Web...). Each logged QSO is posted with your API
+  key; QSOs made without Internet wait in a file and are sent again every minute.
+- **Contest scoreboard** (File → Contest scoreboard...). JTDX-ON scores the contest (WW Digi rules or
+  your own) and posts the score to the Contest Online ScoreBoard every few minutes.
+- **User guide in the program** (Help → JTDX-ON user guide, F1), shown without Internet.
+- **Linux package** (.deb) for Ubuntu 22.04+, Debian 12+ and Mint 21+.
 - **Windows installer** with desktop and Start menu shortcuts, no administrator rights needed.
 - **Settings and log taken over** from your JTDX at first start (folder `AppData\Local\JTDX`); nothing
   is changed in that original folder.
@@ -94,11 +108,15 @@ unchanged.
 
 [English](#jtdx-on) · **Français**
 
-**JTDX-ON** est une version de JTDX préparée par Paul, **ON6DP**, pour Windows 10 / 11 (64 bits).
+**JTDX-ON** est une version de JTDX préparée par Paul, **ON6DP**, pour Windows 10 / 11 et Linux (64 bits).
 Elle part de [JTDX-VU](https://github.com/vu2cpl/jtdx-vu) de Manoj, VU2CPL, lui-même dérivé de
-JTDX 2.2.159, et y ajoute une fenêtre DXCluster, une double réponse en FT8 et quelques outils pratiques.
+JTDX 2.2.159, et y ajoute une fenêtre DXCluster, une double réponse en FT8, le décodage SuperFox et
+quelques outils pratiques.
 
-> **État : version de test (1.0.0-rc3).** Les nouveautés de JTDX-ON compilent et sont en cours d'essai
+**Guide d'utilisation :** [docs/GUIDE.fr.md](docs/GUIDE.fr.md). Le même guide s'ouvre dans le
+programme par la touche F1 (menu Aide).
+
+> **État : versions de test (« rc »).** Les nouveautés de JTDX-ON compilent et sont en cours d'essai
 > sur l'air. Elles n'ont pas encore été validées par un usage prolongé. Gardez votre JTDX habituel
 > installé à côté : JTDX-ON ne le modifie pas.
 
@@ -108,15 +126,25 @@ JTDX 2.2.159, et y ajoute une fenêtre DXCluster, une double réponse en FT8 et 
   les spots en direct. Des cases à cocher filtrent par mode : FT8, FT4, FT2, CW, SSB, RTTY, autres.
   Un clic sur un spot FT8 / FT4 / FT2 change le mode et la fréquence ; un clic sur un spot CW, SSB ou
   RTTY règle la fréquence et le mode du TRX et coupe « Enable Tx ».
-- **Envoi de spots au DXCluster** à la place de DXSummit (Paramètres → Rapports). Liste de clusters
+- **Envoi de spots au DXCluster** à la place de DXSummit (Réglages → Report). Liste de clusters
   proposée (ON0DXC, OP0P, VE7CC-1, W3LPL...), ou saisie libre sous la forme `NOM hôte:port`.
 - **Réponse à 2 stations à la fois en FT8** (menu Sequ. Auto). Quand deux stations appellent dans la
   même période, la seconde reçoit ses messages standard sur un second signal, 60 Hz plus haut. Chaque
   signal sort alors à demi-amplitude (environ 6 dB de moins). Désactivé par défaut.
 - **Sensibilité RX maximale** (menu Décodage). Un clic règle toutes les options du décodeur sur leur
   valeur la plus sensible ; ce sont aussi les réglages d'une nouvelle installation.
-- **Mise à jour de Hamlib** (Paramètres → Radio). Deux boutons : télécharger la dernière bibliothèque
+- **Mise à jour de Hamlib** (Réglages → Trx). Deux boutons : télécharger la dernière bibliothèque
   Hamlib 4.7 du projet Hamlib, ou revenir à celle livrée avec le programme.
+- **Super Hound : décodage SuperFox** (bouton SuperFox, ou menu Expédition DX). En FT8, le signal
+  SuperFox d'une DXpédition est décodé par le décodeur de WSJT-X, livré comme programme séparé, et ses
+  messages s'affichent comme des décodages FT8 ordinaires. La signature du Fox n'est pas vérifiée, et
+  JTDX-ON n'émet ni en Fox ni en SuperFox.
+- **Envoi des QSO à SWISSLOG Web** (Dossier → SWISSLOG Web...). Chaque QSO enregistré est envoyé avec
+  votre clé d'API ; sans Internet, les QSO attendent dans un fichier et sont renvoyés chaque minute.
+- **Score Board de contest** (Dossier → Score Board de contest...). JTDX-ON calcule le score (règles
+  WW Digi ou les vôtres) et l'envoie au Contest Online ScoreBoard toutes les quelques minutes.
+- **Guide d'utilisation dans le programme** (Aide → Guide d'utilisation de JTDX-ON, F1), sans Internet.
+- **Paquet Linux** (.deb) pour Ubuntu 22.04+, Debian 12+ et Mint 21+.
 - **Installateur Windows** avec raccourcis sur le bureau et dans le menu Démarrer, sans droits
   administrateur.
 - **Reprise des réglages et du log** de votre JTDX au premier lancement (dossier

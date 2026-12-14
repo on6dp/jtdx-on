@@ -637,6 +637,7 @@ set (message_aggregator_STYLESHEETS
   )
 
 set (TOP_LEVEL_RESOURCES
+  docs/GUIDE.fr.md
   cty.dat
   us_grid_states.txt
   us_call_states.txt

@@ -74,6 +74,9 @@
 #include <QSignalBlocker>
 #include <QVBoxLayout>
 #include <QFormLayout>
+#include <QHBoxLayout>
+#include <QTextBrowser>
+#include <QTextCursor>
 #include <QDialogButtonBox>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -1209,6 +1212,23 @@ MainWindow::MainWindow(bool multiple, QSettings * settings, QSharedMemory *shdme
     action->setMenuRole (QAction::NoRole);   // stays in Help on macOS too
     ui->menuHelp->insertAction (ui->actionAbout, action);
     connect (action, &QAction::triggered, m_updateCheck, &UpdateCheck::check_manual);
+  }
+  {
+    // ON6DP: Help menu.  F1 opens the JTDX-ON user guide, shown from the program's
+    // own resources (no Internet needed); the JTDX site keeps its entry, without F1.
+    ui->actionJTDX_Web_Site->setShortcut (QKeySequence {});
+    auto guide = new QAction {tr ("JTDX-ON user guide"), this};
+    guide->setShortcut (QKeySequence {Qt::Key_F1});
+    guide->setMenuRole (QAction::NoRole);
+    ui->menuHelp->insertAction (ui->actionJTDX_Web_Site, guide);
+    connect (guide, &QAction::triggered, this, [this] { showGuide (); });
+    auto site = new QAction {tr ("JTDX-ON on GitHub (downloads and news)"), this};
+    site->setMenuRole (QAction::NoRole);
+    ui->menuHelp->insertAction (ui->actionJTDX_Web_Site, site);
+    connect (site, &QAction::triggered, this, [] {
+        QDesktopServices::openUrl (QUrl {"https://github.com/on6dp/jtdx-on/releases"});
+      });
+    ui->menuHelp->insertSeparator (ui->actionJTDX_Web_Site);
   }
   m_updateCheck->start_automatic ([this] {return m_config.check_for_updates ();});
 
@@ -4190,6 +4210,54 @@ void MainWindow::swSettingsDialog ()
   m_settings->setValue ("SwisslogWeb/Url", url->text ().trimmed ());
   m_settings->setValue ("SwisslogWeb/Key", key->text ().trimmed ());
   swFlush ();
+}
+
+// ON6DP: the user guide.  It is a Markdown file kept in the program's resources
+// (docs/GUIDE.<language>.md, French when there is none in the program's language),
+// so it needs no Internet and always describes the version that is running.
+void MainWindow::showGuide ()
+{
+  if (!m_guideWindow) {
+    auto window = new QDialog {this, Qt::Window | Qt::WindowCloseButtonHint | Qt::WindowMinMaxButtonsHint};
+    window->setWindowTitle (QCoreApplication::applicationName () + " - " + tr ("User guide"));
+    auto browser = new QTextBrowser {window};
+    browser->setOpenExternalLinks (true);
+    QFile file {":/GUIDE." + m_lang.left (2) + ".md"};
+    if (!file.exists ()) file.setFileName (":/GUIDE.fr.md");
+    QString text;
+    if (file.open (QIODevice::ReadOnly)) text = QString::fromUtf8 (file.readAll ());
+#if QT_VERSION >= QT_VERSION_CHECK (5, 14, 0) && QT_CONFIG (textmarkdownreader)
+    browser->setMarkdown (text);
+#else
+    browser->setPlainText (text);
+#endif
+    browser->moveCursor (QTextCursor::Start);
+    auto find = new QLineEdit {window};
+    find->setPlaceholderText (tr ("Search in the guide"));
+    find->setClearButtonEnabled (true);
+    auto next = new QPushButton {tr ("Next"), window};
+    next->setAutoDefault (false);
+    auto search = [browser, find] {
+        if (find->text ().isEmpty ()) return;
+        if (!browser->find (find->text ())) {
+          browser->moveCursor (QTextCursor::Start);     // not found further down: again from the top
+          browser->find (find->text ());
+        }
+      };
+    connect (find, &QLineEdit::returnPressed, window, search);
+    connect (next, &QPushButton::clicked, window, search);
+    auto bar = new QHBoxLayout;
+    bar->addWidget (find, 1);
+    bar->addWidget (next);
+    auto layout = new QVBoxLayout {window};
+    layout->addLayout (bar);
+    layout->addWidget (browser, 1);
+    window->resize (900, 700);
+    m_guideWindow = window;
+  }
+  m_guideWindow->show ();
+  m_guideWindow->raise ();
+  m_guideWindow->activateWindow ();
 }
 
 void MainWindow::sfButtonLook ()

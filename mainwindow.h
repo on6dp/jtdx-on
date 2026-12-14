@@ -753,6 +753,8 @@ private:
   // ON6DP: Super Hound - SuperFox signals are decoded by the separate sfrx program
   QAction * m_actionSuperHound {nullptr};
   QPushButton * m_superFoxButton {nullptr};
+  QWidget * m_guideWindow {nullptr};   // ON6DP: the user guide (Help menu, F1)
+  void showGuide ();
   void sfButtonLook ();
   QProcess m_sfrxProc;
   QList<QByteArray> m_sfLines;

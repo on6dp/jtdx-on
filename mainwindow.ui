@@ -4890,7 +4890,7 @@ list. The list can be maintained in Settings (F2).</string>
   </action>
   <action name="actionAbout">
    <property name="text">
-    <string>About JTDX</string>
+    <string>About JTDX-ON</string>
    </property>
    <property name="shortcut">
     <string>Ctrl+F1</string>

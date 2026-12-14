@@ -38,8 +38,8 @@
     <name>CAboutDlg</name>
     <message>
         <location filename="../about.ui" line="23"/>
-        <source>About JTDX</source>
-        <translation>À propos de JTDX</translation>
+        <source>About JTDX-ON</source>
+        <translation>À propos de JTDX-ON</translation>
     </message>
     <message>
         <location filename="../about.ui" line="71"/>
@@ -3028,6 +3028,29 @@ Erreur : %2 - %3</translation>
     </message>
 </context>
 <context>
+    <name>DisplayText</name>
+    <message>
+        <source>Call %1 now</source>
+        <translation>Appeler %1 maintenant</translation>
+    </message>
+    <message>
+        <source>Remove %1 from queue</source>
+        <translation>Retirer %1 de la file</translation>
+    </message>
+    <message>
+        <source>Queue %1 (wait for his CQ)</source>
+        <translation>Mettre %1 en file (attendre son CQ)</translation>
+    </message>
+    <message>
+        <source>Ignore %1 (never answer)</source>
+        <translation>Ignorer %1 (ne jamais répondre)</translation>
+    </message>
+    <message>
+        <source>Stop ignoring %1</source>
+        <translation>Ne plus ignorer %1</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
     <message>
         <location filename="../mainwindow.ui" line="26"/>
@@ -4121,9 +4144,9 @@ ou sélectionnez une macro prédéfinie dans la liste déroulante.
     </message>
     <message>
         <location filename="../mainwindow.ui" line="4904"/>
-        <source>About JTDX</source>
+        <source>About JTDX-ON</source>
         <translatorcomment>À propos de JTDX</translatorcomment>
-        <translation>À propos de JTDX</translation>
+        <translation>À propos de JTDX-ON</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="4907"/>
@@ -5538,6 +5561,110 @@ Le Fox est cherché autour de la fréquence Rx (normalement 750 Hz).</translatio
     <message>
         <source>Fox/Hound</source>
         <translation>Fox/Hound</translation>
+    </message>
+    <message>
+        <source>JTDX-ON user guide</source>
+        <translation>Guide d&apos;utilisation de JTDX-ON</translation>
+    </message>
+    <message>
+        <source>JTDX-ON on GitHub (downloads and news)</source>
+        <translation>JTDX-ON sur GitHub (téléchargements et nouveautés)</translation>
+    </message>
+    <message>
+        <source>User guide</source>
+        <translation>Guide d&apos;utilisation</translation>
+    </message>
+    <message>
+        <source>Search in the guide</source>
+        <translation>Chercher dans le guide</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Suivant</translation>
+    </message>
+    <message>
+        <source>Check for Updates...</source>
+        <translation>Rechercher les mises à jour...</translation>
+    </message>
+    <message>
+        <source>Band &amp;&amp; Mode Buttons...</source>
+        <translation>Boutons de bandes et de modes...</translation>
+    </message>
+    <message>
+        <source>Club Log &amp;&amp; Alerts...</source>
+        <translation>Club Log et alertes...</translation>
+    </message>
+    <message>
+        <source>FlexRadio Panel...</source>
+        <translation>Panneau FlexRadio...</translation>
+    </message>
+    <message>
+        <source>Wanted filters</source>
+        <translation>Filtres de recherche</translation>
+    </message>
+    <message>
+        <source>CNS - Call Non-Stop (Tx watchdog = Auto CQ time limit, 5 min)</source>
+        <translation>CNS - Appel sans arrêt (chien de garde Tx = limite de temps Auto CQ, 5 min)</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>Profil</translation>
+    </message>
+    <message>
+        <source>Profile: %1</source>
+        <translation>Profil : %1</translation>
+    </message>
+    <message>
+        <source>New profile from current...</source>
+        <translation>Nouveau profil à partir de l&apos;actuel...</translation>
+    </message>
+    <message>
+        <source>Delete profile</source>
+        <translation>Supprimer un profil</translation>
+    </message>
+    <message>
+        <source>Current: %1</source>
+        <translation>Actuel : %1</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Par défaut</translation>
+    </message>
+    <message>
+        <source>New profile</source>
+        <translation>Nouveau profil</translation>
+    </message>
+    <message>
+        <source>Name of the new profile (a copy of the current settings and data):</source>
+        <translation>Nom du nouveau profil (une copie des réglages et des données actuels) :</translation>
+    </message>
+    <message>
+        <source>Crossband 160m operation with India</source>
+        <translation>Opération Crossband 160m avec l&apos;Inde</translation>
+    </message>
+    <message>
+        <source>Queue (called as soon as decoded)</source>
+        <translation>File d&apos;attente (appelées dès qu&apos;elles sont décodées)</translation>
+    </message>
+    <message>
+        <source>Ignored (never answered)</source>
+        <translation>Ignorées (jamais de réponse)</translation>
+    </message>
+    <message>
+        <source>Remove %1</source>
+        <translation>Retirer %1</translation>
+    </message>
+    <message>
+        <source>Clear queue</source>
+        <translation>Vider la file</translation>
+    </message>
+    <message>
+        <source>Stop ignoring %1</source>
+        <translation>Ne plus ignorer %1</translation>
+    </message>
+    <message>
+        <source>Clear ignored</source>
+        <translation>Vider la liste des ignorées</translation>
     </message>
     <message>
         <source>Answer 2 callers at once (FT8, second signal 60 Hz higher)</source>
@@ -7613,7 +7740,7 @@ et les champs de la grille DX lors de l&apos;envoi d&apos;un message de 73.</tra
     <message>
         <location filename="../Configuration.ui" line="2469"/>
         <source>Promp&amp;t me to log QSO</source>
-        <translation>Fenê&amp;tre enregistrement lQSO</translation>
+        <translation>Fenê&amp;tre d&apos;enregistrement du QSO</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2487"/>
@@ -7753,6 +7880,18 @@ pour évaluer la propagation et les performances des systèmes.</translation>
         <location filename="../Configuration.ui" line="2871"/>
         <source>EQSL OTH Nickname.</source>
         <translation>Surnom EQSL OTH.</translation>
+    </message>
+    <message>
+        <source>QO-100 rig IF:</source>
+        <translation>FI du poste pour QO-100 :</translation>
+    </message>
+    <message>
+        <source>Check for updates automatically</source>
+        <translation>Rechercher les mises à jour automatiquement</translation>
+    </message>
+    <message>
+        <source>Show US &amp;State / VE province</source>
+        <translation>Afficher l&apos;État US / la province VE</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2878"/>
@@ -9304,7 +9443,7 @@ changements de carte son</translation>
     </message>
     <message>
         <source>Choose a DX cluster in the Reporting tab of the settings</source>
-        <translation>Choisissez un DXCluster dans l&apos;onglet Rapports des paramètres</translation>
+        <translation>Choisissez un DXCluster dans l&apos;onglet Report des réglages</translation>
     </message>
     <message>
         <source>Connecting to %1...</source>
