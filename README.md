@@ -9,8 +9,8 @@ It starts from [JTDX-VU](https://github.com/vu2cpl/jtdx-vu) by Manoj, VU2CPL, it
 JTDX 2.2.159, and adds a DX cluster window, a second FT8 answer signal, SuperFox decoding and a few
 practical tools.
 
-**User guide (in French):** [docs/GUIDE.fr.md](docs/GUIDE.fr.md). The same guide opens inside the
-program with F1 (Help menu).
+**User guide:** [English](docs/GUIDE.en.md) · [français](docs/GUIDE.fr.md). The same guide opens
+inside the program with F1 (Help menu), in French or in English.
 
 > **Status: test versions (release candidates).** The JTDX-ON additions compile and are being tried on the air.
 > They have not yet been proven by long use. Keep your usual JTDX installed alongside: JTDX-ON does
@@ -113,8 +113,8 @@ Elle part de [JTDX-VU](https://github.com/vu2cpl/jtdx-vu) de Manoj, VU2CPL, lui-
 JTDX 2.2.159, et y ajoute une fenêtre DXCluster, une double réponse en FT8, le décodage SuperFox et
 quelques outils pratiques.
 
-**Guide d'utilisation :** [docs/GUIDE.fr.md](docs/GUIDE.fr.md). Le même guide s'ouvre dans le
-programme par la touche F1 (menu Aide).
+**Guide d'utilisation :** [français](docs/GUIDE.fr.md) · [English](docs/GUIDE.en.md). Le même guide
+s'ouvre dans le programme par la touche F1 (menu Aide), en français ou en anglais.
 
 > **État : versions de test (« rc »).** Les nouveautés de JTDX-ON compilent et sont en cours d'essai
 > sur l'air. Elles n'ont pas encore été validées par un usage prolongé. Gardez votre JTDX habituel

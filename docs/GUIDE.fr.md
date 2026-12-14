@@ -1,6 +1,6 @@
 # Guide d'utilisation de JTDX-ON
 
-Version 1.0.0-rc10 · 14 décembre 2026 · ON6DP
+Version 1.0.0-rc11 · 14 décembre 2026 · ON6DP
 
 Ce guide s'ouvre aussi dans JTDX-ON par la touche F1 (menu Aide).
 
@@ -8,7 +8,7 @@ Ce guide s'ouvre aussi dans JTDX-ON par la touche F1 (menu Aide).
 
 JTDX-ON est un programme de trafic en modes numériques à signaux faibles (FT8, FT4, FT2, JTTY et les autres modes de JTDX), pour Windows et Linux. Il est assemblé par Paul, ON6DP, et se télécharge sur [github.com/on6dp/jtdx-on](https://github.com/on6dp/jtdx-on/releases).
 
-Il part de JTDX-VU de Manoj, VU2CPL, lui-même construit sur JTDX 2.2.159 (UA3DJY et ES1JA) et sur WSJT-X (K1JT et le groupe WSJT). Tout ce que fait JTDX s'y retrouve. Ce guide décrit surtout ce qui s'y ajoute, dans sa version 1.0.0-rc10.
+Il part de JTDX-VU de Manoj, VU2CPL, lui-même construit sur JTDX 2.2.159 (UA3DJY et ES1JA) et sur WSJT-X (K1JT et le groupe WSJT). Tout ce que fait JTDX s'y retrouve. Ce guide décrit surtout ce qui s'y ajoute, dans sa version 1.0.0-rc11.
 
 Ce que JTDX-ON ajoute lui-même :
 
@@ -473,7 +473,7 @@ Sous Windows, l'Observateur d'événements garde la trace d'un plantage. Ouvrez-
 
 ## Menu Aide et liens
 
-Le menu **Aide** donne accès à ce guide depuis le programme, sans connexion Internet, par la touche F1. En mode JTTY, les touches F1 à F8 lancent les macros : ouvrez alors le guide par le menu.
+Le menu **Aide** donne accès à ce guide depuis le programme, sans connexion Internet, par la touche F1. Il s'affiche en français quand le programme est en français, en anglais dans les autres langues. En mode JTTY, les touches F1 à F8 lancent les macros : ouvrez alors le guide par le menu.
 
 | Entrée du menu Aide | Touche | Ce qu'elle ouvre |
 | --- | --- | --- |
@@ -494,6 +494,7 @@ Le menu **Aide** donne accès à ce guide depuis le programme, sans connexion In
 | Téléchargements | [github.com/on6dp/jtdx-on/releases](https://github.com/on6dp/jtdx-on/releases) |
 | Code source et présentation | [github.com/on6dp/jtdx-on](https://github.com/on6dp/jtdx-on) |
 | Ce guide en ligne | [docs/GUIDE.fr.md](https://github.com/on6dp/jtdx-on/blob/jtdx-on/docs/GUIDE.fr.md) |
+| Le guide en anglais | [docs/GUIDE.en.md](https://github.com/on6dp/jtdx-on/blob/jtdx-on/docs/GUIDE.en.md) |
 | Description détaillée des apports de JTDX-VU (en anglais) | [docs/README-JTDX-VU.md](https://github.com/on6dp/jtdx-on/blob/jtdx-on/docs/README-JTDX-VU.md) |
 
 ### Signaler un problème

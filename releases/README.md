@@ -6,6 +6,7 @@
 
 | Version | Date | Files / Fichiers |
 |---|---|---|
+| 1.0.0-rc11 (test) | 2026-12-14 | [installer + zip + Linux .deb](https://github.com/on6dp/jtdx-on/releases/tag/v1.0.0-rc11) — user guide also in English (F1 follows the program's language) / guide d'utilisation aussi en anglais (F1 suit la langue du programme) |
 | 1.0.0-rc10 (test) | 2026-12-14 | [installer + zip + Linux .deb](https://github.com/on6dp/jtdx-on/releases/tag/v1.0.0-rc10) — user guide in the program (Help, F1), Help menu updated, more menus in French / guide d'utilisation dans le programme (Aide, F1), menu Aide mis à jour, davantage de menus en français |
 | 1.0.0-rc9 (test) | 2026-12-11 | [installer + zip + Linux .deb](https://github.com/on6dp/jtdx-on/releases/tag/v1.0.0-rc9) — SWISSLOG Web: waiting QSOs retried every minute, last sending shown in its window / SWISSLOG Web : QSO en attente renvoyés chaque minute, dernier envoi affiché dans sa fenêtre |
 | 1.0.0-rc8 (test) | 2026-12-09 | [installer + zip + Linux .deb](https://github.com/on6dp/jtdx-on/releases/tag/v1.0.0-rc8) — live contest score sent to the Contest Online ScoreBoard (File menu) / score de contest envoyé en direct au Contest Online ScoreBoard (menu Fichier) |

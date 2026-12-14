@@ -4213,7 +4213,7 @@ void MainWindow::swSettingsDialog ()
 }
 
 // ON6DP: the user guide.  It is a Markdown file kept in the program's resources
-// (docs/GUIDE.<language>.md, French when there is none in the program's language),
+// (docs/GUIDE.<language>.md, English when there is none in the program's language),
 // so it needs no Internet and always describes the version that is running.
 void MainWindow::showGuide ()
 {
@@ -4223,6 +4223,7 @@ void MainWindow::showGuide ()
     auto browser = new QTextBrowser {window};
     browser->setOpenExternalLinks (true);
     QFile file {":/GUIDE." + m_lang.left (2) + ".md"};
+    if (!file.exists ()) file.setFileName (":/GUIDE.en.md");
     if (!file.exists ()) file.setFileName (":/GUIDE.fr.md");
     QString text;
     if (file.open (QIODevice::ReadOnly)) text = QString::fromUtf8 (file.readAll ());
