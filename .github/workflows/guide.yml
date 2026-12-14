@@ -1,0 +1,26 @@
+# JTDX-ON: quick check of the user guide (docs/GUIDE.*.md).
+# The program shows the guide with Qt's Markdown reader (Help menu, F1); this
+# checks that every table of the file is read as a table. About one minute.
+name: guide
+
+on:
+  workflow_dispatch:
+  push:
+    paths: ['docs/GUIDE.*.md', 'tools/guide_check.cpp', '.github/workflows/guide.yml']
+
+jobs:
+  check:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq g++ pkg-config qtbase5-dev
+      - name: Check
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          g++ -std=c++17 -fPIC tools/guide_check.cpp -o guide_check $(pkg-config --cflags --libs Qt5Gui)
+          for f in docs/GUIDE.*.md; do
+            echo "== $f"
+            ./guide_check "$f" "$(grep -c '^| --- ' "$f")"
+          done

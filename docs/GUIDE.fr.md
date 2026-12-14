@@ -473,7 +473,7 @@ Sous Windows, l'Observateur d'événements garde la trace d'un plantage. Ouvrez-
 
 ## Menu Aide et liens
 
-Le menu **Aide** donne accès à ce guide depuis le programme, sans connexion Internet, par la touche F1.
+Le menu **Aide** donne accès à ce guide depuis le programme, sans connexion Internet, par la touche F1. En mode JTTY, les touches F1 à F8 lancent les macros : ouvrez alors le guide par le menu.
 
 | Entrée du menu Aide | Touche | Ce qu'elle ouvre |
 | --- | --- | --- |
