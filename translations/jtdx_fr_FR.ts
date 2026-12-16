@@ -5679,6 +5679,14 @@ Le Fox est cherché autour de la fréquence Rx (normalement 750 Hz).</translatio
         <translation>Rechercher les mises à jour...</translation>
     </message>
     <message>
+        <source>New version %1</source>
+        <translation>Nouvelle version %1</translation>
+    </message>
+    <message>
+        <source>JTDX-ON %1 has been published - click to see what is new and to download it</source>
+        <translation>JTDX-ON %1 est publié - cliquez pour voir les nouveautés et le télécharger</translation>
+    </message>
+    <message>
         <source>Band &amp;&amp; Mode Buttons...</source>
         <translation>Boutons de bandes et de modes...</translation>
     </message>
@@ -9453,6 +9461,57 @@ changements de carte son</translation>
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double clic sur une couleur pour l&apos;éditer.&lt;/p&gt;&lt;p&gt;Clic droit pour insérer ou supprimer des couleurs.&lt;/p&gt;&lt;p&gt;Les couleurs du haut représentent les signaux faibles&lt;/p&gt;&lt;p&gt;et les couleurs du bas représentent les signaux forts&lt;/p&gt;&lt;p&gt;. Vous pouvez avoir jusqu&apos;à 256 couleurs.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>UpdateCheck</name>
+    <message>
+        <source>no answer from GitHub within %1 s</source>
+        <translation>pas de réponse de GitHub en %1 s</translation>
+    </message>
+    <message>
+        <source>HTTP %1</source>
+        <translation>HTTP %1</translation>
+    </message>
+    <message>
+        <source>HTTP %1 - %2</source>
+        <translation>HTTP %1 - %2</translation>
+    </message>
+    <message>
+        <source>unexpected reply from GitHub</source>
+        <translation>réponse inattendue de GitHub</translation>
+    </message>
+    <message>
+        <source>You&apos;re up to date (JTDX-ON %1)</source>
+        <translation>Vous avez la dernière version (JTDX-ON %1)</translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t check for updates: %1</source>
+        <translation>Impossible de rechercher les mises à jour : %1</translation>
+    </message>
+    <message>
+        <source>JTDX-ON Update</source>
+        <translation>Mise à jour de JTDX-ON</translation>
+    </message>
+    <message>
+        <source>JTDX-ON %1 is available — you have %2.</source>
+        <translation>JTDX-ON %1 est disponible — vous avez la version %2.</translation>
+    </message>
+    <message>
+        <source>(No release notes.)</source>
+        <translation>(Pas de notes de version.)</translation>
+    </message>
+    <message>
+        <source>Skip This Version</source>
+        <translation>Ignorer cette version</translation>
+    </message>
+    <message>
+        <source>Remind Me Later</source>
+        <translation>Me le rappeler plus tard</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>Télécharger</translation>
     </message>
 </context>
 <context>

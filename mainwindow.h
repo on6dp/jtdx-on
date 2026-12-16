@@ -707,6 +707,7 @@ private:
   ClubLog *m_clubLog {nullptr};  // JTDX-VU
   ScoreBoard *m_scoreBoard {nullptr};  // ON6DP: live contest score
   UpdateCheck *m_updateCheck {nullptr};  // JTDX-VU: Help > Check for Updates..., automatic daily check
+  QPushButton * m_updateButton {nullptr};   // ON6DP: right of the menu bar while a later version is out
   BandModeSwitcher *m_switcher {nullptr};  // JTDX-VU
   bool m_nonstop {false};  // JTDX-VU Non-stop (Tx watchdog still applies)
   QStringList m_queue;          // JTDX-VU: right-click queue, called by AutoSeq when next decoded

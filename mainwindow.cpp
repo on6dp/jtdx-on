@@ -1249,6 +1249,29 @@ MainWindow::MainWindow(bool multiple, QSettings * settings, QSharedMemory *shdme
     connect (action, &QAction::triggered, m_updateCheck, &UpdateCheck::check_manual);
   }
   {
+    // ON6DP: a green button at the right of the menu bar for as long as a later
+    // version is out; a click shows what is new, with the Download button
+    m_updateButton = new QPushButton {this};
+    m_updateButton->setStyleSheet ("QPushButton{background:#1f9d57;color:white;font-weight:bold;border:1px solid #5fe39b;border-radius:4px;padding:1px 10px}"
+                                   "QPushButton:hover{background:#27b866}");
+    m_updateButton->setCursor (Qt::PointingHandCursor);
+    m_updateButton->setFocusPolicy (Qt::NoFocus);
+    m_updateButton->setVisible (false);
+    menuBar ()->setCornerWidget (m_updateButton, Qt::TopRightCorner);
+    auto announce = [this] (QString const& version) {
+        // hidden while its text changes: the menu bar lays its corner out again when it is shown
+        m_updateButton->setVisible (false);
+        m_updateButton->setText (tr ("New version %1").arg (version));
+        m_updateButton->setToolTip (tr ("JTDX-ON %1 has been published - click to see what is new and to download it").arg (version));
+        m_updateButton->setVisible (true);
+      };
+    connect (m_updateCheck, &UpdateCheck::newer_version, this, announce);
+    connect (m_updateCheck, &UpdateCheck::up_to_date, this, [this] { m_updateButton->setVisible (false); });
+    connect (m_updateButton, &QPushButton::clicked, m_updateCheck, &UpdateCheck::check_manual);
+    auto const seen = m_updateCheck->seen_newer_version ();   // found by an earlier check
+    if (!seen.isEmpty ()) announce (seen);
+  }
+  {
     // ON6DP: Help menu.  F1 opens the JTDX-ON user guide, shown from the program's
     // own resources (no Internet needed); the JTDX site keeps its entry, without F1.
     ui->actionJTDX_Web_Site->setShortcut (QKeySequence {});

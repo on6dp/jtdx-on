@@ -76,6 +76,16 @@ public:
   // (JTDXVU_VERSION), or JTDXVU_UPDATE_TEST_VERSION when that is set
   static QString current_version ();
 
+  // ON6DP: for a button in the main window.  newer_version () each time a
+  // check finds a release later than this program (skipped by the operator
+  // or not), up_to_date () each time one finds none.  seen_newer_version ()
+  // is the one remembered from an earlier check (JTDXVU/UpdateSeenVersion),
+  // so the button is there from the start; empty once the program itself
+  // has caught up.
+  Q_SIGNAL void newer_version (QString const& version);
+  Q_SIGNAL void up_to_date ();
+  QString seen_newer_version () const;
+
 private:
   void start (bool manual);
   void on_reply (QNetworkReply *);

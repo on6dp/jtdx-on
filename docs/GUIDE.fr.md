@@ -1,6 +1,6 @@
 # Guide d'utilisation de JTDX-ON
 
-Version 1.0.0-rc13 · 16 décembre 2026 · ON6DP
+Version 1.0.0-rc14 · 16 décembre 2026 · ON6DP
 
 Ce guide s'ouvre aussi dans JTDX-ON par la touche F1 (menu Aide).
 
@@ -8,7 +8,7 @@ Ce guide s'ouvre aussi dans JTDX-ON par la touche F1 (menu Aide).
 
 JTDX-ON est un programme de trafic en modes numériques à signaux faibles (FT8, FT4, FT2, JTTY et les autres modes de JTDX), pour Windows et Linux. Il est assemblé par Paul, ON6DP, et se télécharge sur [github.com/on6dp/jtdx-on](https://github.com/on6dp/jtdx-on/releases).
 
-Il part de JTDX-VU de Manoj, VU2CPL, lui-même construit sur JTDX 2.2.159 (UA3DJY et ES1JA) et sur WSJT-X (K1JT et le groupe WSJT). Tout ce que fait JTDX s'y retrouve. Ce guide décrit surtout ce qui s'y ajoute, dans sa version 1.0.0-rc13.
+Il part de JTDX-VU de Manoj, VU2CPL, lui-même construit sur JTDX 2.2.159 (UA3DJY et ES1JA) et sur WSJT-X (K1JT et le groupe WSJT). Tout ce que fait JTDX s'y retrouve. Ce guide décrit surtout ce qui s'y ajoute, dans sa version 1.0.0-rc14.
 
 Ce que JTDX-ON ajoute lui-même :
 
@@ -69,7 +69,7 @@ Au premier démarrage, JTDX-ON reprend les réglages et le log de votre JTDX (do
 2. Téléchargez la nouvelle version et installez-la par-dessus l'ancienne, dans le même dossier.
 3. Relancez : le titre de la fenêtre indique le numéro de version.
 
-Vos réglages et votre log sont conservés. JTDX-ON vérifie une fois par jour si une version plus récente existe et vous la propose. **Aide › Rechercher les mises à jour…** fait cette vérification à la demande.
+Vos réglages et votre log sont conservés. JTDX-ON vérifie une fois par jour si une version plus récente existe et vous la propose. Tant qu'une version plus récente est publiée, un bouton vert **Nouvelle version …** reste affiché à droite de la barre de menus : un clic montre les nouveautés et le bouton de téléchargement. **Aide › Rechercher les mises à jour…** fait cette vérification à la demande.
 
 ### Plusieurs configurations : les profils
 

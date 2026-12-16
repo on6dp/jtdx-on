@@ -40,6 +40,7 @@ namespace
   // settings (JTDX-VU's own group, beside NonStop, WantedShow, ...)
   char const * const last_check_key = "JTDXVU/UpdateLastCheck";    // UTC, ISO 8601; last SUCCESSFUL check (sent at)
   char const * const skip_version_key = "JTDXVU/UpdateSkipVersion";  // tag_name the operator skipped
+  char const * const seen_version_key = "JTDXVU/UpdateSeenVersion";  // ON6DP: tag_name of the newer release last found
 
   // "v0.7.10" -> (0, 7, 10); "1.0" -> (1, 0); nothing numeric -> (). A release
   // candidate "0.7.5-rc2" -> (0, 7, 5) with rc 2; rc 0 means the release itself,
@@ -106,6 +107,13 @@ QString UpdateCheck::current_version ()
   // The User-Agent still carries the real version.
   auto const test = QString::fromLocal8Bit (qgetenv ("JTDXVU_UPDATE_TEST_VERSION")).trimmed ();
   return test.isEmpty () ? jtdxvu_version () : test;
+}
+
+QString UpdateCheck::seen_newer_version () const
+{
+  auto const tag = settings_->value (seen_version_key).toString ().trimmed ();
+  if (tag.isEmpty () || !is_newer (tag, current_version ())) return QString {};
+  return tag.startsWith ('v', Qt::CaseInsensitive) ? tag.mid (1) : tag;
 }
 
 UpdateCheck::UpdateCheck (QSettings * settings, QWidget * window)
@@ -248,13 +256,18 @@ void UpdateCheck::on_reply (QNetworkReply * reply)
   auto const current = current_version ();
   if (is_newer (tag, current))
     {
+      // ON6DP: the main window's button, also for a version the operator skipped
+      settings_->setValue (seen_version_key, tag);
+      Q_EMIT newer_version (tag.startsWith ('v', Qt::CaseInsensitive) ? tag.mid (1) : tag);
       if (!manual_ && tag == settings_->value (skip_version_key).toString ()) return;   // skipped by the operator
       show_update (tag, release.value ("name").toString ().trimmed (),
                    release.value ("html_url").toString (), release.value ("body").toString ());
     }
-  else if (manual_)
+  else
     {
-      show_message (tr ("You're up to date (JTDX-ON %1)").arg (current), false);
+      settings_->remove (seen_version_key);
+      Q_EMIT up_to_date ();
+      if (manual_) show_message (tr ("You're up to date (JTDX-ON %1)").arg (current), false);
     }
 }
 
