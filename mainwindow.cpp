@@ -3553,7 +3553,9 @@ void MainWindow::dxClusterSpotClicked (QString const& call, qint64 frequency, QS
     showStatusMessage (tr ("DX cluster: no frequency change while transmitting"), 5000);
     return;
   }
-  Frequency const f = Frequency (frequency);
+  // QO-100: the program works on the downlink dial; a spot may give the uplink
+  Frequency const f = Radio::qo100_downlink (Frequency (frequency));
+  bool const qo100 = Radio::is_qo100 (f);
   if (mode == "FT8" || mode == "FT4" || mode == "FT2") {
     // dial frequency: the working frequency of this mode just below the spot,
     // the spot is then an audio offset; otherwise the spot itself is the dial
@@ -3562,6 +3564,8 @@ void MainWindow::dxClusterSpotClicked (QString const& call, qint64 frequency, QS
     for (auto const& item : m_config.frequencies ()->frequency_list ()) {
       if (item.mode_ == wanted && f >= item.frequency_ && f - item.frequency_ < 4000u && item.frequency_ >= dial) dial = item.frequency_;
     }
+    // FT8, FT4 and FT2 share one channel on QO-100 (see switch_to_band)
+    if (!dial && qo100 && f >= Radio::qo100_ft8 && f - Radio::qo100_ft8 < 4000u) dial = Radio::qo100_ft8;
     int const offset = dial ? int (f - dial) : 0;
     if (!dial) dial = f;
     auto tune = [this, dial, offset, call] {
@@ -3586,6 +3590,13 @@ void MainWindow::dxClusterSpotClicked (QString const& call, qint64 frequency, QS
   // rig is tuned, and Enable Tx goes off so that no FT8 tones are sent there
   if (!m_config.transceiver_online ()) {
     showStatusMessage (tr ("DX cluster: the rig is not connected"), 5000);
+    return;
+  }
+  // QO-100 on CW, SSB...: only a rig that can be sent there - through the
+  // transverter IF of Settings > Frequencies, or a set-up already on QO-100
+  if (qo100 && m_config.qo100_rig_mhz () <= 0. && !Radio::is_qo100 (m_freqNominal)) {
+    ui->dxCallEntry->setText (call);
+    showStatusMessage (tr ("DX cluster: %1 is on QO-100 - set the QO-100 rig IF in Settings > Frequencies, or go to the QO-100 band first").arg (call), 10000);
     return;
   }
   enableTx_mode (false);

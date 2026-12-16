@@ -5461,6 +5461,10 @@ Serveur UDP %2:%3</translation>
         <translation>DXCluster : le TRX n&apos;est pas connecté</translation>
     </message>
     <message>
+        <source>DX cluster: %1 is on QO-100 - set the QO-100 rig IF in Settings &gt; Frequencies, or go to the QO-100 band first</source>
+        <translation>DXCluster : %1 est sur QO-100 - indiquez la FI du poste pour QO-100 dans Réglages &gt; Fréquences, ou passez d&apos;abord sur la bande QO-100</translation>
+    </message>
+    <message>
         <source>DX cluster: rig on %1 kHz %2 for %3 - Enable Tx is off</source>
         <translation>DXCluster : TRX sur %1 kHz %2 pour %3 - Enable Tx est coupé</translation>
     </message>
@@ -9392,6 +9396,10 @@ changements de carte son</translation>
     <message>
         <source>Spots whose mode is not recognised, and other digital modes</source>
         <translation>Spots dont le mode n&apos;est pas reconnu, et autres modes numériques</translation>
+    </message>
+    <message>
+        <source>Spots on the QO-100 satellite (10489.5 - 10490 MHz downlink or 2400 - 2400.5 MHz uplink), whatever their mode. The mode boxes do not apply to them.</source>
+        <translation>Spots sur le satellite QO-100 (descente 10489,5 - 10490 MHz ou montée 2400 - 2400,5 MHz), quel que soit leur mode. Les cases de modes ne s&apos;appliquent pas à eux.</translation>
     </message>
     <message>
         <source>UTC</source>

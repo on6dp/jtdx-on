@@ -141,6 +141,7 @@ public:
   bool spot_to_dxsummit () const;   // ON6DP: now "spot to the chosen DX cluster"
   QString dxcluster_node () const;  // ON6DP: "NAME host:port" or "host:port"
   QString dxcluster_login () const; // ON6DP: login callsign, empty = my callsign
+  double qo100_rig_mhz () const;    // ON6DP: the transverter IF set for QO-100, 0 = none
   bool prevent_spotting_false () const;
   bool filterUDP () const;
   bool send_to_eqsl () const;

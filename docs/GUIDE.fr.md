@@ -1,6 +1,6 @@
 # Guide d'utilisation de JTDX-ON
 
-Version 1.0.0-rc11 · 14 décembre 2026 · ON6DP
+Version 1.0.0-rc12 · 16 décembre 2026 · ON6DP
 
 Ce guide s'ouvre aussi dans JTDX-ON par la touche F1 (menu Aide).
 
@@ -216,6 +216,7 @@ Le menu **Voir › DXCluster…** ouvre la fenêtre. Cliquez **Connecter** : la 
 | Élément | Rôle |
 | --- | --- |
 | Cases **Afficher :** FT8, FT4, FT2, CW, SSB, RTTY, Autres | Choisissent les modes affichés. Chaque case se coche ou se décoche à tout moment. |
+| Case **QO-100** | Affiche ou cache les spots du satellite QO-100 (descente 10489,5 à 10490 MHz, ou montée 2400 à 2400,5 MHz), quel que soit leur mode. Les cases de modes ne s'appliquent pas à ces spots. |
 | Colonnes UTC, Fréq, DX, Mode, Spotteur, Commentaire | Un spot par ligne, le plus récent en haut. Les 30 derniers spots du cluster sont demandés à la connexion, et la liste garde 500 lignes. |
 | Bouton **Effacer** | Vide la liste. |
 
@@ -223,6 +224,7 @@ Un clic sur un spot accorde le poste dessus :
 
 - **Spot FT8, FT4 ou FT2** : JTDX-ON change de mode et de bande, et place l'indicatif dans Indicatif DX.
 - **Spot CW, SSB ou RTTY** : le poste passe sur la fréquence et dans le mode du spot, et **Marche TX** est coupé, pour ne pas émettre en FT8 sur cette fréquence.
+- **Spot QO-100** : en FT8, FT4 ou FT2, JTDX-ON passe sur le canal QO-100. En CW ou SSB, le poste est accordé à travers la **FI du poste pour QO-100** (**Réglages › Fréquences**) : la FI se décale d'autant que le spot est éloigné de 10489,540 MHz. Sans FI indiquée, passez d'abord sur la bande QO-100.
 
 Le mode d'un spot est lu dans son commentaire. Quand le commentaire ne le dit pas, il est déduit de la fréquence, d'après les fréquences de travail des modes FT et le plan de bandes de la Région 1. Cette déduction peut se tromper.
 

@@ -11,6 +11,7 @@
 #include <QSettings>
 #include <QRegularExpression>
 #include <QFontDatabase>
+#include "Radio.hpp"
 
 namespace
 {
@@ -34,7 +35,17 @@ namespace
     {70000., 70100., "CW"}, {70100., 70500., "SSB"},
     {144000., 144150., "CW"}, {144150., 144400., "SSB"},
     {432000., 432100., "CW"}, {432100., 432400., "SSB"},
+    // QO-100 narrow-band transponder, downlink (AMSAT-DL band plan): CW, then
+    // the digital segments (left to the comment and the working frequencies),
+    // then SSB and mixed modes on either side of the middle beacon
+    {10489500., 10489540., "CW"}, {10489650., 10489745., "SSB"}, {10489755., 10489990., "SSB"},
   };
+
+  // On the QO-100 satellite: the 3cm downlink or the 13cm uplink
+  bool onQO100 (double kHz)
+  {
+    return kHz > 0. && Radio::is_qo100 (Radio::Frequency (qRound64 (kHz * 1000.)));
+  }
 }
 
 DXClusterWindow::DXClusterWindow (QSettings * settings
@@ -62,6 +73,8 @@ DXClusterWindow::DXClusterWindow (QSettings * settings
   cbRTTY_ = new QCheckBox {"RTTY", this};
   cbOther_ = new QCheckBox {tr ("Other"), this};
   cbOther_->setToolTip (tr ("Spots whose mode is not recognised, and other digital modes"));
+  cbQO100_ = new QCheckBox {"QO-100", this};
+  cbQO100_->setToolTip (tr ("Spots on the QO-100 satellite (10489.5 - 10490 MHz downlink or 2400 - 2400.5 MHz uplink), whatever their mode. The mode boxes do not apply to them."));
 
   table_ = new QTableWidget {0, ColCount, this};
   table_->setHorizontalHeaderLabels ({tr ("UTC"), tr ("Freq"), tr ("DX"), tr ("Mode"), tr ("Spotter"), tr ("Comment")});
@@ -79,9 +92,10 @@ DXClusterWindow::DXClusterWindow (QSettings * settings
   top->addWidget (status_, 1);
   auto filters = new QHBoxLayout;
   filters->addWidget (new QLabel {tr ("Show:"), this});
-  for (auto box : {cbFT8_, cbFT4_, cbFT2_, cbCW_, cbSSB_, cbRTTY_, cbOther_})
+  for (auto box : {cbFT8_, cbFT4_, cbFT2_, cbCW_, cbSSB_, cbRTTY_, cbOther_, cbQO100_})
     {
       box->setChecked (true);
+      if (box == cbQO100_) filters->addSpacing (16);   // a band, not a mode: set apart
       filters->addWidget (box);
       connect (box, &QCheckBox::toggled, this, [this] {applyFilters ();});
     }
@@ -266,6 +280,9 @@ QString DXClusterWindow::spotMode (double kHz, QString const& comment) const
   if (c.contains (other)) return "?";
   if (c.contains (cw)) return "CW";
   if (c.contains (ssb)) return "SSB";
+  // a QO-100 spot may give the uplink: the working frequencies and the band
+  // plan are those of the downlink
+  if (onQO100 (kHz)) kHz = Radio::qo100_downlink (Radio::Frequency (qRound64 (kHz * 1000.))) / 1000.;
   QString const digi = digimode_ (qRound64 (kHz * 1000.));
   if (!digi.isEmpty ()) return digi;
   for (auto const& s : bandPlan) if (kHz >= s.from && kHz < s.to) return s.mode;
@@ -281,6 +298,15 @@ bool DXClusterWindow::modeShown (QString const& mode) const
   if (mode == "SSB") return cbSSB_->isChecked ();
   if (mode == "RTTY") return cbRTTY_->isChecked ();
   return cbOther_->isChecked ();
+}
+
+bool DXClusterWindow::rowShown (int row) const
+{
+  auto mode = table_->item (row, ColMode);
+  if (!mode) return true;
+  // a QO-100 spot follows its own box, whatever its mode
+  if (mode->data (Qt::UserRole).toBool ()) return cbQO100_->isChecked ();
+  return modeShown (mode->text ());
 }
 
 void DXClusterWindow::addSpot (QString const& utc, double kHz, QString const& call, QString const& spotter
@@ -300,20 +326,18 @@ void DXClusterWindow::addSpot (QString const& utc, double kHz, QString const& ca
       // the cluster lays the comment out in columns (mode, report, state...): a
       // fixed-pitch font keeps them under one another
       if (col == cells.size () - 1) {auto f = QFontDatabase::systemFont (QFontDatabase::FixedFont); if (table_->font ().pointSizeF () > 0) f.setPointSizeF (table_->font ().pointSizeF ()); f.setBold (item->font ().bold ()); item->setFont (f);}
+      if (col == ColMode) item->setData (Qt::UserRole, onQO100 (kHz));
+      if (col == ColFreq && onQO100 (kHz)) item->setToolTip ("QO-100");
       table_->setItem (row, col, item);
     }
-  table_->setRowHidden (row, !modeShown (mode));
+  table_->setRowHidden (row, !rowShown (row));
   while (table_->rowCount () > MaxSpots) table_->removeRow (table_->rowCount () - 1);
   if (table_->rowCount () <= 2) table_->resizeColumnsToContents ();
 }
 
 void DXClusterWindow::applyFilters ()
 {
-  for (int row = 0; row < table_->rowCount (); ++row)
-    {
-      auto mode = table_->item (row, ColMode);
-      table_->setRowHidden (row, mode && !modeShown (mode->text ()));
-    }
+  for (int row = 0; row < table_->rowCount (); ++row) table_->setRowHidden (row, !rowShown (row));
 }
 
 void DXClusterWindow::saveState ()
@@ -329,6 +353,7 @@ void DXClusterWindow::saveState ()
   settings_->setValue ("ShowSSB", cbSSB_->isChecked ());
   settings_->setValue ("ShowRTTY", cbRTTY_->isChecked ());
   settings_->setValue ("ShowOther", cbOther_->isChecked ());
+  settings_->setValue ("ShowQO100", cbQO100_->isChecked ());
   settings_->endGroup ();
 }
 
@@ -343,6 +368,7 @@ void DXClusterWindow::restoreState ()
   cbSSB_->setChecked (settings_->value ("ShowSSB", true).toBool ());
   cbRTTY_->setChecked (settings_->value ("ShowRTTY", true).toBool ());
   cbOther_->setChecked (settings_->value ("ShowOther", true).toBool ());
+  cbQO100_->setChecked (settings_->value ("ShowQO100", true).toBool ());
   bool const visible = settings_->value ("Visible", false).toBool ();
   bool const connected = settings_->value ("Connected", false).toBool ();
   settings_->endGroup ();

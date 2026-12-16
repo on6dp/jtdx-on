@@ -1,6 +1,6 @@
 # JTDX-ON user guide
 
-Version 1.0.0-rc11 · 14 December 2026 · ON6DP
+Version 1.0.0-rc12 · 16 December 2026 · ON6DP
 
 This guide also opens inside JTDX-ON with the F1 key (Help menu).
 
@@ -216,6 +216,7 @@ The menu **View › DX Cluster...** opens the window. Click **Connect**: the sta
 | Item | Role |
 | --- | --- |
 | **Show:** boxes FT8, FT4, FT2, CW, SSB, RTTY, Other | Choose the modes shown. Each box can be ticked or cleared at any time. |
+| **QO-100** box | Shows or hides the spots of the QO-100 satellite (downlink 10489.5 to 10490 MHz, or uplink 2400 to 2400.5 MHz), whatever their mode. The mode boxes do not apply to these spots. |
 | Columns UTC, Freq, DX, Mode, Spotter, Comment | One spot per line, the newest at the top. The last 30 spots of the cluster are requested on connection, and the list keeps 500 lines. |
 | **Clear** button | Empties the list. |
 
@@ -223,6 +224,7 @@ A click on a spot tunes the rig to it:
 
 - **FT8, FT4 or FT2 spot**: JTDX-ON changes mode and band, and puts the callsign in DX Call.
 - **CW, SSB or RTTY spot**: the rig goes to the frequency and the mode of the spot, and **Enable Tx** is switched off, so as not to transmit FT8 on that frequency.
+- **QO-100 spot**: on FT8, FT4 or FT2, JTDX-ON goes to the QO-100 channel. On CW or SSB, the rig is tuned through the **QO-100 rig IF** (**Settings › Frequencies**): the IF shifts by as much as the spot is away from 10489.540 MHz. With no IF set, go to the QO-100 band first.
 
 The mode of a spot is read from its comment. When the comment does not say, it is deduced from the frequency, from the working frequencies of the FT modes and the Region 1 band plan. That deduction can be wrong.
 

@@ -3,8 +3,9 @@
 // ON6DP: DX cluster window. Stays connected (telnet) to the DX cluster chosen
 // in Settings > Reporting, lists the spots as they arrive, filters them by
 // mode (FT8 / FT4 / FT2 / CW / SSB / RTTY / other) and reports a click on a
-// spot so that the main window can tune the rig. The main window also sends
-// its own spots through this connection when it is up.
+// spot so that the main window can tune the rig. Spots on the QO-100
+// satellite have a box of their own, whatever their mode. The main window
+// also sends its own spots through this connection when it is up.
 #include <QDialog>
 #include <QDateTime>
 #include <QTcpSocket>
@@ -45,6 +46,7 @@ private:
   void addSpot (QString const& utc, double kHz, QString const& call, QString const& spotter, QString const& comment, bool atTop);
   QString spotMode (double kHz, QString const& comment) const;
   bool modeShown (QString const& mode) const;
+  bool rowShown (int row) const;
   void applyFilters ();
   void setStatus (QString const& text);
 
@@ -60,7 +62,7 @@ private:
   QDateTime historyUntil_;        // answers to sh/dx are listed below the live spots
   QLabel * status_;
   QPushButton * connectButton_;
-  QCheckBox * cbFT8_, * cbFT4_, * cbFT2_, * cbCW_, * cbSSB_, * cbRTTY_, * cbOther_;
+  QCheckBox * cbFT8_, * cbFT4_, * cbFT2_, * cbCW_, * cbSSB_, * cbRTTY_, * cbOther_, * cbQO100_;
   QTableWidget * table_;
   QTimer * loginTimer_;
   QTimer * reconnectTimer_;

@@ -653,7 +653,14 @@ private:
   double qo100_rig_mhz_ {0.};           // JTDX-VU: QO-100 through a transverter - the IF the rig is really set to (0 = off)
   Frequency qo100_last_nominal_ {0};   // JTDX-VU: the nominal last sent, to put a strayed rig back on the IF
   Frequency rig_side (Frequency f) const {   // what the rig is sent for a nominal frequency
-    return qo100_rig_mhz_ > 0. && Radio::is_qo100 (f) ? Frequency (std::llround (qo100_rig_mhz_ * 1.e6)) : f;
+    if (qo100_rig_mhz_ <= 0. || !Radio::is_qo100 (f)) return f;
+    // ON6DP: a transverter is linear, so the IF moves with the downlink: the FT8
+    // channel (10489.540) gives the IF itself, as before, and a CW or SSB
+    // frequency elsewhere on the transponder the IF shifted by as much - the
+    // way handle_transceiver_update already reads the rig back
+    Frequency const rig_if = std::llround (qo100_rig_mhz_ * 1.e6);
+    Frequency const sum = rig_if + Radio::qo100_downlink (f);
+    return sum > Radio::qo100_ft8 ? sum - Radio::qo100_ft8 : rig_if;
   }
   unsigned transceiver_command_number_;
 
@@ -1056,6 +1063,7 @@ bool Configuration::spot_to_psk_reporter () const
 bool Configuration::spot_to_dxsummit () const {return m_->spot_to_dxsummit_;}
 QString Configuration::dxcluster_node () const {return m_->dxcluster_node_;}
 QString Configuration::dxcluster_login () const {return m_->dxcluster_login_;}
+double Configuration::qo100_rig_mhz () const {return m_->qo100_rig_mhz_;}
 bool Configuration::prevent_spotting_false () const {return m_->prevent_spotting_false_;}
 bool Configuration::filterUDP () const {return m_->filterUDP_;}
 bool Configuration::monitor_off_at_startup () const {return m_->monitor_off_at_startup_;}

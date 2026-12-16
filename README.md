@@ -21,7 +21,8 @@ inside the program with F1 (Help menu), in French or in English.
 - **DX cluster window** (View → DX Cluster...). It stays connected to the chosen cluster and lists the
   spots as they arrive. Check boxes filter by mode: FT8, FT4, FT2, CW, SSB, RTTY, other. A click on an
   FT8 / FT4 / FT2 spot switches mode and frequency; a click on a CW, SSB or RTTY spot sets the rig's
-  frequency and mode and switches "Enable Tx" off.
+  frequency and mode and switches "Enable Tx" off. A separate QO-100 box shows or hides the spots of
+  the QO-100 satellite, whatever their mode.
 - **Spots sent to a DX cluster** instead of DXSummit (Settings → Reporting). A list of clusters is
   offered (ON0DXC, OP0P, VE7CC-1, W3LPL...), or type your own as `NAME host:port`.
 - **Answer 2 callers at once in FT8** (AutoSeq menu). When two stations call in the same period, the
@@ -125,7 +126,8 @@ s'ouvre dans le programme par la touche F1 (menu Aide), en français ou en angla
 - **Fenêtre DXCluster** (menu Voir → DXCluster...). Elle reste connectée au cluster choisi et affiche
   les spots en direct. Des cases à cocher filtrent par mode : FT8, FT4, FT2, CW, SSB, RTTY, autres.
   Un clic sur un spot FT8 / FT4 / FT2 change le mode et la fréquence ; un clic sur un spot CW, SSB ou
-  RTTY règle la fréquence et le mode du TRX et coupe « Enable Tx ».
+  RTTY règle la fréquence et le mode du TRX et coupe « Enable Tx ». Une case QO-100 à part affiche ou
+  cache les spots du satellite QO-100, quel que soit leur mode.
 - **Envoi de spots au DXCluster** à la place de DXSummit (Réglages → Report). Liste de clusters
   proposée (ON0DXC, OP0P, VE7CC-1, W3LPL...), ou saisie libre sous la forme `NOM hôte:port`.
 - **Réponse à 2 stations à la fois en FT8** (menu Sequ. Auto). Quand deux stations appellent dans la
