@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JTDX-ON — JTDX met DX-clustervenster, dubbel FT8-antwoord en SuperFox</title>
+<meta name="description" content="JTDX-ON is de versie van JTDX van ON6DP, gebaseerd op JTDX-VU (VU2CPL): DX-clustervenster, twee stations tegelijk antwoorden in FT8, SuperFox-decodering, QO-100, SWISSLOG Web, contestscore live. Vrije software voor Windows 10 / 11 en Linux.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://jtdx-on.op0p.be/nl/">
+<link rel="alternate" hreflang="fr" href="https://jtdx-on.op0p.be/"><link rel="alternate" hreflang="en" href="https://jtdx-on.op0p.be/en/"><link rel="alternate" hreflang="nl" href="https://jtdx-on.op0p.be/nl/"><link rel="alternate" hreflang="de" href="https://jtdx-on.op0p.be/de/"><link rel="alternate" hreflang="x-default" href="https://jtdx-on.op0p.be/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JTDX-ON">
+<meta property="og:title" content="JTDX-ON — JTDX met DX-clustervenster, dubbel FT8-antwoord en SuperFox">
+<meta property="og:description" content="JTDX-ON is de versie van JTDX van ON6DP, gebaseerd op JTDX-VU (VU2CPL): DX-clustervenster, twee stations tegelijk antwoorden in FT8, SuperFox-decodering, QO-100, SWISSLOG Web, contestscore live. Vrije software voor Windows 10 / 11 en Linux.">
+<meta property="og:url" content="https://jtdx-on.op0p.be/nl/">
+<meta property="og:image" content="https://jtdx-on.op0p.be/img/og-nl.jpg">
+<meta property="og:image:alt" content="JTDX-ON — JTDX met DX-clustervenster, dubbel FT8-antwoord en SuperFox">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="nl_BE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://jtdx-on.op0p.be/img/og-nl.jpg">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="/img/icon-192.png">
+<link rel="apple-touch-icon" href="/img/icon-192.png">
+<style>:root{--bg:#0b1018;--bg2:#0f1724;--card:#131d2c;--line:#24344c;--text:#e6edf6;--dim:#a8b6c8;--acc:#f5c542;--cyan:#6fd6ff;--r:14px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-weight:600}
+a{color:var(--cyan)}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:5;background:rgba(11,16,24,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:14px;min-height:58px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:900;font-size:20px;letter-spacing:.5px}
+.brand img{width:34px;height:34px;border-radius:8px}
+nav.menu{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav.menu a{color:var(--dim);text-decoration:none;font-weight:700;font-size:14px;padding:6px 10px;border-radius:10px}
+nav.menu a:hover{color:var(--text);background:var(--card)}
+.langs{display:flex;gap:4px}
+.langs a{font-weight:800;font-size:13px;color:var(--dim);text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:4px 8px}
+.langs a[aria-current]{color:#111;background:var(--acc);border-color:var(--acc)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:800;text-decoration:none;border-radius:12px;padding:11px 18px;border:2px solid var(--acc);color:#111;background:var(--acc)}
+.btn.ghost{background:transparent;color:var(--acc)}
+.btn.small{padding:6px 12px;font-size:14px;border-radius:10px}
+.hero{padding:42px 0 18px;background:radial-gradient(1200px 420px at 50% -80px,#1b3a66 0,transparent 70%)}
+.eyebrow{display:inline-block;font-weight:800;font-size:13px;letter-spacing:1.2px;text-transform:uppercase;color:var(--cyan);border:1px solid #2b4f73;border-radius:999px;padding:4px 12px}
+h1{font-size:clamp(28px,4.6vw,48px);line-height:1.12;margin:14px 0 12px;font-weight:900}
+h2{font-size:clamp(23px,3vw,32px);line-height:1.2;margin:0 0 10px;font-weight:900}
+h3{font-size:18px;margin:2px 0 6px;font-weight:800}
+.lead{font-size:clamp(16px,1.6vw,19px);color:var(--dim);max-width:880px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 8px}
+.facts{color:var(--dim);font-size:14px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.chips li{font-weight:800;font-size:14px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px}
+figure{margin:22px 0 0}
+figure img{border-radius:var(--r);border:1px solid var(--line)}
+figcaption{color:var(--dim);font-size:14px;margin-top:8px;font-weight:700}
+section{padding:46px 0;border-top:1px solid #172233}
+section.alt{background:var(--bg2)}
+.intro{color:var(--dim);max-width:880px;margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.card .tag{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--acc);font-weight:800}
+.card p{margin:0;color:var(--dim);font-size:15px}
+details{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin-top:10px}
+summary{cursor:pointer;font-weight:800;font-size:17px}
+details p{margin:8px 0 2px;color:var(--dim)}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.duo figure img{width:100%}
+@media (max-width:820px){nav.menu{display:none}.duo{grid-template-columns:1fr}}
+@media (max-width:480px){header.top .wrap{gap:8px}.btn{padding:10px 14px}}</style>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "JTDX-ON", "applicationCategory": "CommunicationApplication", "operatingSystem": "Windows 10, Windows 11, Linux", "description": "JTDX-ON is de versie van JTDX van ON6DP, gebaseerd op JTDX-VU (VU2CPL): DX-clustervenster, twee stations tegelijk antwoorden in FT8, SuperFox-decodering, QO-100, SWISSLOG Web, contestscore live. Vrije software voor Windows 10 / 11 en Linux.", "url": "https://jtdx-on.op0p.be/nl/", "inLanguage": "nl", "downloadUrl": "https://github.com/on6dp/jtdx-on/releases", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "license": "https://www.gnu.org/licenses/gpl-3.0.html", "isBasedOn": "https://github.com/vu2cpl/jtdx-vu", "image": "https://jtdx-on.op0p.be/img/og-nl.jpg", "screenshot": "https://jtdx-on.op0p.be/img/main.jpg", "author": {"@type": "Person", "name": "ON6DP"}, "sameAs": ["https://github.com/on6dp/jtdx-on"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is JTDX-ON gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. JTDX-ON is vrije software onder de licentie GNU GPL v3, net als JTDX."}}, {"@type": "Question", "name": "Wat is het verschil met JTDX en JTDX-VU?", "acceptedAnswer": {"@type": "Answer", "text": "JTDX-ON behoudt heel JTDX-VU (FT2, JTTY, bandknoppen, QO-100, Club Log-meldingen, DXCC-land…) en voegt het DX-clustervenster toe, twee stations tegelijk antwoorden in FT8, SuperFox-decodering, SWISSLOG Web, de contestscore en de Hamlib-update."}}, {"@type": "Question", "name": "Wordt mijn gewone JTDX gewijzigd?", "acceptedAnswer": {"@type": "Answer", "text": "Nee. JTDX-ON heeft een eigen instellingenmap; bij de eerste start kopieert het de instellingen van JTDX zonder daar iets te wijzigen. U kunt beide houden."}}, {"@type": "Question", "name": "Is het een definitieve versie?", "acceptedAnswer": {"@type": "Answer", "text": "Nog niet: de gepubliceerde versies zijn testversies („rc”). De toevoegingen worden in de lucht uitgeprobeerd maar zijn nog niet door lang gebruik bewezen."}}, {"@type": "Question", "name": "Wie schreef JTDX?", "acceptedAnswer": {"@type": "Answer", "text": "JTDX: Igor Chernikov UA3DJY, Arvo Järve ES1JA en de HF-gemeenschap; JTDX-VU: Manoj Ramawarrier VU2CPL; WSJT-X: Joe Taylor K1JT en het WSJT-X-team. JTDX-ON is de versie van ON6DP."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="/nl/"><img src="/img/icon-192.png" alt="" width="34" height="34"><span>JTDX-ON</span></a>
+<nav class="menu" aria-label="Menu"><a href="#cluster">DX-cluster</a><a href="#trafic">Verkeer</a><a href="#carnet">Logboek</a><a href="#installer">Installeren</a><a href="#faq">Vragen</a></nav>
+<div class="langs" role="navigation" aria-label="Taal"><a href="/" hreflang="fr" lang="fr">FR</a><a href="/en/" hreflang="en" lang="en">EN</a><a href="/nl/" hreflang="nl" lang="nl" aria-current="page">NL</a><a href="/de/" hreflang="de" lang="de">DE</a></div>
+</div></header>
+<main>
+<div class="hero"><div class="wrap">
+<span class="eyebrow">Vrije zendamateursoftware · Windows 10 / 11 · Linux</span>
+<h1>JTDX-ON: JTDX met een DX-cluster en een dubbel FT8-antwoord</h1>
+<p class="lead">JTDX-ON is de versie van JTDX samengesteld door Paul, ON6DP. Ze vertrekt van JTDX-VU van Manoj, VU2CPL, zelf gebouwd op JTDX 2.2.159, en voegt een DX-clustervenster toe, twee stations tegelijk antwoorden in FT8, SuperFox-decodering, QSO’s naar SWISSLOG Web en de contestscore live.</p>
+<div class="ctas"><a class="btn" href="https://github.com/on6dp/jtdx-on/releases" rel="noopener">⬇ JTDX-ON downloaden</a><a class="btn ghost" href="https://github.com/on6dp/jtdx-on" rel="noopener">Broncode op GitHub</a></div>
+<p class="facts">Gratis en vrij (GNU GPL v3) · 64-bit Windows-installatieprogramma zonder beheerdersrechten · Linux-pakket voor Ubuntu, Debian en Mint · testversies „rc”</p>
+<ul class="chips"><li>FT8</li><li>FT4</li><li>FT2</li><li>JTTY</li><li>JT65</li><li>JT9</li><li>T10</li><li>WSPR</li><li>QO-100</li></ul>
+<figure><img src="/img/main.jpg" srcset="/img/main-800.jpg 800w, /img/main.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1148px" width="1600" height="900" alt="JTDX-ON op de satelliet QO-100 (10489,540 MHz), donkere stijl, Franse interface: de waterval bovenaan, de decoderingen met het DXCC-land eronder."><figcaption>JTDX-ON op de satelliet QO-100 (10489,540 MHz), donkere stijl, Franse interface: de waterval bovenaan, de decoderingen met het DXCC-land eronder.</figcaption></figure>
+</div></div>
+
+<section id="cluster"><div class="wrap">
+<h2>Het DX-clustervenster</h2><p class="intro">Menu View › DX Cluster. Het blijft verbonden met de gekozen cluster en toont de spots zodra ze binnenkomen.</p>
+<figure><img src="/img/dxcluster.jpg" srcset="/img/dxcluster-800.jpg 800w, /img/dxcluster.jpg 1180w" sizes="(max-width: 1180px) 100vw, 1148px" width="1180" height="640" alt="Het DX-clustervenster (demonstratiespots): filters per mode en een vakje QO-100." loading="lazy" decoding="async"><figcaption>Het DX-clustervenster (demonstratiespots): filters per mode en een vakje QO-100.</figcaption></figure>
+<div class="grid"><div class="card"><div class="tag">Spots</div><h3>Gefilterd per mode</h3><p>Vakjes tonen of verbergen FT8-, FT4-, FT2-, CW-, SSB-, RTTY- en andere spots. Een apart vakje voor de spots van de satelliet QO-100, welke mode ook.</p></div><div class="card"><div class="tag">Klik</div><h3>Eén klik en u bent er</h3><p>Een FT8-, FT4- of FT2-spot wisselt mode en frequentie. Een CW-, SSB- of RTTY-spot zet frequentie en mode van de transceiver en schakelt „Enable Tx” uit.</p></div><div class="card"><div class="tag">Versturen</div><h3>Uw spots naar een DX-cluster</h3><p>Settings › Reporting: uw spots gaan naar de cluster van uw keuze (OP0P, ON0DXC, VE7CC-1, W3LPL…) in plaats van DXSummit, of typ uw eigen als NAAM host:poort.</p></div></div>
+</div></section>
+
+<section id="trafic" class="alt"><div class="wrap">
+<h2>Het verkeer</h2><p class="intro">Al het verkeer van JTDX, met enkele extra hulpmiddelen voor pile-ups en DXpedities.</p>
+<figure><img src="/img/autoseq.jpg" srcset="/img/autoseq-800.jpg 800w, /img/autoseq.jpg 1000w" sizes="(max-width: 1180px) 100vw, 1148px" width="1000" height="400" alt="Het menu AutoSeq (Franse interface): „Twee stations tegelijk antwoorden (FT8, tweede signaal 60 Hz hoger)”." loading="lazy" decoding="async"><figcaption>Het menu AutoSeq (Franse interface): „Twee stations tegelijk antwoorden (FT8, tweede signaal 60 Hz hoger)”.</figcaption></figure>
+<div class="grid"><div class="card"><div class="tag">FT8</div><h3>Twee QSO’s tegelijk</h3><p>Als twee stations u in dezelfde periode aanroepen, krijgt de tweede zijn berichten op een tweede signaal, 60 Hz hoger. Elk signaal gaat dan uit op halve amplitude (ongeveer 6 dB minder). Standaard uit.</p></div><div class="card"><div class="tag">DXpeditie</div><h3>Super Hound: SuperFox</h3><p>Knop SuperFox of menu DXpedition: het SuperFox-signaal van een DXpeditie wordt gedecodeerd door de decoder van WSJT-X en de berichten verschijnen als gewone FT8-decoderingen. JTDX-ON zendt niet als Fox of SuperFox.</p></div><div class="card"><div class="tag">Satelliet</div><h3>QO-100</h3><p>De knop QO-100 zet JTDX-ON op 10489,540 MHz (uplink 2400,040 MHz). Met de MF van uw transverter ingesteld worden QSO’s gelogd als satelliet-QSO’s, zoals LoTW ze verwacht.</p></div><div class="card"><div class="tag">Ontvangst</div><h3>Maximale gevoeligheid</h3><p>Menu Decode: één klik zet elke decoderoptie op de gevoeligste waarde. Dat zijn ook de instellingen van een nieuwe installatie.</p></div><div class="card"><div class="tag">CAT</div><h3>Hamlib bijgewerkt</h3><p>Onder Windows twee knoppen in Settings › Radio: de nieuwste Hamlib 4.7-bibliotheek downloaden, of terug naar die van het programma.</p></div></div>
+</div></section>
+
+<section id="carnet"><div class="wrap">
+<h2>Logboek en contests</h2><p class="intro">De QSO’s gaan waar ze moeten, zonder extra programma.</p>
+<div class="duo"><figure><img src="/img/swisslog.jpg" srcset="/img/swisslog-800.jpg 800w, /img/swisslog.jpg 428w" sizes="(max-width: 1180px) 100vw, 1148px" width="428" height="220" alt="File › SWISSLOG Web (Franse interface: Dossier): het adres van uw SWISSLOG Web en uw sleutel." loading="lazy" decoding="async"><figcaption>File › SWISSLOG Web (Franse interface: Dossier): het adres van uw SWISSLOG Web en uw sleutel.</figcaption></figure><figure><img src="/img/score.jpg" srcset="/img/score-800.jpg 800w, /img/score.jpg 598w" sizes="(max-width: 1180px) 100vw, 1148px" width="598" height="884" alt="File › Contest scoreboard (Franse interface: Dossier › Score Board de contest)." loading="lazy" decoding="async"><figcaption>File › Contest scoreboard (Franse interface: Dossier › Score Board de contest).</figcaption></figure></div>
+<div class="grid"><div class="card"><div class="tag">Logboek</div><h3>SWISSLOG Web</h3><p>Elke gelogde QSO gaat naar SWISSLOG Web met uw sleutel. Zonder internet wachten de QSO’s in een bestand en worden ze elke minuut opnieuw verstuurd.</p></div><div class="card"><div class="tag">Contest</div><h3>Score live</h3><p>JTDX-ON berekent de contestscore (regels van de WW Digi of uw eigen) en stuurt hem om de paar minuten naar het Contest Online ScoreBoard.</p></div><div class="card"><div class="tag">Overname</div><h3>Uw instellingen en log</h3><p>Bij de eerste start neemt JTDX-ON de instellingen en het log van uw JTDX over, zonder iets in die map te wijzigen.</p></div></div>
+</div></section>
+
+<section id="installer" class="alt"><div class="wrap">
+<h2>JTDX-ON installeren</h2><p class="intro">De versies staan op de Releases-pagina van GitHub, voor Windows 10 / 11 en Linux (64-bit).</p>
+<div class="grid"><div class="card"><div class="tag">Windows</div><h3>Installatieprogramma</h3><p>JTDX-ON-…-windows-x64-setup.exe, zonder beheerdersrechten, met snelkoppelingen op het bureaublad en in het Startmenu. Windows kan „onbekende uitgever” tonen: Meer info › Toch uitvoeren.</p></div><div class="card"><div class="tag">Windows</div><h3>Zonder installatie</h3><p>JTDX-ON-…-windows-x64.zip: pak het uit in een map en start bin\jtdx.exe.</p></div><div class="card"><div class="tag">Linux</div><h3>.deb-pakket</h3><p>Voor Ubuntu 22.04+, Debian 12+ en Mint 21+: sudo apt install ./JTDX-ON-…-linux-amd64.deb, daarna JTDX-ON in het toepassingenmenu.</p></div><div class="card"><div class="tag">Hulp</div><h3>Ingebouwde gids</h3><p>De gebruikersgids opent in het programma met F1 (menu Help), in het Engels of het Frans, zonder internet.</p></div></div>
+<div class="ctas"><a class="btn" href="https://github.com/on6dp/jtdx-on/releases" rel="noopener">⬇ JTDX-ON downloaden</a><a class="btn ghost" href="https://github.com/on6dp/jtdx-on" rel="noopener">Broncode op GitHub</a></div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+<h2>Veelgestelde vragen</h2>
+<details><summary>Is JTDX-ON gratis?</summary><p>Ja. JTDX-ON is vrije software onder de licentie GNU GPL v3, net als JTDX.</p></details><details><summary>Wat is het verschil met JTDX en JTDX-VU?</summary><p>JTDX-ON behoudt heel JTDX-VU (FT2, JTTY, bandknoppen, QO-100, Club Log-meldingen, DXCC-land…) en voegt het DX-clustervenster toe, twee stations tegelijk antwoorden in FT8, SuperFox-decodering, SWISSLOG Web, de contestscore en de Hamlib-update.</p></details><details><summary>Wordt mijn gewone JTDX gewijzigd?</summary><p>Nee. JTDX-ON heeft een eigen instellingenmap; bij de eerste start kopieert het de instellingen van JTDX zonder daar iets te wijzigen. U kunt beide houden.</p></details><details><summary>Is het een definitieve versie?</summary><p>Nog niet: de gepubliceerde versies zijn testversies („rc”). De toevoegingen worden in de lucht uitgeprobeerd maar zijn nog niet door lang gebruik bewezen.</p></details><details><summary>Wie schreef JTDX?</summary><p>JTDX: Igor Chernikov UA3DJY, Arvo Järve ES1JA en de HF-gemeenschap; JTDX-VU: Manoj Ramawarrier VU2CPL; WSJT-X: Joe Taylor K1JT en het WSJT-X-team. JTDX-ON is de versie van ON6DP.</p></details>
+</div></section>
+</main>
+<footer><div class="wrap">
+<span><b>JTDX-ON door ON6DP, gebaseerd op JTDX-VU (VU2CPL) en JTDX (UA3DJY, ES1JA) · GNU GPL v3</b> · <a href="https://github.com/on6dp/jtdx-on" rel="noopener">github.com/on6dp/jtdx-on</a> · <a href="https://github.com/vu2cpl/jtdx-vu" rel="noopener">JTDX-VU van VU2CPL</a> · <a href="https://github.com/jtdx-project/jtdx" rel="noopener">JTDX</a></span>
+<span class="langs"><a href="/" hreflang="fr" lang="fr">FR</a><a href="/en/" hreflang="en" lang="en">EN</a><a href="/nl/" hreflang="nl" lang="nl" aria-current="page">NL</a><a href="/de/" hreflang="de" lang="de">DE</a></span>
+</div></footer>
+</body>
+</html>
