@@ -82,7 +82,7 @@ void TimeCheck::tryNext ()
         }
       QList<QHostAddress> const list = v4.isEmpty () ? v6 : v4;
       socket_.abort ();
-      if (list.isEmpty () || !socket_.bind (v4.isEmpty () ? QHostAddress::AnyIPv6 : QHostAddress::AnyIPv4, 0))
+      if (list.isEmpty () || !socket_.bind (QHostAddress {v4.isEmpty () ? QHostAddress::AnyIPv6 : QHostAddress::AnyIPv4}, quint16 (0)))
         {
           tryNext ();
           return;
