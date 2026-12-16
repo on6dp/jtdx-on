@@ -6,6 +6,7 @@
 
 | Version | Date | Files / Fichiers |
 |---|---|---|
+| 1.0.0-rc13 (test) | 2026-12-16 | [installer + zip + Linux .deb](https://github.com/on6dp/jtdx-on/releases/tag/v1.0.0-rc13) — Internet time check at start and every 15 minutes, with correction of the program's own clock / contrôle de l'heure par Internet au démarrage et toutes les 15 minutes, avec correction de l'heure du programme |
 | 1.0.0-rc12 (test) | 2026-12-16 | [installer + zip + Linux .deb](https://github.com/on6dp/jtdx-on/releases/tag/v1.0.0-rc12) — DX Cluster window: a QO-100 box for the satellite's spots, whatever their mode / fenêtre DXCluster : une case QO-100 pour les spots du satellite, quel que soit leur mode |
 | 1.0.0-rc11 (test) | 2026-12-14 | [installer + zip + Linux .deb](https://github.com/on6dp/jtdx-on/releases/tag/v1.0.0-rc11) — user guide also in English (F1 follows the program's language) / guide d'utilisation aussi en anglais (F1 suit la langue du programme) |
 | 1.0.0-rc10 (test) | 2026-12-14 | [installer + zip + Linux .deb](https://github.com/on6dp/jtdx-on/releases/tag/v1.0.0-rc10) — user guide in the program (Help, F1), Help menu updated, more menus in French / guide d'utilisation dans le programme (Aide, F1), menu Aide mis à jour, davantage de menus en français |

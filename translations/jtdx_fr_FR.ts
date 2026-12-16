@@ -5065,7 +5065,7 @@ ou sélectionnez une macro prédéfinie dans la liste déroulante.
         <location filename="../mainwindow.cpp" line="3737"/>
         <location filename="../mainwindow.cpp" line="3750"/>
         <source>check time</source>
-        <translation>l&apos;heure du contrôle</translation>
+        <translation>vérifiez l&apos;heure</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="4013"/>
@@ -5463,6 +5463,94 @@ Serveur UDP %2:%3</translation>
     <message>
         <source>DX cluster: %1 is on QO-100 - set the QO-100 rig IF in Settings &gt; Frequencies, or go to the QO-100 band first</source>
         <translation>DXCluster : %1 est sur QO-100 - indiquez la FI du poste pour QO-100 dans Réglages &gt; Fréquences, ou passez d&apos;abord sur la bande QO-100</translation>
+    </message>
+    <message>
+        <source>Internet time check...</source>
+        <translation>Contrôle de l&apos;heure par Internet...</translation>
+    </message>
+    <message>
+        <source>Internet time check</source>
+        <translation>Contrôle de l&apos;heure par Internet</translation>
+    </message>
+    <message>
+        <source>%1, %2 UTC</source>
+        <translation>%1, %2 UTC</translation>
+    </message>
+    <message>
+        <source>%1, %2 UTC, %3</source>
+        <translation>%1, %2 UTC, %3</translation>
+    </message>
+    <message>
+        <source>Clock ?</source>
+        <translation>Heure ?</translation>
+    </message>
+    <message>
+        <source>Clock OK</source>
+        <translation>Heure OK</translation>
+    </message>
+    <message>
+        <source>Clock corrected</source>
+        <translation>Heure corrigée</translation>
+    </message>
+    <message>
+        <source>Clock wrong</source>
+        <translation>Heure fausse</translation>
+    </message>
+    <message>
+        <source>PC clock right (%1 s off)</source>
+        <translation>Horloge du PC juste (écart %1 s)</translation>
+    </message>
+    <message>
+        <source>PC clock %1 s late</source>
+        <translation>Horloge du PC en retard de %1 s</translation>
+    </message>
+    <message>
+        <source>PC clock %1 s ahead</source>
+        <translation>Horloge du PC en avance de %1 s</translation>
+    </message>
+    <message>
+        <source> - too much to correct here, set the PC clock</source>
+        <translation> - trop pour être corrigé ici, réglez l&apos;horloge du PC</translation>
+    </message>
+    <message>
+        <source> - corrected inside JTDX-ON</source>
+        <translation> - corrigé dans JTDX-ON</translation>
+    </message>
+    <message>
+        <source> - not corrected</source>
+        <translation> - non corrigé</translation>
+    </message>
+    <message>
+        <source> - the earlier correction stays</source>
+        <translation> - la correction précédente reste en place</translation>
+    </message>
+    <message>
+        <source>Round trip to the time server: %1 ms</source>
+        <translation>Aller-retour vers le serveur de temps : %1 ms</translation>
+    </message>
+    <message>
+        <source>Internet time: %1</source>
+        <translation>Heure d&apos;Internet : %1</translation>
+    </message>
+    <message>
+        <source>Compare the PC clock with Internet time at start and every 15 minutes</source>
+        <translation>Comparer l&apos;horloge du PC à l&apos;heure d&apos;Internet au démarrage et toutes les 15 minutes</translation>
+    </message>
+    <message>
+        <source>Correct the time JTDX-ON works with when the PC clock is more than 0.1 s off</source>
+        <translation>Corriger l&apos;heure utilisée par JTDX-ON quand l&apos;horloge du PC s&apos;écarte de plus de 0,1 s</translation>
+    </message>
+    <message>
+        <source>The clock of the PC itself is never changed.</source>
+        <translation>L&apos;horloge du PC elle-même n&apos;est jamais modifiée.</translation>
+    </message>
+    <message>
+        <source>Check now</source>
+        <translation>Contrôler maintenant</translation>
+    </message>
+    <message>
+        <source>No check since the program was started</source>
+        <translation>Aucun contrôle depuis le démarrage du programme</translation>
     </message>
     <message>
         <source>DX cluster: rig on %1 kHz %2 for %3 - Enable Tx is off</source>
@@ -9365,6 +9453,13 @@ changements de carte son</translation>
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double clic sur une couleur pour l&apos;éditer.&lt;/p&gt;&lt;p&gt;Clic droit pour insérer ou supprimer des couleurs.&lt;/p&gt;&lt;p&gt;Les couleurs du haut représentent les signaux faibles&lt;/p&gt;&lt;p&gt;et les couleurs du bas représentent les signaux forts&lt;/p&gt;&lt;p&gt;. Vous pouvez avoir jusqu&apos;à 256 couleurs.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>TimeCheck</name>
+    <message>
+        <source>no time server answered</source>
+        <translation>aucun serveur de temps n&apos;a répondu</translation>
     </message>
 </context>
 <context>

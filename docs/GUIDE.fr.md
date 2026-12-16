@@ -1,6 +1,6 @@
 # Guide d'utilisation de JTDX-ON
 
-Version 1.0.0-rc12 · 16 décembre 2026 · ON6DP
+Version 1.0.0-rc13 · 16 décembre 2026 · ON6DP
 
 Ce guide s'ouvre aussi dans JTDX-ON par la touche F1 (menu Aide).
 
@@ -8,7 +8,7 @@ Ce guide s'ouvre aussi dans JTDX-ON par la touche F1 (menu Aide).
 
 JTDX-ON est un programme de trafic en modes numériques à signaux faibles (FT8, FT4, FT2, JTTY et les autres modes de JTDX), pour Windows et Linux. Il est assemblé par Paul, ON6DP, et se télécharge sur [github.com/on6dp/jtdx-on](https://github.com/on6dp/jtdx-on/releases).
 
-Il part de JTDX-VU de Manoj, VU2CPL, lui-même construit sur JTDX 2.2.159 (UA3DJY et ES1JA) et sur WSJT-X (K1JT et le groupe WSJT). Tout ce que fait JTDX s'y retrouve. Ce guide décrit surtout ce qui s'y ajoute, dans sa version 1.0.0-rc12.
+Il part de JTDX-VU de Manoj, VU2CPL, lui-même construit sur JTDX 2.2.159 (UA3DJY et ES1JA) et sur WSJT-X (K1JT et le groupe WSJT). Tout ce que fait JTDX s'y retrouve. Ce guide décrit surtout ce qui s'y ajoute, dans sa version 1.0.0-rc13.
 
 Ce que JTDX-ON ajoute lui-même :
 
@@ -117,6 +117,17 @@ Dans la fenêtre principale, l'indicateur de niveau en bas à droite doit réagi
 ### Heure du PC
 
 L'horloge du PC doit être exacte à moins d'une seconde, sinon rien ne se décode. La colonne **DT** des décodages montre l'écart : s'il dépasse une seconde pour toutes les stations, synchronisez l'horloge du PC par Internet.
+
+JTDX-ON compare lui-même l'horloge du PC à l'heure d'Internet, au démarrage puis toutes les 15 minutes. Le résultat s'affiche en bas à droite de la fenêtre :
+
+| Affichage | Signification |
+| --- | --- |
+| **Heure OK** | L'horloge du PC est juste à moins de 0,1 s. |
+| **Heure corrigée** (jaune) | L'horloge du PC est décalée : JTDX-ON a corrigé l'heure avec laquelle il travaille. |
+| **Heure fausse** (orange) | L'horloge du PC est décalée et rien n'est corrigé : correction décochée, ou écart de plus d'une heure. |
+| **Heure ?** | Aucun serveur de temps n'a répondu : pas d'Internet, ou port UDP 123 bloqué. |
+
+Le menu **Dossier › Contrôle de l'heure par Internet…** permet de couper ce contrôle ou la correction, et de lancer un contrôle tout de suite. L'horloge de Windows elle-même n'est jamais modifiée : les autres programmes ont toujours besoin de la synchronisation de l'heure de Windows ou d'un programme prévu pour cela. Le bouton **Sync** (FT8) reste disponible : il décale l'heure de JTDX-ON d'après les stations décodées, et un clic droit sur ce bouton annule ce décalage.
 
 ## La fenêtre principale
 

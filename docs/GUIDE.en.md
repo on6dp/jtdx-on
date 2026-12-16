@@ -1,6 +1,6 @@
 # JTDX-ON user guide
 
-Version 1.0.0-rc12 · 16 December 2026 · ON6DP
+Version 1.0.0-rc13 · 16 December 2026 · ON6DP
 
 This guide also opens inside JTDX-ON with the F1 key (Help menu).
 
@@ -8,7 +8,7 @@ This guide also opens inside JTDX-ON with the F1 key (Help menu).
 
 JTDX-ON is a program for weak-signal digital modes (FT8, FT4, FT2, JTTY and the other JTDX modes), for Windows and Linux. It is put together by Paul, ON6DP, and is downloaded from [github.com/on6dp/jtdx-on](https://github.com/on6dp/jtdx-on/releases).
 
-It starts from JTDX-VU by Manoj, VU2CPL, itself built on JTDX 2.2.159 (UA3DJY and ES1JA) and on WSJT-X (K1JT and the WSJT group). Everything JTDX does is still there. This guide mainly describes what is added, as of version 1.0.0-rc12.
+It starts from JTDX-VU by Manoj, VU2CPL, itself built on JTDX 2.2.159 (UA3DJY and ES1JA) and on WSJT-X (K1JT and the WSJT group). Everything JTDX does is still there. This guide mainly describes what is added, as of version 1.0.0-rc13.
 
 What JTDX-ON adds itself:
 
@@ -117,6 +117,17 @@ In the main window, the level indicator at the bottom right must react to band n
 ### PC clock
 
 The PC clock must be right to within one second, otherwise nothing decodes. The **DT** column of the decodes shows the offset: if it is more than one second for every station, synchronise the PC clock over the Internet.
+
+JTDX-ON itself compares the PC clock with Internet time, at start and then every 15 minutes. The result is shown at the bottom right of the window:
+
+| Display | Meaning |
+| --- | --- |
+| **Clock OK** | The PC clock is right to within 0.1 s. |
+| **Clock corrected** (yellow) | The PC clock is off: JTDX-ON has corrected the time it works with. |
+| **Clock wrong** (orange) | The PC clock is off and nothing is corrected: correction unticked, or more than one hour off. |
+| **Clock ?** | No time server answered: no Internet, or UDP port 123 blocked. |
+
+The menu **File › Internet time check...** lets you switch off this check or the correction, and run a check at once. The clock of Windows itself is never changed: the other programs still need the time synchronisation of Windows or a program made for that. The **Sync** button (FT8) is still there: it shifts JTDX-ON's time from the decoded stations, and a right click on that button undoes the shift.
 
 ## The main window
 

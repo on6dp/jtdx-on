@@ -68,6 +68,7 @@ class BandModeSwitcher;
 class JttyPanel;
 class FlexPanel;
 class DXClusterWindow;
+class TimeCheck;
 class JttyHeardList;
 class QListWidget;
 class QSlider;
@@ -732,6 +733,21 @@ private:
   void swSettingsDialog ();
   void swQueue (QByteArray const& adif);
   void swFlush ();
+  // ON6DP: the PC clock compared with Internet time, at start and every 15
+  // minutes; when it is off, the time the program works with is corrected
+  // (the offset of m_jtdxtime), never the PC clock itself
+  TimeCheck * m_timeCheck {nullptr};
+  QTimer m_timeCheckTimer;
+  QLabel * m_timeCheckLabel {nullptr};   // status bar, right
+  QString m_timeCheckLast;        // the last result as a sentence, shown in the window
+  int m_timeCheckState {-1};      // -1 nothing yet, 0 right, 1 corrected, 2 wrong and left alone, 3 no answer
+  float m_ntpApplied {0.f};       // the part of m_jtdxtime's offset that comes from this check
+  float m_ntpWanted {0.f};
+  bool m_ntpPending {false};      // waits for the end of a transmission
+  int m_timeCheckFailures {0};    // checks in a row with no answer
+  void timeCheckDialog ();
+  void timeCheckMeasured (double offset, double delay, QString const& server);
+  void timeCheckApply ();
   QString swPendingFile () const;
   // ON6DP: a second caller answered at the same time as the main QSO, on its
   // own FT8 signal 60 Hz from ours (standard messages, as MSHV's multi answer)

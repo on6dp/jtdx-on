@@ -70,6 +70,7 @@
 #include "jttypanel.h"
 #include "flexpanel.h"
 #include "dxclusterwindow.h"
+#include "timecheck.h"
 #include "jttysettings.h"
 #include <QSignalBlocker>
 #include <QVBoxLayout>
@@ -1177,6 +1178,40 @@ MainWindow::MainWindow(bool multiple, QSettings * settings, QSharedMemory *shdme
     QTimer::singleShot (20000, this, [this] { swFlush (); });   // QSOs left from an earlier session
     m_swRetry.setInterval (60000);
     connect (&m_swRetry, &QTimer::timeout, this, [this] { swFlush (); });
+  }
+  {
+    // ON6DP: Internet time check
+    m_timeCheck = new TimeCheck {this};
+    auto action = new QAction {tr ("Internet time check..."), this};
+    action->setMenuRole (QAction::NoRole);
+    ui->menuFile->insertAction (ui->actionSettings, action);
+    connect (action, &QAction::triggered, this, [this] { timeCheckDialog (); });
+    m_timeCheckLabel = new QLabel {this};
+    m_timeCheckLabel->setAlignment (Qt::AlignCenter);
+    m_timeCheckLabel->setContentsMargins (1, 1, 1, 1);
+    m_timeCheckLabel->setMinimumSize (QSize (90, 20));
+    m_timeCheckLabel->setFrameStyle (QFrame::Panel | QFrame::Sunken);
+    m_timeCheckLabel->setVisible (false);
+    statusBar ()->addPermanentWidget (m_timeCheckLabel);
+    connect (m_timeCheck, &TimeCheck::measured, this, &MainWindow::timeCheckMeasured);
+    connect (m_timeCheck, &TimeCheck::failed, this, [this] (QString const& reason) {
+        // a correction in force stays: the PC clock has not become right by itself
+        m_timeCheckLast = tr ("%1, %2 UTC").arg (reason, m_jtdxtime->currentDateTimeUtc2 ().toString ("hh:mm"));
+        if (m_ntpApplied != 0.f) m_timeCheckLast += tr (" - the earlier correction stays");
+        m_timeCheckState = 3;
+        m_timeCheckLabel->setText (tr ("Clock ?"));
+        m_timeCheckLabel->setStyleSheet (QString {});
+        m_timeCheckLabel->setToolTip (m_timeCheckLast);
+        m_timeCheckLabel->setVisible (true);
+        // twice more a minute apart, then the next regular check
+        if (m_timeCheckFailures++ < 2)
+          QTimer::singleShot (60000, this, [this] { if (m_settings->value ("TimeCheck/Enabled", true).toBool ()) m_timeCheck->start (); });
+      });
+    auto check = [this] { if (m_settings->value ("TimeCheck/Enabled", true).toBool ()) m_timeCheck->start (); };
+    m_timeCheckTimer.setInterval (15 * 60 * 1000);
+    connect (&m_timeCheckTimer, &QTimer::timeout, this, check);
+    m_timeCheckTimer.start ();
+    QTimer::singleShot (10000, this, check);   // once the program has settled: a busy start would slow the answer
   }
   {
     // ON6DP: live contest score posted to an online scoreboard
@@ -4221,6 +4256,96 @@ void MainWindow::swSettingsDialog ()
   m_settings->setValue ("SwisslogWeb/Url", url->text ().trimmed ());
   m_settings->setValue ("SwisslogWeb/Key", key->text ().trimmed ());
   swFlush ();
+}
+
+// ON6DP: Internet time check - a measurement has come in.  offset is what
+// must be added to the PC clock to get the right time.
+void MainWindow::timeCheckMeasured (double offset, double delay, QString const& server)
+{
+  bool const correct = m_settings->value ("TimeCheck/Correct", true).toBool ();
+  QString const size = QLocale ().toString (qAbs (offset), 'f', 2);
+  int state {0};
+  QString text;
+  // half the round trip is what the measurement itself may be wrong by: a
+  // slow answer must not be taken for a clock that is off
+  double const tolerance = qMax (0.1, delay / 2. + 0.05);
+  m_timeCheckFailures = 0;
+  if (qAbs (offset) < tolerance) text = tr ("PC clock right (%1 s off)").arg (size);
+  else {
+    text = (offset > 0. ? tr ("PC clock %1 s late") : tr ("PC clock %1 s ahead")).arg (size);
+    if (qAbs (offset) > 3600.) { state = 2; text += tr (" - too much to correct here, set the PC clock"); }
+    else if (correct) { state = 1; text += tr (" - corrected inside JTDX-ON"); }
+    else { state = 2; text += tr (" - not corrected"); }
+  }
+  m_ntpWanted = state == 1 ? float (offset) : 0.f;
+  timeCheckApply ();
+  m_timeCheckLast = tr ("%1, %2 UTC, %3").arg (text, m_jtdxtime->currentDateTimeUtc2 ().toString ("hh:mm"), server);
+  m_timeCheckLabel->setText (state == 0 ? tr ("Clock OK") : state == 1 ? tr ("Clock corrected") : tr ("Clock wrong"));
+  m_timeCheckLabel->setStyleSheet (state == 0 ? QString {}
+                                   : QString ("QLabel{background: %1}").arg (Radio::convert_dark (state == 1 ? "#ffff00" : "#ff8000", m_useDarkStyle)));
+  m_timeCheckLabel->setToolTip (m_timeCheckLast + "\n" + tr ("Round trip to the time server: %1 ms").arg (qRound (delay * 1000.)));
+  m_timeCheckLabel->setVisible (true);
+  // said once at start, then only when something changes
+  if (state != m_timeCheckState) showStatusMessage (tr ("Internet time: %1").arg (text), 10000);
+  m_timeCheckState = state;
+}
+
+// The time the program works with = PC clock + offset of m_jtdxtime.  The part
+// of that offset that comes from the Internet check is replaced; what the Sync
+// button added on top is kept.
+void MainWindow::timeCheckApply ()
+{
+  m_ntpPending = false;
+  if (qAbs (m_ntpWanted - m_ntpApplied) < 0.02f) return;   // not worth a jump of the clock
+  if (m_transmitting || g_iptt == 1 || m_tune) {           // never in the middle of a transmission
+    m_ntpPending = true;
+    QTimer::singleShot (3000, this, [this] { if (m_ntpPending) timeCheckApply (); });
+    return;
+  }
+  m_jtdxtime->SetOffset (m_jtdxtime->GetOffset () - m_ntpApplied + m_ntpWanted);
+  m_ntpApplied = m_ntpWanted;
+}
+
+void MainWindow::timeCheckDialog ()
+{
+  QDialog dlg {this};
+  dlg.setWindowTitle (tr ("Internet time check"));
+  auto form = new QFormLayout {&dlg};
+  auto enable = new QCheckBox {tr ("Compare the PC clock with Internet time at start and every 15 minutes"), &dlg};
+  enable->setChecked (m_settings->value ("TimeCheck/Enabled", true).toBool ());
+  auto correct = new QCheckBox {tr ("Correct the time JTDX-ON works with when the PC clock is more than 0.1 s off"), &dlg};
+  correct->setChecked (m_settings->value ("TimeCheck/Correct", true).toBool ());
+  auto note = new QLabel {tr ("The clock of the PC itself is never changed."), &dlg};
+  auto now = new QPushButton {tr ("Check now"), &dlg};
+  auto last = new QLabel {m_timeCheckLast.isEmpty () ? tr ("No check since the program was started") : m_timeCheckLast, &dlg};
+  last->setWordWrap (true);
+  last->setMinimumWidth (380);
+  form->addRow (enable);
+  form->addRow (correct);
+  form->addRow (note);
+  form->addRow (now, last);
+  auto buttons = new QDialogButtonBox {QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dlg};
+  form->addRow (buttons);
+  connect (buttons, &QDialogButtonBox::accepted, &dlg, &QDialog::accept);
+  connect (buttons, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);
+  connect (now, &QPushButton::clicked, &dlg, [this, last] {
+      last->setText (tr ("..."));
+      m_timeCheck->start ();
+    });
+  // the main window's own handlers were connected first, so the sentence is ready
+  connect (m_timeCheck, &TimeCheck::measured, &dlg, [this, last] { last->setText (m_timeCheckLast); });
+  connect (m_timeCheck, &TimeCheck::failed, &dlg, [this, last] { last->setText (m_timeCheckLast); });
+  if (dlg.exec () != QDialog::Accepted) return;
+  m_settings->setValue ("TimeCheck/Enabled", enable->isChecked ());
+  m_settings->setValue ("TimeCheck/Correct", correct->isChecked ());
+  if (enable->isChecked ()) m_timeCheck->start ();
+  else {
+    // no check any more: the program goes back to the PC clock as it is
+    m_ntpWanted = 0.f;
+    timeCheckApply ();
+    m_timeCheckState = -1;
+    m_timeCheckLabel->setVisible (false);
+  }
 }
 
 // ON6DP: the user guide.  It is a Markdown file kept in the program's resources
@@ -8346,8 +8471,9 @@ void MainWindow::mousePressEvent(QMouseEvent *event)             //mousePressEve
     }   
   }
   
-  if(ui->syncButton->hasFocus() && (event->button() & Qt::RightButton) && m_jtdxtime->GetOffset() != 0.0) {
-    m_jtdxtime->SetOffset(0);
+  // ON6DP: back to what the Internet time check set (0 when it corrects nothing)
+  if(ui->syncButton->hasFocus() && (event->button() & Qt::RightButton) && m_jtdxtime->GetOffset() != m_ntpApplied) {
+    m_jtdxtime->SetOffset(m_ntpApplied);
     ui->syncButton->setEnabled(false);
   }
 

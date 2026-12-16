@@ -40,6 +40,9 @@ inside the program with F1 (Help menu), in French or in English.
   key; QSOs made without Internet wait in a file and are sent again every minute.
 - **Contest scoreboard** (File → Contest scoreboard...). JTDX-ON scores the contest (WW Digi rules or
   your own) and posts the score to the Contest Online ScoreBoard every few minutes.
+- **Internet time check** (File → Internet time check...). At start and every 15 minutes the PC clock is
+  compared with Internet time; when it is more than 0.1 s off, the time JTDX-ON works with is
+  corrected (the PC clock itself is not changed) and the status bar says so.
 - **User guide in the program** (Help → JTDX-ON user guide, F1), shown without Internet.
 - **Linux package** (.deb) for Ubuntu 22.04+, Debian 12+ and Mint 21+.
 - **Windows installer** with desktop and Start menu shortcuts, no administrator rights needed.
@@ -145,6 +148,10 @@ s'ouvre dans le programme par la touche F1 (menu Aide), en français ou en angla
   votre clé d'API ; sans Internet, les QSO attendent dans un fichier et sont renvoyés chaque minute.
 - **Score Board de contest** (Dossier → Score Board de contest...). JTDX-ON calcule le score (règles
   WW Digi ou les vôtres) et l'envoie au Contest Online ScoreBoard toutes les quelques minutes.
+- **Contrôle de l'heure par Internet** (Dossier → Contrôle de l'heure par Internet...). Au démarrage
+  et toutes les 15 minutes, l'horloge du PC est comparée à l'heure d'Internet ; si elle s'écarte de
+  plus de 0,1 s, l'heure utilisée par JTDX-ON est corrigée (l'horloge du PC n'est pas modifiée) et la
+  barre d'état l'indique.
 - **Guide d'utilisation dans le programme** (Aide → Guide d'utilisation de JTDX-ON, F1), sans Internet.
 - **Paquet Linux** (.deb) pour Ubuntu 22.04+, Debian 12+ et Mint 21+.
 - **Installateur Windows** avec raccourcis sur le bureau et dans le menu Démarrer, sans droits

@@ -255,6 +255,7 @@ set (wsjtx_CXXSRCS
   jttysettings.cpp
   mainwindow_jtty.cpp
   updatecheck.cpp
+  timecheck.cpp
   wsprnet.cpp
   WSPRBandHopping.cpp
   JTDXMessageBox.cpp
