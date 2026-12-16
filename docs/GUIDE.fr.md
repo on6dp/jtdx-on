@@ -8,7 +8,7 @@ Ce guide s'ouvre aussi dans JTDX-ON par la touche F1 (menu Aide).
 
 JTDX-ON est un programme de trafic en modes numériques à signaux faibles (FT8, FT4, FT2, JTTY et les autres modes de JTDX), pour Windows et Linux. Il est assemblé par Paul, ON6DP, et se télécharge sur [github.com/on6dp/jtdx-on](https://github.com/on6dp/jtdx-on/releases).
 
-Il part de JTDX-VU de Manoj, VU2CPL, lui-même construit sur JTDX 2.2.159 (UA3DJY et ES1JA) et sur WSJT-X (K1JT et le groupe WSJT). Tout ce que fait JTDX s'y retrouve. Ce guide décrit surtout ce qui s'y ajoute, dans sa version 1.0.0-rc11.
+Il part de JTDX-VU de Manoj, VU2CPL, lui-même construit sur JTDX 2.2.159 (UA3DJY et ES1JA) et sur WSJT-X (K1JT et le groupe WSJT). Tout ce que fait JTDX s'y retrouve. Ce guide décrit surtout ce qui s'y ajoute, dans sa version 1.0.0-rc12.
 
 Ce que JTDX-ON ajoute lui-même :
 

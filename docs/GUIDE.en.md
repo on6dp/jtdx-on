@@ -8,7 +8,7 @@ This guide also opens inside JTDX-ON with the F1 key (Help menu).
 
 JTDX-ON is a program for weak-signal digital modes (FT8, FT4, FT2, JTTY and the other JTDX modes), for Windows and Linux. It is put together by Paul, ON6DP, and is downloaded from [github.com/on6dp/jtdx-on](https://github.com/on6dp/jtdx-on/releases).
 
-It starts from JTDX-VU by Manoj, VU2CPL, itself built on JTDX 2.2.159 (UA3DJY and ES1JA) and on WSJT-X (K1JT and the WSJT group). Everything JTDX does is still there. This guide mainly describes what is added, as of version 1.0.0-rc11.
+It starts from JTDX-VU by Manoj, VU2CPL, itself built on JTDX 2.2.159 (UA3DJY and ES1JA) and on WSJT-X (K1JT and the WSJT group). Everything JTDX does is still there. This guide mainly describes what is added, as of version 1.0.0-rc12.
 
 What JTDX-ON adds itself:
 
