@@ -111,3 +111,52 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.release }}
         run: gh release upload "$TAG" build/JTDX-ON-*.deb build/JTDX-ON-*.deb.sha256 --clobber
+
+      # Pictures of the running program, to look at changes to its window: once
+      # as it starts, once made to believe that a newer version is out.  They go
+      # to the branch ci-screenshots, which holds nothing else.
+      - name: Screenshots
+        continue-on-error: true
+        run: |
+          mkdir -p shots
+          cat > s.sh <<'EOS'
+          export DEBIAN_FRONTEND=noninteractive
+          apt-get update -qq && apt-get install -y -qq /w/jtdx-on.deb xvfb imagemagick fonts-dejavu-core x11-utils locales > /dev/null
+          locale-gen fr_FR.UTF-8 > /dev/null
+          export LANG=fr_FR.UTF-8 LC_ALL=fr_FR.UTF-8
+          Xvfb :99 -screen 0 1500x1000x24 > /dev/null 2>&1 &
+          sleep 2
+          export DISPLAY=:99
+          shoot () {   # name, then the environment of the program
+            name=$1; shift
+            mkdir -p /tmp/$name
+            env HOME=/tmp/$name "$@" jtdx > /tmp/$name.txt 2>&1 &
+            pid=$!
+            for t in 15 30; do
+              sleep 15
+              import -window root /w/shots/$name-$t.png
+            done
+            xwininfo -root -tree | grep -v "has no name" | grep '"' | head -12
+            kill $pid; sleep 2; kill -9 $pid 2> /dev/null
+            pkill -9 jtdxonjt9 2> /dev/null
+            tail -4 /tmp/$name.txt
+          }
+          shoot start
+          shoot update JTDXVU_UPDATE_TEST_VERSION=0.0.1
+          EOS
+          docker run --rm -v "$PWD:/w" ubuntu:24.04 bash /w/s.sh
+          ls -la shots
+
+      - name: Publish screenshots
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd shots
+          sudo chown -R "$(id -u)" .
+          git init -q -b ci-screenshots
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add .
+          git commit -q -m "screenshots of ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" ci-screenshots
