@@ -84,6 +84,7 @@
 #include <QCheckBox>
 #include <QLabel>
 #include <QPushButton>
+#include <QToolBar>
 #include <QDialog>
 #include <QHash>
 #include "signalmeter.h"
@@ -1613,7 +1614,7 @@ MainWindow::MainWindow(bool multiple, QSettings * settings, QSharedMemory *shdme
 
   setStopHSym();
   
-  progressBar->setMaximum(int(m_TRperiod));
+  progressBar->setMaximum(int(1000.0*m_TRperiod));
   if (m_tci) Q_EMIT m_config.transceiver_period(m_TRperiod);
   else { m_modulator->setPeriod(m_TRperiod); m_detector->setPeriod(m_TRperiod); }// TODO - not thread safe
   connect( wsprNet, SIGNAL(uploadStatus(QString)), this, SLOT(uploadResponse(QString)));
@@ -1785,6 +1786,10 @@ void MainWindow::readSettings()
   m_geometry = m_settings->value ("geometry",saveGeometry()).toByteArray();
   restoreGeometry(m_geometry);
   restoreState (m_settings->value ("state",saveState ()).toByteArray ());
+  if (m_periodToolBar) {   // ON6DP: whatever a saved layout says, the period bar is the bottom row
+    addToolBar (Qt::BottomToolBarArea, m_periodToolBar);
+    m_periodToolBar->setVisible (true);
+  }
   ui->splitter->restoreState(m_settings->value("vertSplitter").toByteArray());
   QTimer::singleShot (0, this, &MainWindow::evenSplit);   // JTDX-VU: half each, whatever was saved
   m_path = m_settings->value("MRUdir",m_config.save_directory ().absolutePath ()).toString ();
@@ -3220,9 +3225,21 @@ void MainWindow::createStatusBar()                           //createStatusBar
 
 
 
-  statusBar()->addWidget(progressBar,1);
-  progressBar->setMinimumWidth(40);
-  progressBar->setFormat("%v/"+QString::number(m_TRperiod));
+  // ON6DP: the period bar has a row of its own, the whole width of the window,
+  // just above the status bar: green and "RX" while receiving, red and "TX"
+  // while transmitting (see periodBarUpdate)
+  m_periodToolBar = new QToolBar {tr ("RX / TX progress bar"), this};
+  m_periodToolBar->setObjectName ("periodBar");
+  m_periodToolBar->setMovable (false);
+  m_periodToolBar->setFloatable (false);
+  m_periodToolBar->setContextMenuPolicy (Qt::PreventContextMenu);
+  m_periodToolBar->setStyleSheet ("QToolBar { border: 0; spacing: 0; padding: 0 3px 1px 3px; }");
+  progressBar->setSizePolicy (QSizePolicy::Expanding, QSizePolicy::Fixed);
+  progressBar->setFixedHeight (20);
+  progressBar->setMinimumWidth (40);
+  progressBar->setFormat (QString {});
+  m_periodToolBar->addWidget (progressBar);
+  addToolBar (Qt::BottomToolBarArea, m_periodToolBar);
 
   lastlogged_label->setAlignment(Qt::AlignHCenter);
   lastlogged_label->setAlignment(Qt::AlignVCenter);
@@ -4279,6 +4296,34 @@ void MainWindow::swSettingsDialog ()
   m_settings->setValue ("SwisslogWeb/Url", url->text ().trimmed ());
   m_settings->setValue ("SwisslogWeb/Key", key->text ().trimmed ());
   swFlush ();
+}
+
+// ON6DP: the period bar, called ten times a second with the time of day in
+// ms.  Green and "RX" while receiving, red and "TX" while transmitting, empty
+// when neither; it shows the seconds gone in the period.
+void MainWindow::periodBarUpdate (qint64 ms)
+{
+  int const period = qMax (1, int (1000.0 * m_TRperiod));
+  int const state = m_transmitting ? 2 : m_monitoring ? 1 : 0;
+  int const key = state + (m_useDarkStyle ? 4 : 0);
+  if (key != m_periodBarKey) {
+    m_periodBarKey = key;
+    progressBar->setStyleSheet (QString ("QProgressBar { border: 2px solid %1; border-radius: 5px; background: %2; text-align: center; font-weight: bold; }"
+                                         " QProgressBar::chunk { background: %3; width: 1px; }")
+                                .arg (Radio::convert_dark ("#808080", m_useDarkStyle), Radio::convert_dark ("#ffffff", m_useDarkStyle),
+                                      Radio::convert_dark (state == 2 ? "#ff0000" : "#00ff00", m_useDarkStyle)));
+  }
+  if (progressBar->maximum () != period) progressBar->setMaximum (period);
+  int const at = state ? int (ms % period) : 0;
+  progressBar->setValue (at);
+  if (!state) {
+    progressBar->setFormat (QString {});
+    return;
+  }
+  // whole seconds for the long periods, tenths for FT4 and FT2
+  QLocale const locale;
+  QString const gone = m_TRperiod < 10. ? locale.toString (at / 1000., 'f', 1) : QString::number (at / 1000);
+  progressBar->setFormat (QString ("%1   %2 / %3 s").arg (QString {state == 2 ? "TX" : "RX"}, gone, locale.toString (m_TRperiod, 'g', 4)));
 }
 
 // ON6DP: Internet time check - a measurement has come in.  offset is what
@@ -5616,6 +5661,7 @@ void MainWindow::guiUpdate()
   qint64 ms = m_jtdxtime->currentMSecsSinceEpoch2() % 86400000;
   int nsec=ms/1000;
   double tsec=0.001*ms;
+  periodBarUpdate (ms);   // ON6DP
   double t2p=fmod(tsec,2.0*m_TRperiod);
   m_nseq = fmod(double(nsec),m_TRperiod);
 
@@ -6106,21 +6152,11 @@ void MainWindow::guiUpdate()
       remtime = QString::asprintf("%.0f s",StopTuneTimer.remainingTime()/1000.0);
       ui->tuneButton->setText(remtime);
     }
-    if(m_monitoring or m_transmitting) {
-        int isec=int(fmod(tsec,m_TRperiod));
-        progressBar->setValue(isec);
-    } else {
-        progressBar->setValue(0);
-    }
-
-    QString cssSafe = QString("QProgressBar { border: 2px solid %1; border-radius: 5px; background: %2; text-align: center; } QProgressBar::chunk { background: %3; width: 1px; }").arg(Radio::convert_dark("#808080",m_useDarkStyle),Radio::convert_dark("#ffffff",m_useDarkStyle),Radio::convert_dark("#00ff00",m_useDarkStyle));
-    QString cssTransmit = QString("QProgressBar { border: 2px solid %1; border-radius: 5px; background: %2; text-align: center; } QProgressBar::chunk { background: %3; width: 1px; }").arg(Radio::convert_dark("#808080",m_useDarkStyle),Radio::convert_dark("#ffffff",m_useDarkStyle),Radio::convert_dark("#ff0000",m_useDarkStyle));
 
     if(m_transmitting) {
       tx_status_label->setStyleSheet(QString("QLabel{background: %1}").arg(Radio::convert_dark("#ffff33",m_useDarkStyle)));
       if(m_tune) tx_status_label->setText(tr("Tx: TUNE"));
       else tx_status_label->setText(tr("Tx: ") + m_curMsgTx.trimmed());
-	  progressBar->setStyleSheet(cssTransmit);
     } else if(m_monitoring) {
 	  if (!m_txwatchdog) {
 		tx_status_label->setStyleSheet(QString("QLabel{background: %1}").arg(Radio::convert_dark("#00ff00",m_useDarkStyle)));
@@ -6128,11 +6164,9 @@ void MainWindow::guiUpdate()
 		tx_status_label->setText(t);
 	  }
       transmitDisplay(false);
-      progressBar->setStyleSheet(cssSafe);
     } else if (!m_diskData && !m_txwatchdog) {
       tx_status_label->setStyleSheet("");
       tx_status_label->setText("");
-      progressBar->setStyleSheet(cssSafe);
     }
     if(m_transmitting && !m_tune && (m_nseq==10 || m_nseq==11)) { m_lapmyc=1; m_mslastTX = m_jtdxtime->currentMSecsSinceEpoch2(); } //setting twice: make sure it is not skipped
     QDateTime tme = m_jtdxtime->currentDateTimeUtc2();
@@ -7888,8 +7922,7 @@ void MainWindow::on_actionWSPR_2_triggered()
   ui->TxMinuteButton->setEnabled(false); ui->candListSpinBox->setEnabled(false);
   ui->DTCenterSpinBox->setEnabled(false); ui->DTCenterSpinBox->setVisible(false);
   setClockStyle(true);
-  progressBar->setMaximum(int(m_TRperiod));
-  progressBar->setFormat("%v/%m");
+  progressBar->setMaximum(int(1000.0*m_TRperiod));
   statusChanged();
   on_spotLineEdit_textChanged(ui->spotLineEdit->text());
 }
@@ -7954,8 +7987,7 @@ void MainWindow::commonActions ()
   ui->TxMinuteButton->setEnabled(true);
   setMinButton();
   setClockStyle(true);
-  progressBar->setMaximum(int(m_TRperiod));
-  progressBar->setFormat("%v/"+QString::number(m_TRperiod));
+  progressBar->setMaximum(int(1000.0*m_TRperiod));
   statusChanged();
   on_spotLineEdit_textChanged(ui->spotLineEdit->text());
   if(m_mode=="FT4" || m_mode=="FT2") {

@@ -1,6 +1,6 @@
 # JTDX-ON user guide
 
-Version 1.0.0-rc14 · 16 December 2026 · ON6DP
+Version 1.0.0-rc15 · 17 December 2026 · ON6DP
 
 This guide also opens inside JTDX-ON with the F1 key (Help menu).
 
@@ -8,7 +8,7 @@ This guide also opens inside JTDX-ON with the F1 key (Help menu).
 
 JTDX-ON is a program for weak-signal digital modes (FT8, FT4, FT2, JTTY and the other JTDX modes), for Windows and Linux. It is put together by Paul, ON6DP, and is downloaded from [github.com/on6dp/jtdx-on](https://github.com/on6dp/jtdx-on/releases).
 
-It starts from JTDX-VU by Manoj, VU2CPL, itself built on JTDX 2.2.159 (UA3DJY and ES1JA) and on WSJT-X (K1JT and the WSJT group). Everything JTDX does is still there. This guide mainly describes what is added, as of version 1.0.0-rc14.
+It starts from JTDX-VU by Manoj, VU2CPL, itself built on JTDX 2.2.159 (UA3DJY and ES1JA) and on WSJT-X (K1JT and the WSJT group). Everything JTDX does is still there. This guide mainly describes what is added, as of version 1.0.0-rc15.
 
 What JTDX-ON adds itself:
 
@@ -143,7 +143,8 @@ The window is the JTDX one: decodes on the left, your QSO on the right, controls
 | **Tx … Hz**, **Rx … Hz** | Your transmit and receive audio frequencies within the passband. |
 | **TX** and **RX** sliders | Level of the transmitted audio and gain of the received audio (−20 to +20 dB, 0 = as received). |
 | **Tx 1** to **Tx 6** | The six standard messages of the QSO. |
-| Status bar (bottom) | Current mode, transmit watchdog (WD), progress of the period, messages from the program. |
+| RX / TX progress bar (bottom) | The progress of the period, across the whole width of the window: green with "RX" while receiving, red with "TX" while transmitting, with the seconds gone. |
+| Status bar (very bottom) | Current mode, transmit watchdog (WD), time check, messages from the program. |
 
 ### The control buttons
 

@@ -6,6 +6,7 @@
 
 | Version | Date | Files / Fichiers |
 |---|---|---|
+| 1.0.0-rc15 (test) | 2026-12-17 | [installer + zip + Linux .deb](https://github.com/on6dp/jtdx-on/releases/tag/v1.0.0-rc15) — RX / TX progress bar across the whole window, green while receiving, red while transmitting / barre de progression RX / TX sur toute la largeur de la fenêtre, verte en réception, rouge en émission |
 | 1.0.0-rc14 (test) | 2026-12-16 | [installer + zip + Linux .deb](https://github.com/on6dp/jtdx-on/releases/tag/v1.0.0-rc14) — a "New version" button in the menu bar while a later version is out; update window in French / un bouton « Nouvelle version » dans la barre de menus tant qu'une version plus récente est publiée ; fenêtre de mise à jour en français |
 | 1.0.0-rc13 (test) | 2026-12-16 | [installer + zip + Linux .deb](https://github.com/on6dp/jtdx-on/releases/tag/v1.0.0-rc13) — Internet time check at start and every 15 minutes, with correction of the program's own clock / contrôle de l'heure par Internet au démarrage et toutes les 15 minutes, avec correction de l'heure du programme |
 | 1.0.0-rc12 (test) | 2026-12-16 | [installer + zip + Linux .deb](https://github.com/on6dp/jtdx-on/releases/tag/v1.0.0-rc12) — DX Cluster window: a QO-100 box for the satellite's spots, whatever their mode / fenêtre DXCluster : une case QO-100 pour les spots du satellite, quel que soit leur mode |

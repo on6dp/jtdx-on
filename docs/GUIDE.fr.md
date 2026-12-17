@@ -1,6 +1,6 @@
 # Guide d'utilisation de JTDX-ON
 
-Version 1.0.0-rc14 · 16 décembre 2026 · ON6DP
+Version 1.0.0-rc15 · 17 décembre 2026 · ON6DP
 
 Ce guide s'ouvre aussi dans JTDX-ON par la touche F1 (menu Aide).
 
@@ -8,7 +8,7 @@ Ce guide s'ouvre aussi dans JTDX-ON par la touche F1 (menu Aide).
 
 JTDX-ON est un programme de trafic en modes numériques à signaux faibles (FT8, FT4, FT2, JTTY et les autres modes de JTDX), pour Windows et Linux. Il est assemblé par Paul, ON6DP, et se télécharge sur [github.com/on6dp/jtdx-on](https://github.com/on6dp/jtdx-on/releases).
 
-Il part de JTDX-VU de Manoj, VU2CPL, lui-même construit sur JTDX 2.2.159 (UA3DJY et ES1JA) et sur WSJT-X (K1JT et le groupe WSJT). Tout ce que fait JTDX s'y retrouve. Ce guide décrit surtout ce qui s'y ajoute, dans sa version 1.0.0-rc14.
+Il part de JTDX-VU de Manoj, VU2CPL, lui-même construit sur JTDX 2.2.159 (UA3DJY et ES1JA) et sur WSJT-X (K1JT et le groupe WSJT). Tout ce que fait JTDX s'y retrouve. Ce guide décrit surtout ce qui s'y ajoute, dans sa version 1.0.0-rc15.
 
 Ce que JTDX-ON ajoute lui-même :
 
@@ -143,7 +143,8 @@ La fenêtre reprend celle de JTDX : les décodages à gauche, votre QSO à droit
 | **TX … Hertz**, **RX … Hertz** | Vos fréquences audio d'émission et de réception dans la bande passante. |
 | Curseurs **TX** et **RX** | Niveau du son émis et gain du son reçu (−20 à +20 dB, 0 = tel que reçu). |
 | **Tx 1** à **Tx 6** | Les six messages standard du QSO. |
-| Barre d'état (bas) | Mode en cours, chien de garde d'émission (WD), avancement de la période, messages du programme. |
+| Barre de progression RX / TX (bas) | L'avancement de la période, sur toute la largeur de la fenêtre : verte avec « RX » en réception, rouge avec « TX » en émission, avec les secondes écoulées. |
+| Barre d'état (tout en bas) | Mode en cours, chien de garde d'émission (WD), contrôle de l'heure, messages du programme. |
 
 ### Les boutons de commande
 

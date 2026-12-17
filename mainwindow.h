@@ -708,6 +708,11 @@ private:
   ScoreBoard *m_scoreBoard {nullptr};  // ON6DP: live contest score
   UpdateCheck *m_updateCheck {nullptr};  // JTDX-VU: Help > Check for Updates..., automatic daily check
   QPushButton * m_updateButton {nullptr};   // ON6DP: right of the menu bar while a later version is out
+  // ON6DP: the period bar (progressBar) in a row of its own above the status bar
+  QToolBar * m_periodToolBar {nullptr};
+  int m_periodBarKey {-1};       // what its colour was last set for
+  void periodBarUpdate (qint64 ms);
+  QMenu * createPopupMenu () override {return nullptr;}   // no right-click menu that could hide that row
   BandModeSwitcher *m_switcher {nullptr};  // JTDX-VU
   bool m_nonstop {false};  // JTDX-VU Non-stop (Tx watchdog still applies)
   QStringList m_queue;          // JTDX-VU: right-click queue, called by AutoSeq when next decoded

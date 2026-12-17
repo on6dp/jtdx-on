@@ -5683,6 +5683,10 @@ Le Fox est cherché autour de la fréquence Rx (normalement 750 Hz).</translatio
         <translation>Nouvelle version %1</translation>
     </message>
     <message>
+        <source>RX / TX progress bar</source>
+        <translation>Barre de progression RX / TX</translation>
+    </message>
+    <message>
         <source>JTDX-ON %1 has been published - click to see what is new and to download it</source>
         <translation>JTDX-ON %1 est publié - cliquez pour voir les nouveautés et le télécharger</translation>
     </message>
