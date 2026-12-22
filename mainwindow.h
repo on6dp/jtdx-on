@@ -739,6 +739,10 @@ private:
   void swSettingsDialog ();
   void swQueue (QByteArray const& adif);
   void swFlush ();
+  // ON6DP: a call chosen for a QSO (DX Call) is sent at once to SWISSLOG Web (POST <url>/api/ext/wsjt-start):
+  // its "Add QSOs" window is filled with the call, locator, QRG, mode and report, as Swisslog 5 does from UDP
+  QString m_swDxSent;
+  void swStart ();
   // ON6DP: the PC clock compared with Internet time, at start and every 15
   // minutes; when it is off, the time the program works with is corrected
   // (the offset of m_jtdxtime), never the PC clock itself

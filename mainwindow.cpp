@@ -4243,6 +4243,35 @@ void MainWindow::swFlush ()
     });
 }
 
+void MainWindow::swStart ()
+{
+  if (!m_swNet || !m_settings->value ("SwisslogWeb/Enabled", false).toBool ()) return;
+  QString const call = m_hisCall.trimmed ().toUpper ();
+  QString const sig = call.isEmpty () ? QString {} : call + '|' + m_hisGrid.trimmed ().toUpper ();
+  if (sig == m_swDxSent) return;
+  m_swDxSent = sig;
+  if (call.isEmpty ()) return;
+  QString const key = m_settings->value ("SwisslogWeb/Key").toString ().trimmed ();
+  QString base = m_settings->value ("SwisslogWeb/Url", "https://swisslog.on6dp.be").toString ().trimmed ();
+  while (base.endsWith ('/')) base.chop (1);
+  if (key.isEmpty () || base.isEmpty ()) return;
+  QJsonObject o;
+  o["call"] = call;
+  o["grid"] = m_hisGrid.trimmed ().toUpper ();
+  o["dial"] = static_cast<double> (Radio::qo100_uplink (m_freqNominal));   // QO-100: the uplink, as it is logged
+  o["txDf"] = ui ? ui->TxFreqSpinBox->value () : 0;
+  o["mode"] = m_mode;
+  o["report"] = ui ? QString::number (ui->rptSpinBox->value ()) : QString {};
+  o["id"] = QString {"JTDX-ON"};
+  QNetworkRequest req {QUrl {base + "/api/ext/wsjt-start"}};
+  req.setHeader (QNetworkRequest::ContentTypeHeader, "application/json");
+  req.setRawHeader ("Authorization", "Bearer " + key.toUtf8 ());
+  req.setHeader (QNetworkRequest::UserAgentHeader, "JTDX-ON");
+  auto reply = m_swNet->post (req, QJsonDocument {o}.toJson (QJsonDocument::Compact));
+  QTimer::singleShot (15000, reply, &QNetworkReply::abort);
+  connect (reply, &QNetworkReply::finished, reply, &QNetworkReply::deleteLater);
+}
+
 void MainWindow::swSettingsDialog ()
 {
   QDialog dlg {this};
@@ -9870,6 +9899,7 @@ void MainWindow::toggle_skipTx1 ()
 void MainWindow::statusUpdate () const
 {
   if (!ui) return;
+  const_cast<MainWindow *> (this)->swStart ();
   QChar submode {0};
   m_messageClient->status_update (m_freqNominal, m_mode, m_hisCall,
                                   QString::number (ui->rptSpinBox->value ()),
