@@ -6,6 +6,7 @@
 
 | Version | Date | Files / Fichiers |
 |---|---|---|
+| 1.0.0-rc17 (test) | 2026-12-23 | [installer + zip + Linux .deb](https://github.com/on6dp/jtdx-on/releases/tag/v1.0.0-rc17) — SWISSLOG Web: "Clear DX" also empties its "Add QSOs" window / SWISSLOG Web : « Effacer » vide aussi sa fenêtre « Ajout de QSOs » |
 | 1.0.0-rc16 (test) | 2026-12-22 | [installer + zip + Linux .deb](https://github.com/on6dp/jtdx-on/releases/tag/v1.0.0-rc16) — SWISSLOG Web: a call chosen for a QSO fills its "Add QSOs" window at once (call, locator, QRG, mode, report), as Swisslog 5 does / SWISSLOG Web : un indicatif choisi pour un QSO remplit tout de suite sa fenêtre « Ajout de QSOs » (indicatif, locator, QRG, mode, report), comme Swisslog 5 |
 | 1.0.0-rc15 (test) | 2026-12-17 | [installer + zip + Linux .deb](https://github.com/on6dp/jtdx-on/releases/tag/v1.0.0-rc15) — RX / TX progress bar across the whole window, green while receiving, red while transmitting / barre de progression RX / TX sur toute la largeur de la fenêtre, verte en réception, rouge en émission |
 | 1.0.0-rc14 (test) | 2026-12-16 | [installer + zip + Linux .deb](https://github.com/on6dp/jtdx-on/releases/tag/v1.0.0-rc14) — a "New version" button in the menu bar while a later version is out; update window in French / un bouton « Nouvelle version » dans la barre de menus tant qu'une version plus récente est publiée ; fenêtre de mise à jour en français |

@@ -4249,8 +4249,9 @@ void MainWindow::swStart ()
   QString const call = m_hisCall.trimmed ().toUpper ();
   QString const sig = call.isEmpty () ? QString {} : call + '|' + m_hisGrid.trimmed ().toUpper ();
   if (sig == m_swDxSent) return;
+  bool const hadCall = !m_swDxSent.isEmpty ();
   m_swDxSent = sig;
-  if (call.isEmpty ()) return;
+  if (call.isEmpty () && !hadCall) return;   // "Clear DX" after a call: sent empty, SWISSLOG Web empties its Add QSOs window
   QString const key = m_settings->value ("SwisslogWeb/Key").toString ().trimmed ();
   QString base = m_settings->value ("SwisslogWeb/Url", "https://swisslog.on6dp.be").toString ().trimmed ();
   while (base.endsWith ('/')) base.chop (1);
