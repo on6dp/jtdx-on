@@ -4264,6 +4264,7 @@ void MainWindow::swStart ()
   o["mode"] = m_mode;
   o["report"] = ui ? QString::number (ui->rptSpinBox->value ()) : QString {};
   o["id"] = QString {"JTDX-ON"};
+  o["de"] = m_config.my_callsign ().trimmed ().toUpper ();   // our call: SWISSLOG Web leaves its Add QSOs window alone when this call belongs to another logbook (OP0P while ON6DP is open)
   QNetworkRequest req {QUrl {base + "/api/ext/wsjt-start"}};
   req.setHeader (QNetworkRequest::ContentTypeHeader, "application/json");
   req.setRawHeader ("Authorization", "Bearer " + key.toUtf8 ());

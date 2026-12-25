@@ -1,6 +1,6 @@
 # JTDX-ON user guide
 
-Version 1.0.0-rc17 · 23 December 2026 · ON6DP
+Version 1.0.0-rc18 · 25 December 2026 · ON6DP
 
 This guide also opens inside JTDX-ON with the F1 key (Help menu).
 

@@ -6,6 +6,7 @@
 
 | Version | Date | Files / Fichiers |
 |---|---|---|
+| 1.0.0-rc18 (test) | 2026-12-25 | [installer + zip + Linux .deb](https://github.com/on6dp/jtdx-on/releases/tag/v1.0.0-rc18) — SWISSLOG Web: our callsign is sent with the QSO start, so a QSO made as OP0P no longer fills the Add QSOs window of another open logbook (ON6DP) / SWISSLOG Web : notre indicatif est envoyé avec le début de QSO, un QSO fait avec OP0P ne remplit plus la fenêtre « Ajout de QSOs » d’un autre carnet ouvert (ON6DP) |
 | 1.0.0-rc17 (test) | 2026-12-23 | [installer + zip + Linux .deb](https://github.com/on6dp/jtdx-on/releases/tag/v1.0.0-rc17) — SWISSLOG Web: "Clear DX" also empties its "Add QSOs" window / SWISSLOG Web : « Effacer » vide aussi sa fenêtre « Ajout de QSOs » |
 | 1.0.0-rc16 (test) | 2026-12-22 | [installer + zip + Linux .deb](https://github.com/on6dp/jtdx-on/releases/tag/v1.0.0-rc16) — SWISSLOG Web: a call chosen for a QSO fills its "Add QSOs" window at once (call, locator, QRG, mode, report), as Swisslog 5 does / SWISSLOG Web : un indicatif choisi pour un QSO remplit tout de suite sa fenêtre « Ajout de QSOs » (indicatif, locator, QRG, mode, report), comme Swisslog 5 |
 | 1.0.0-rc15 (test) | 2026-12-17 | [installer + zip + Linux .deb](https://github.com/on6dp/jtdx-on/releases/tag/v1.0.0-rc15) — RX / TX progress bar across the whole window, green while receiving, red while transmitting / barre de progression RX / TX sur toute la largeur de la fenêtre, verte en réception, rouge en émission |
