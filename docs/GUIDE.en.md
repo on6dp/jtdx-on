@@ -1,6 +1,6 @@
 # JTDX-ON user guide
 
-Version 1.0.0-rc18 · 25 December 2026 · ON6DP
+Version 1.0.0-rc19 · 25 December 2026 · ON6DP
 
 This guide also opens inside JTDX-ON with the F1 key (Help menu).
 
@@ -227,9 +227,13 @@ The menu **View › DX Cluster...** opens the window. Click **Connect**: the sta
 
 | Item | Role |
 | --- | --- |
-| **Show:** boxes FT8, FT4, FT2, CW, SSB, RTTY, Other | Choose the modes shown. Each box can be ticked or cleared at any time. |
-| **QO-100** box | Shows or hides the spots of the QO-100 satellite (downlink 10489.5 to 10490 MHz, or uplink 2400 to 2400.5 MHz), whatever their mode. The mode boxes do not apply to these spots. |
-| Columns UTC, Freq, DX, Mode, Spotter, Comment | One spot per line, the newest at the top. The last 30 spots of the cluster are requested on connection, and the list keeps 500 lines. |
+| **Modes:** buttons All, FT8, FT4, FT2, SSB, CW, RTTY, JTTY, Other | Choose the modes shown (in blue). **All** (in green) = no mode filter. |
+| **Bands:** buttons All, 160 … 2, 70cm, 13cm | Choose the bands shown. The counter on the right gives "spots shown / spots received". |
+| **DXCC**, **Continents**, **CQ zone** | Prefixes or countries (e.g. `DL, F, !ON`; `!` = exclude), continents AF … SA, CQ zones (e.g. `14, 15-16`). The ✕ button clears them. |
+| **QO-100** button | In green: only the spots of the QO-100 satellite (downlink 10489.5 to 10490 MHz, or uplink 2400 to 2400.5 MHz), whatever their mode. Choosing another band switches it off. |
+| **❚❚** button | Pauses the list; the spots received meanwhile are added on resume. |
+| **Options** | **Newest on top** (otherwise at the bottom), **Colours**: red background = new DXCC, orange = new band, blue = new mode on this band (from the JTDX-ON log). **✕ All filters** removes every filter. |
+| Columns GMT, DX de, Freq, DX station, Mode, Comments, LoTW, Country | One spot per line. Above each column, a filter box (wildcards `*` and `?`, several patterns separated by commas, `!` in front = exclude; empty = no filter). **L** = LoTW user. The last 30 spots of the cluster are requested on connection, and the list keeps 500 lines. |
 | **Clear** button | Empties the list. |
 
 A click on a spot tunes the rig to it:

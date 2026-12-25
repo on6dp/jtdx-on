@@ -1,6 +1,6 @@
 # Guide d'utilisation de JTDX-ON
 
-Version 1.0.0-rc18 · 25 décembre 2026 · ON6DP
+Version 1.0.0-rc19 · 25 décembre 2026 · ON6DP
 
 Ce guide s'ouvre aussi dans JTDX-ON par la touche F1 (menu Aide).
 
@@ -227,9 +227,13 @@ Le menu **Voir › DXCluster…** ouvre la fenêtre. Cliquez **Connecter** : la 
 
 | Élément | Rôle |
 | --- | --- |
-| Cases **Afficher :** FT8, FT4, FT2, CW, SSB, RTTY, Autres | Choisissent les modes affichés. Chaque case se coche ou se décoche à tout moment. |
-| Case **QO-100** | Affiche ou cache les spots du satellite QO-100 (descente 10489,5 à 10490 MHz, ou montée 2400 à 2400,5 MHz), quel que soit leur mode. Les cases de modes ne s'appliquent pas à ces spots. |
-| Colonnes UTC, Fréq, DX, Mode, Spotteur, Commentaire | Un spot par ligne, le plus récent en haut. Les 30 derniers spots du cluster sont demandés à la connexion, et la liste garde 500 lignes. |
+| Boutons **Modes :** Tous, FT8, FT4, FT2, SSB, CW, RTTY, JTTY, Autres | Choisissent les modes affichés (en bleu). **Tous** (en vert) = aucun filtre de mode. |
+| Boutons **Bandes :** Toutes, 160 … 2, 70cm, 13cm | Choisissent les bandes affichées. Le compteur à droite donne « spots affichés / spots reçus ». |
+| **DXCC**, **Continents**, **Zone CQ** | Préfixes ou pays (ex. `DL, F, !ON` ; `!` = exclure), continents AF … SA, zones CQ (ex. `14, 15-16`). Le bouton ✕ les efface. |
+| Bouton **QO-100** | En vert : seulement les spots du satellite QO-100 (descente 10489,5 à 10490 MHz, ou montée 2400 à 2400,5 MHz), quel que soit leur mode. Choisir une autre bande l'éteint. |
+| Bouton **❚❚** | Met la liste en pause ; les spots reçus entre-temps s'ajoutent à la reprise. |
+| **Options** | **Plus récent en haut** (sinon en bas), **Couleurs** : fond rouge = nouveau DXCC, orange = nouvelle bande, bleu = nouveau mode sur cette bande (d'après le log de JTDX-ON). **✕ Tous les filtres** retire tous les filtres. |
+| Colonnes GMT, DX de, QRG, Station DX, Mode, Commentaires, LoTW, Pays | Un spot par ligne. Au-dessus de chaque colonne, un champ de filtre (jokers `*` et `?`, plusieurs motifs séparés par des virgules, `!` devant = exclure ; vide = pas de filtre). **L** = utilisateur LoTW. Les 30 derniers spots du cluster sont demandés à la connexion, et la liste garde 500 lignes. |
 | Bouton **Effacer** | Vide la liste. |
 
 Un clic sur un spot accorde le poste dessus :

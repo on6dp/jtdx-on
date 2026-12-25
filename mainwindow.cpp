@@ -1370,6 +1370,21 @@ MainWindow::MainWindow(bool multiple, QSettings * settings, QSharedMemory *shdme
             return found;
           }
         , this};
+    // what the log knows of a spotted station: country, worked before (new
+    // DXCC / band / mode) and LoTW user - for the colours and columns of the window
+    m_dxCluster->setSpotInfo ([this] (QString const& call, qint64 f, QString const& mode) {
+        DXClusterWindow::SpotInfo i;
+        QString country;
+        bool wb = true, wbBand = true, wbBandMode = true;
+        m_logBook.matchDXCC (call, country, wb, wbBand, double (f), QString {});
+        if (wb && !mode.isEmpty ()) {QString c2 = country; bool w2 = true; m_logBook.matchDXCC (call, c2, w2, wbBandMode, double (f), mode);}
+        i.country = country;
+        i.status = !wb ? 1 : !wbBand ? 2 : (!mode.isEmpty () && !wbBandMode) ? 3 : 0;
+        QString lotw;
+        m_logBook.getLOTW (call, lotw);
+        i.lotw = !lotw.isEmpty ();
+        return i;
+      });
     auto dxClusterAction = new QAction {tr ("DX Cluster..."), this};
     dxClusterAction->setMenuRole (QAction::NoRole);
     ui->menuView->addAction (dxClusterAction);

@@ -8785,4 +8785,143 @@ soundcard changes</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
+<context>
+    <name>DXClusterWindow</name>
+    <message>
+        <source>DX cluster: choose one in the list, or type &quot;host:port&quot;. Empty = the cluster of Settings &gt; Reporting.</source>
+        <translation>DXCluster: kies er een uit de lijst, of typ &quot;host:poort&quot;. Leeg = de cluster van Instellingen › Rapportage.</translation>
+    </message>
+    <message>
+        <source>Pause / resume the list (the spots received meanwhile are added on resume)</source>
+        <translation>Pauze / hervatten van de lijst (de spots die intussen binnenkomen worden bij hervatten toegevoegd)</translation>
+    </message>
+    <message>
+        <source>Only the spots on the QO-100 satellite (10489.5 - 10490 MHz downlink or 2400 - 2400.5 MHz uplink), whatever their mode. Click again for all the spots.</source>
+        <translation>Alleen de spots op de QO-100-satelliet (downlink 10489,5 - 10490 MHz of uplink 2400 - 2400,5 MHz), ongeacht hun mode. Opnieuw klikken voor alle spots.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Alle</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Andere</translation>
+    </message>
+    <message>
+        <source>All bands</source>
+        <translation>Alle</translation>
+    </message>
+    <message>
+        <source>Prefixes of the DX station or names of countries, separated by commas; ! in front = exclude</source>
+        <translation>Prefixen van het DX-station of landnamen, gescheiden door komma's; ! ervoor = uitsluiten</translation>
+    </message>
+    <message>
+        <source>CQ zones of the DX station: numbers and ranges separated by commas</source>
+        <translation>CQ-zones van het DX-station: nummers en bereiken gescheiden door komma's</translation>
+    </message>
+    <message>
+        <source>Clear DXCC, continents and CQ zone</source>
+        <translation>DXCC, continenten en CQ-zone wissen</translation>
+    </message>
+    <message>
+        <source>Newest on top</source>
+        <translation>Nieuwste bovenaan</translation>
+    </message>
+    <message>
+        <source>Colours</source>
+        <translation>Kleuren</translation>
+    </message>
+    <message>
+        <source>All filters</source>
+        <translation>Alle filters</translation>
+    </message>
+    <message>
+        <source>Remove every filter: modes, bands, DXCC, continents, CQ zone, column filters and QO-100</source>
+        <translation>Alle filters weg: modes, banden, DXCC, continenten, CQ-zone, kolomfilters en QO-100</translation>
+    </message>
+    <message>
+        <source>DX de</source>
+        <translation>DX de</translation>
+    </message>
+    <message>
+        <source>DX station</source>
+        <translation>DX-station</translation>
+    </message>
+    <message>
+        <source>Comments</source>
+        <translation>Commentaar</translation>
+    </message>
+    <message>
+        <source>Country</source>
+        <translation>Land</translation>
+    </message>
+    <message>
+        <source>Freq</source>
+        <translation>QRG</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Mode</translation>
+    </message>
+    <message>
+        <source>Column filter: wildcards * and ?, several patterns separated by commas, ! in front = exclude. Empty = no filter.</source>
+        <translation>Kolomfilter: jokers * en ?, meerdere patronen gescheiden door komma's, ! ervoor = uitsluiten. Leeg = geen filter.</translation>
+    </message>
+    <message>
+        <source>Modes:</source>
+        <translation>Modes:</translation>
+    </message>
+    <message>
+        <source>Bands:</source>
+        <translation>Banden:</translation>
+    </message>
+    <message>
+        <source>Continents:</source>
+        <translation>Continenten:</translation>
+    </message>
+    <message>
+        <source>CQ zone:</source>
+        <translation>CQ-zone:</translation>
+    </message>
+    <message>
+        <source>Options:</source>
+        <translation>Opties:</translation>
+    </message>
+    <message>
+        <source>New DXCC</source>
+        <translation>Nieuw DXCC</translation>
+    </message>
+    <message>
+        <source>New band</source>
+        <translation>Nieuwe band</translation>
+    </message>
+    <message>
+        <source>New mode</source>
+        <translation>Nieuwe mode</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;L&lt;/b&gt; = LoTW user. A click on a spot tunes the rig.</source>
+        <translation>&lt;b&gt;L&lt;/b&gt; = LoTW-gebruiker. Een klik op een spot stemt de TRX af.</translation>
+    </message>
+    <message>
+        <source>Choose a DX cluster in the list, or in the Reporting tab of the settings</source>
+        <translation>Kies een DXCluster in de lijst, of in het tabblad Rapportage van de instellingen</translation>
+    </message>
+    <message>
+        <source>LoTW user</source>
+        <translation>LoTW-gebruiker</translation>
+    </message>
+    <message>
+        <source>New band for this DXCC</source>
+        <translation>Nieuwe band voor dit DXCC</translation>
+    </message>
+    <message>
+        <source>New mode on this band for this DXCC</source>
+        <translation>Nieuwe mode op deze band voor dit DXCC</translation>
+    </message>
+    <message>
+        <source>%1 / %2 spots</source>
+        <translation>%1 / %2 spots</translation>
+    </message>
+</context>
 </TS>
