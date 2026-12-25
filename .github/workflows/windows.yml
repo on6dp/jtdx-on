@@ -179,10 +179,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RELEASE_INPUT: ${{ inputs.release }}
         run: |
-          # ON6DP: a tag with -rc is published as a pre-release; installer attached too.
+          # ON6DP: every version is published as a normal release ("latest"), titled
+          # "JTDX-ON 1.19" for the tag v1.19; installer attached too.
           # Started by hand with a release tag, the tag is created on this commit.
           TAG="${RELEASE_INPUT:-$GITHUB_REF_NAME}"
-          PRE=""; case "$TAG" in *-rc*|*-beta*) PRE="--prerelease";; esac
+          PRE="--latest"
           cat > notes.md <<'NOTES'
           **Windows 10 / 11 (64-bit)**
 
@@ -196,6 +197,6 @@ jobs:
           See the [README](https://github.com/on6dp/jtdx-on#readme) for what JTDX-ON adds. / Voir le README pour les nouveautés.
           NOTES
           sed -i 's/^          //' notes.md
-          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --target "$GITHUB_SHA" --title "JTDX-ON $TAG" --notes-file notes.md $PRE
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --target "$GITHUB_SHA" --title "JTDX-ON ${TAG#v}" --notes-file notes.md $PRE
           FILES="$(ls JTDX-ON-*-windows-x64.zip JTDX-ON-*-windows-x64.zip.sha256 JTDX-ON-*-windows-x64-setup.exe 2>/dev/null)"
           gh release upload "$TAG" $FILES --clobber
