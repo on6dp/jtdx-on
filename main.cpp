@@ -35,6 +35,8 @@
 #include "SettingsGroup.hpp"
 #include "TraceFile.hpp"
 #include "mainwindow.h"
+#include "crashreport.h"
+#include <QTimer>
 #include "commons.h"
 #include "lib/init_random_seed.h"
 
@@ -368,6 +370,16 @@ int main(int argc, char *argv[])
               files_OK = a.installTranslator (&translator_from_files);
           }
         }
+        // ON6DP: a sudden stop of the program leaves a report in the log folder
+        // (JTDX-ON-crash.txt) instead of nothing at all
+        {
+          QDir log_dir {QStandardPaths::writableLocation (QStandardPaths::DataLocation)};
+          log_dir.mkpath (".");
+          crash_report_install (reinterpret_cast<wchar_t const *> (QDir::toNativeSeparators (log_dir.absoluteFilePath ("JTDX-ON-crash.txt")).utf16 ())
+                                , jtdxvu_version ().toLatin1 ().constData ());
+          crash_report_stage ("starting");
+        }
+
         // Create and initialize shared memory segment
         // Multiple instances: use rig_name as shared memory key
 
@@ -400,9 +412,19 @@ int main(int argc, char *argv[])
 
         MainWindow w(multiple, &settings, &mem_jtdxjt9, downSampleFactor, new QNetworkAccessManager {&a}, env);
         w.show();
+        crash_report_stage ("running");
+        // ON6DP: the build's own check of the crash report: a deliberate fault after so many seconds
+        if (auto const secs = env.value ("JTDXON_TEST_CRASH").toInt ())
+          {
+            QTimer::singleShot (1000 * secs, &w, [] {
+                volatile quintptr nowhere {8};
+                *reinterpret_cast<int *> (static_cast<quintptr> (nowhere)) = 1;
+              });
+          }
 
         QObject::connect (&a, SIGNAL (lastWindowClosed()), &a, SLOT (quit()));
         result = a.exec();
+        crash_report_stage ("closed");
         if (w.m_exitCode == 1337) result = 1337;
       }
       while(result==1337);

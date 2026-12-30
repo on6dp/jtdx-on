@@ -1,6 +1,6 @@
 # Guide d'utilisation de JTDX-ON
 
-Version 1.19 · 25 décembre 2026 · ON6DP
+Version 1.20 · 31 décembre 2026 · ON6DP
 
 Ce guide s'ouvre aussi dans JTDX-ON par la touche F1 (menu Aide).
 
@@ -8,7 +8,7 @@ Ce guide s'ouvre aussi dans JTDX-ON par la touche F1 (menu Aide).
 
 JTDX-ON est un programme de trafic en modes numériques à signaux faibles (FT8, FT4, FT2, JTTY et les autres modes de JTDX), pour Windows et Linux. Il est assemblé par Paul, ON6DP, et se télécharge sur [github.com/on6dp/jtdx-on](https://github.com/on6dp/jtdx-on/releases).
 
-Il part de JTDX-VU de Manoj, VU2CPL, lui-même construit sur JTDX 2.2.159 (UA3DJY et ES1JA) et sur WSJT-X (K1JT et le groupe WSJT). Tout ce que fait JTDX s'y retrouve. Ce guide décrit surtout ce qui s'y ajoute, dans sa version 1.0.0-rc15.
+Il part de JTDX-VU de Manoj, VU2CPL, lui-même construit sur JTDX 2.2.159 (UA3DJY et ES1JA) et sur WSJT-X (K1JT et le groupe WSJT). Tout ce que fait JTDX s'y retrouve. Ce guide décrit surtout ce qui s'y ajoute, dans sa version 1.20.
 
 Ce que JTDX-ON ajoute lui-même :
 
@@ -354,6 +354,8 @@ Le bouton **Enreg. Qso** enregistre à tout moment le QSO en cours. Un même ind
 
 Le serveur UDP primaire est la voie utilisée par la plupart des loggers (Swisslog, Log4OM, Logger32) et par les programmes d'aide comme GridTracker. Le numéro de port doit être le même dans JTDX-ON et dans le logger ; la notice du logger indique lequel. Un logger sans liaison directe peut toujours importer le fichier `wsjtx_log.adi`.
 
+Les valeurs d'origine sont le port 2237 pour le serveur UDP primaire, 2333 pour le second serveur UDP et 52001 pour le serveur TCP. Les trois voies n'envoient pas la même chose : un logger qui attend le format de WSJT-X ne reconnaît pas le texte ADIF du second serveur UDP. Ne cochez l'envoi vers le serveur TCP que si un programme écoute ce port ; sinon chaque QSO enregistré affiche un message d'erreur.
+
 ### SWISSLOG Web
 
 JTDX-ON envoie chaque QSO enregistré à SWISSLOG Web par Internet.
@@ -482,12 +484,15 @@ La plupart des pannes viennent de la liaison avec le poste. Le message d'erreur 
 | DXCluster : déconnexions répétées | Un autre programme est connecté avec le même indicatif | Mettre un identifiant avec un autre suffixe, par exemple `-7` |
 | SWISSLOG Web : « La clé est refusée » | Clé mal copiée ou remplacée | Recréer une clé dans SWISSLOG Web et la coller |
 | SWISSLOG Web : des QSO restent en attente | Pas d'Internet ou serveur injoignable | Ils partent tout seuls dès que le serveur répond |
+| « Le QSO n'a pas pu être envoyé au serveur TCP » | La case **Activer l'envoi vers le serveur TCP** est cochée et aucun programme n'écoute ce port | Décocher la case dans **Réglages › Report**, ou lancer le logger qui écoute ce port. Le QSO est de toute façon dans le log de JTDX-ON |
 | « Couldn't check for updates: HTTP 404 » | Version antérieure à la 1.0.0-rc7 | Installer à la main la dernière version |
 | Linux : port série inaccessible | Utilisateur hors du groupe `dialout` | `sudo usermod -aG dialout $USER`, puis rouvrir la session |
 
 ### Signaler un plantage
 
 Sous Windows, l'Observateur d'événements garde la trace d'un plantage. Ouvrez-le (touche Windows + R, puis `eventvwr`), allez dans **Journaux Windows › Application** et ouvrez la dernière ligne « Erreur » dont la source est « Application Error ». La ligne « Nom du module défaillant » indique où chercher : joignez-la à votre signalement, avec le numéro de version et le modèle du poste.
+
+Depuis la version 1.20, JTDX-ON écrit aussi lui-même un rapport quand il s'arrête sur une erreur. Une fenêtre indique l'emplacement du fichier : `JTDX-ON-crash.txt`, dans le dossier de données (**Dossier › Ouvrir le répertoire des logs**). Joignez ce fichier à votre signalement. Le décodeur (`jtdxonjt9.exe`) est arrêté par Windows en même temps que le programme, même après un plantage : il ne reste plus actif dans le Gestionnaire des tâches.
 
 ## Menu Aide et liens
 

@@ -278,6 +278,7 @@ if (WIN32)
   set (wsjt_CXXSRCS
     ${wsjt_CXXSRCS}
     killbyname.cpp
+    crashreport.cpp
     )
 
   set (wsjt_qt_CXXSRCS

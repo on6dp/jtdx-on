@@ -313,3 +313,46 @@ int killinfolder(const char *szName, const char *szDir)
   CloseHandle(snap);
   return stopped;
 }
+
+
+// ON6DP: as killinfolder, but only the processes whose parent is gone - the
+// decoders a JTDX-ON that crashed left behind. Those of a JTDX-ON that is
+// running (another profile) are left alone. A process id may have been given
+// to another program since: a real parent is older than its child.
+// Returns the number of processes stopped.
+int killorphansinfolder(const char *szName, const char *szDir)
+{
+  int stopped=0;
+  size_t dirLen=strlen(szDir);
+  HANDLE snap=CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS,0);
+  if(snap==INVALID_HANDLE_VALUE) return 0;
+  PROCESSENTRY32 pe;
+  pe.dwSize=sizeof(pe);
+  if(Process32First(snap,&pe)) {
+    do {
+      if(_stricmp(pe.szExeFile,szName)!=0) continue;
+      HANDLE h=OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION|PROCESS_TERMINATE,FALSE,pe.th32ProcessID);
+      if(!h) continue;
+      bool parentAlive=false;
+      HANDLE hp=OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION,FALSE,pe.th32ParentProcessID);
+      if(hp) {
+        DWORD code=0;
+        FILETIME pCreated,cCreated,ignore1,ignore2,ignore3;
+        if(GetExitCodeProcess(hp,&code) && code==STILL_ACTIVE
+           && GetProcessTimes(hp,&pCreated,&ignore1,&ignore2,&ignore3)
+           && GetProcessTimes(h,&cCreated,&ignore1,&ignore2,&ignore3)
+           && CompareFileTime(&pCreated,&cCreated)<=0) parentAlive=true;
+        CloseHandle(hp);
+      }
+      char path[MAX_PATH*2];
+      DWORD len=sizeof(path);
+      if(!parentAlive && QueryFullProcessImageNameA(h,0,path,&len) && len>dirLen
+         && _strnicmp(path,szDir,dirLen)==0 && (path[dirLen]=='\\' || path[dirLen]=='/')) {
+        if(TerminateProcess(h,0)) ++stopped;
+      }
+      CloseHandle(h);
+    } while(Process32Next(snap,&pe));
+  }
+  CloseHandle(snap);
+  return stopped;
+}

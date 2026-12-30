@@ -602,10 +602,16 @@ void CountryDat::load()
 QString CountryDat::find(const QString prefix)
 {
     QString pf = prefix.toUpper();
+    // ON6DP: the effective prefix is worked out once, on the first pass. It was
+    // done again each time the shortened prefix had the length of the call,
+    // and for a short call ending in /MM or /AM ("K1A/MM" becomes "1B1ABCD",
+    // which is longer) that never ended: the program hung.
+    bool first = true;
     while(!pf.isEmpty ())
   	{
         QString country = "";
-        if (pf.length() == prefix.length()) {
+        if (first) {
+            first = false;
              country = _data.value("="+pf,country);
             if (!country.isEmpty ())
                 return country;

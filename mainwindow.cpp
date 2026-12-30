@@ -71,6 +71,7 @@
 #include "flexpanel.h"
 #include "dxclusterwindow.h"
 #include "timecheck.h"
+#include "crashreport.h"
 #include "jttysettings.h"
 #include <QSignalBlocker>
 #include <QVBoxLayout>
@@ -1073,6 +1074,13 @@ MainWindow::MainWindow(bool multiple, QSettings * settings, QSharedMemory *shdme
       killinfolder ("jtdxonjt9.exe", ownDir.constData ());
       killinfolder ("jtdxjt9.exe", ownDir.constData ());
     }
+  else
+    {
+      // ON6DP: with a profile other instances may be running, each with its
+      // own decoder: only the decoders whose JTDX-ON is gone are stopped
+      QByteArray const ownDir = QDir::toNativeSeparators (m_appDir).toLocal8Bit ();
+      killorphansinfolder ("jtdxonjt9.exe", ownDir.constData ());
+    }
 #endif
 
 //  auto_tx_label->setText (m_autoTx ? "AutoTx Armed" : "AutoTx Disarmed");
@@ -1119,6 +1127,10 @@ MainWindow::MainWindow(bool multiple, QSettings * settings, QSharedMemory *shdme
   QProcessEnvironment new_env {m_env};
   new_env.insert  ("OMP_STACKSIZE", "10M");
   proc_jtdxjt9.setProcessEnvironment (new_env);
+  // ON6DP: a JTDX-ON that crashed left its decoder running. From now on Windows
+  // stops the decoder (and the SuperFox receiver) when JTDX-ON ends, however it ends.
+  connect (&proc_jtdxjt9, &QProcess::started, this, [this] {keep_with_parent (static_cast<unsigned long long> (proc_jtdxjt9.processId ()));});
+  connect (&m_sfrxProc, &QProcess::started, this, [this] {keep_with_parent (static_cast<unsigned long long> (m_sfrxProc.processId ()));});
   proc_jtdxjt9.start(QDir::toNativeSeparators (m_appDir) + QDir::separator () +
           "jtdxonjt9", jt9_args, QIODevice::ReadWrite | QIODevice::Unbuffered);
 
@@ -3321,6 +3333,7 @@ void MainWindow::subProcessError (QProcess * process, QProcess::ProcessError)
 
 void MainWindow::closeEvent(QCloseEvent * e)
 {
+  crash_report_stage ("closing");
   m_valid = false;              // suppresses subprocess errors
   if (m_dxCluster) m_dxCluster->saveState ();
   if (m_flexPanel) {

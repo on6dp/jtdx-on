@@ -148,6 +148,94 @@ jobs:
           test "$(grep -c 'K1JT' out.txt)" -ge 6
           cd .. && rm -rf sft
 
+      # ON6DP: the program as it is shipped is run on this machine. It must start
+      # and stay up; when it is stopped by force its decoder must go with it; a
+      # crash must leave a report; and a normal close must leave nothing behind.
+      # Pictures of the screen go to the branch ci-screenshots-windows.
+      - name: Run test
+        shell: pwsh
+        continue-on-error: true
+        env:
+          JTDXON_CRASH_QUIET: 1
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $exe = Join-Path (Get-Location) "stage\bin\jtdx.exe"
+          $report = Join-Path $env:LOCALAPPDATA "JTDX-ON\JTDX-ON-crash.txt"
+          $shots = Join-Path (Get-Location) "winshots"
+          New-Item -ItemType Directory -Force $shots | Out-Null
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          function Shot($name) {
+            try {
+              $b = [System.Windows.Forms.SystemInformation]::VirtualScreen
+              $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+              $g = [System.Drawing.Graphics]::FromImage($bmp)
+              $g.CopyFromScreen($b.Left, $b.Top, 0, 0, $bmp.Size)
+              $bmp.Save((Join-Path $shots "$name.png"))
+              $g.Dispose(); $bmp.Dispose()
+            } catch { Write-Host "no picture: $_" }
+          }
+          function Running($name) { @(Get-Process -Name $name -ErrorAction SilentlyContinue).Count }
+          function WaitFor($name, $want, $secs) {
+            for ($i = 0; $i -lt $secs; $i++) { if ((Running $name) -eq $want) { return $true }; Start-Sleep 1 }
+            return $false
+          }
+          function Sweep { Get-Process -Name jtdx, jtdxonjt9 -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue; Start-Sleep 2 }
+          $fail = 0
+
+          Write-Host "== 1. start, then stop by force: the decoder must go too"
+          $p = Start-Process -FilePath $exe -PassThru
+          if (-not (WaitFor "jtdxonjt9" 1 60)) { Write-Host "FAIL: the decoder did not start"; $fail++ }
+          Start-Sleep 20
+          Shot "1-running"
+          Write-Host "jtdx: $(Running 'jtdx')  jtdxonjt9: $(Running 'jtdxonjt9')"
+          if ((Running "jtdx") -ne 1) { Write-Host "FAIL: the program is not running"; $fail++ }
+          Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
+          if (WaitFor "jtdxonjt9" 0 10) { Write-Host "ok: the decoder stopped with the program" } else { Write-Host "FAIL: the decoder was left running"; $fail++ }
+          Sweep
+
+          Write-Host "== 2. a crash: a report must be written and the decoder must go"
+          Remove-Item $report -ErrorAction SilentlyContinue
+          $env:JTDXON_TEST_CRASH = "20"
+          $p = Start-Process -FilePath $exe -PassThru
+          Remove-Item Env:JTDXON_TEST_CRASH
+          Start-Sleep 5
+          if (WaitFor "jtdx" 0 90) { Write-Host "ok: the program stopped" } else { Write-Host "FAIL: the program is still running"; $fail++ }
+          if (WaitFor "jtdxonjt9" 0 10) { Write-Host "ok: the decoder stopped with the program" } else { Write-Host "FAIL: the decoder was left running"; $fail++ }
+          if (Test-Path $report) {
+            Get-Content $report
+            if (Select-String -Path $report -Pattern "jtdx\.exe \+ 0x" -Quiet) { Write-Host "ok: the report names the place" } else { Write-Host "FAIL: no place in the report"; $fail++ }
+          } else { Write-Host "FAIL: no report at $report"; $fail++ }
+          Sweep
+
+          Write-Host "== 3. a normal close: nothing left behind, no report"
+          Remove-Item $report -ErrorAction SilentlyContinue
+          $p = Start-Process -FilePath $exe -PassThru
+          WaitFor "jtdxonjt9" 1 60 | Out-Null
+          Start-Sleep 20
+          $p.Refresh()
+          Write-Host "main window: '$($p.MainWindowTitle)'"
+          Shot "3-before-close"
+          [void] $p.CloseMainWindow()
+          if (WaitFor "jtdx" 0 40) { Write-Host "ok: the program closed" } else { Write-Host "FAIL: the program is still there after the close"; $fail++; Shot "3-not-closed" }
+          if (WaitFor "jtdxonjt9" 0 10) { Write-Host "ok: no decoder left" } else { Write-Host "FAIL: a decoder was left running"; $fail++ }
+          if (Test-Path $report) { Write-Host "FAIL: the program crashed while closing"; Get-Content $report; $fail++ } else { Write-Host "ok: no crash report" }
+          Sweep
+
+          try {
+            Push-Location $shots
+            git init -q -b ci-screenshots-windows
+            git config user.name "github-actions"
+            git config user.email "github-actions@users.noreply.github.com"
+            git add .
+            git commit -q -m "screenshots of $($env:GITHUB_SHA.Substring(0,7))"
+            git push -q -f "https://x-access-token:$($env:GH_TOKEN)@github.com/$($env:GITHUB_REPOSITORY)" ci-screenshots-windows
+            Pop-Location
+          } catch { Write-Host "pictures not published: $_" }
+          Remove-Item -Recurse -Force $shots -ErrorAction SilentlyContinue
+
+          if ($fail) { Write-Host "::warning::Run test: $fail failure(s)"; exit 1 }
+          Write-Host "Run test: all good"
+
       - name: Package
         run: |
           mv stage "JTDX-ON-$VER-windows-x64"

@@ -284,7 +284,10 @@ void LogQSO::accept()
                  Qt::endl;
 #endif
  }
-      JTDXMessageBox::critical_message(0, "", "TCP QSO data transfer: " + socket.errorString());
+      // ON6DP: say where it was sent, that the QSO itself is safe and what to do
+      JTDXMessageBox::critical_message (0, "", tr ("The QSO could not be sent to the TCP server %1, port %2: %3")
+                                        .arg (m_tcp_server_name).arg (m_tcp_server_port).arg (socket.errorString ())
+                                        , tr ("The QSO is saved in the JTDX-ON log all the same. Start the logging program that listens on this port, or untick \"Enable sending to TCP server\" in Settings > Reporting."));
     }
     if(fopen) f2.close();
   }

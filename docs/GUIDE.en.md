@@ -1,6 +1,6 @@
 # JTDX-ON user guide
 
-Version 1.19 · 25 December 2026 · ON6DP
+Version 1.20 · 31 December 2026 · ON6DP
 
 This guide also opens inside JTDX-ON with the F1 key (Help menu).
 
@@ -8,7 +8,7 @@ This guide also opens inside JTDX-ON with the F1 key (Help menu).
 
 JTDX-ON is a program for weak-signal digital modes (FT8, FT4, FT2, JTTY and the other JTDX modes), for Windows and Linux. It is put together by Paul, ON6DP, and is downloaded from [github.com/on6dp/jtdx-on](https://github.com/on6dp/jtdx-on/releases).
 
-It starts from JTDX-VU by Manoj, VU2CPL, itself built on JTDX 2.2.159 (UA3DJY and ES1JA) and on WSJT-X (K1JT and the WSJT group). Everything JTDX does is still there. This guide mainly describes what is added, as of version 1.0.0-rc15.
+It starts from JTDX-VU by Manoj, VU2CPL, itself built on JTDX 2.2.159 (UA3DJY and ES1JA) and on WSJT-X (K1JT and the WSJT group). Everything JTDX does is still there. This guide mainly describes what is added, as of version 1.20.
 
 What JTDX-ON adds itself:
 
@@ -354,6 +354,8 @@ The **Log QSO** button logs the current QSO at any time. Automatic logging does 
 
 The primary UDP server is the route used by most loggers (Swisslog, Log4OM, Logger32) and by helper programs such as GridTracker. The port number must be the same in JTDX-ON and in the logger; the logger's manual says which one. A logger without a direct link can always import the file `wsjtx_log.adi`.
 
+The original values are port 2237 for the primary UDP server, 2333 for the second UDP server and 52001 for the TCP server. The three routes do not send the same thing: a logger that expects the WSJT-X format does not recognise the ADIF text of the second UDP server. Tick the sending to the TCP server only if a program listens on that port; otherwise every logged QSO shows an error message.
+
 ### SWISSLOG Web
 
 JTDX-ON sends every logged QSO to SWISSLOG Web over the Internet.
@@ -482,12 +484,15 @@ Most failures come from the link to the rig. The Hamlib error message tells at w
 | DX Cluster: repeated disconnections | Another program is connected with the same callsign | Use a login with another suffix, for example `-7` |
 | SWISSLOG Web: "The key is refused" | Key copied wrongly or replaced | Create a new key in SWISSLOG Web and paste it |
 | SWISSLOG Web: QSOs stay waiting | No Internet or server unreachable | They go out by themselves as soon as the server answers |
+| "The QSO could not be sent to the TCP server" | **Enable sending to TCP server** is ticked and no program listens on that port | Untick the box in **Settings › Reporting**, or start the logger that listens on that port. The QSO is in the JTDX-ON log in any case |
 | "Couldn't check for updates: HTTP 404" | Version older than 1.0.0-rc7 | Install the latest version by hand |
 | Linux: serial port not accessible | User not in the `dialout` group | `sudo usermod -aG dialout $USER`, then log in again |
 
 ### Reporting a crash
 
 Under Windows, the Event Viewer keeps a trace of a crash. Open it (Windows key + R, then `eventvwr`), go to **Windows Logs › Application** and open the latest "Error" line whose source is "Application Error". The line "Faulting module name" tells where to look: attach it to your report, with the version number and the rig model.
+
+From version 1.20 on, JTDX-ON also writes a report itself when it stops on an error. A window tells where the file is: `JTDX-ON-crash.txt`, in the data folder (**File › Open log directory**). Attach this file to your report. The decoder (`jtdxonjt9.exe`) is stopped by Windows together with the program, even after a crash: it no longer stays behind in the Task Manager.
 
 ## Help menu and links
 

@@ -3026,6 +3026,14 @@ Erreur : %2 - %3</translation>
         <source>Cannot open &quot;%1&quot; for append: %2</source>
         <translation>Ne peut pas ouvrir &quot;%1&quot; pour l&apos;annexe : %2</translation>
     </message>
+    <message>
+        <source>The QSO could not be sent to the TCP server %1, port %2: %3</source>
+        <translation>Le QSO n&apos;a pas pu être envoyé au serveur TCP %1, port %2 : %3</translation>
+    </message>
+    <message>
+        <source>The QSO is saved in the JTDX-ON log all the same. Start the logging program that listens on this port, or untick &quot;Enable sending to TCP server&quot; in Settings &gt; Reporting.</source>
+        <translation>Le QSO est tout de même enregistré dans le log de JTDX-ON. Lancez le programme de log qui écoute ce port, ou décochez « Activer l&apos;envoi vers le serveur TCP » dans Réglages &gt; Report.</translation>
+    </message>
 </context>
 <context>
     <name>DisplayText</name>
