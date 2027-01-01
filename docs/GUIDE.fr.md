@@ -1,6 +1,6 @@
 # Guide d'utilisation de JTDX-ON
 
-Version 1.20 · 31 décembre 2026 · ON6DP
+Version 1.20 · 1er janvier 2027 · ON6DP
 
 Ce guide s'ouvre aussi dans JTDX-ON par la touche F1 (menu Aide).
 

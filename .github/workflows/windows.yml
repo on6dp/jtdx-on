@@ -148,6 +148,17 @@ jobs:
           test "$(grep -c 'K1JT' out.txt)" -ge 6
           cd .. && rm -rf sft
 
+      # ON6DP: the functions of jtdx.exe with their addresses, kept with the
+      # pictures on the branch ci-screenshots-windows: they turn the
+      # "jtdx.exe + 0x..." lines of a crash report into function names
+      - name: Symbols
+        continue-on-error: true
+        run: |
+          mkdir -p winshots
+          nm -n -C --defined-only build/jtdx.exe | grep -i ' [tT] ' | gzip -9 > "winshots/jtdx-$VER.sym.gz"
+          objdump -p build/jtdx.exe | grep -i ImageBase > "winshots/jtdx-$VER.imagebase.txt" || true
+          ls -l winshots
+
       # ON6DP: the program as it is shipped is run on this machine. It must start
       # and stay up; when it is stopped by force its decoder must go with it; a
       # crash must leave a report; and a normal close must leave nothing behind.
@@ -164,6 +175,7 @@ jobs:
           $shots = Join-Path (Get-Location) "winshots"
           New-Item -ItemType Directory -Force $shots | Out-Null
           Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          Add-Type -Namespace Win -Name U -MemberDefinition '[DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr FindWindow(string cls, string title); [DllImport("user32.dll")] public static extern bool PostMessage(IntPtr h, uint msg, IntPtr w, IntPtr l);'
           function Shot($name) {
             try {
               $b = [System.Windows.Forms.SystemInformation]::VirtualScreen
@@ -215,6 +227,15 @@ jobs:
           $p.Refresh()
           Write-Host "main window: '$($p.MainWindowTitle)'"
           Shot "3-before-close"
+          # this machine has no sound card: the error boxes about it (title "JTDX-ON") are closed first, a box up stops the close
+          for ($i = 0; $i -lt 10; $i++) {
+            $h = [Win.U]::FindWindow([NullString]::Value, "JTDX-ON")
+            if ($h -eq [IntPtr]::Zero) { break }
+            [void] [Win.U]::PostMessage($h, 0x10, [IntPtr]::Zero, [IntPtr]::Zero)
+            Start-Sleep 2
+          }
+          Shot "3-boxes-closed"
+          $p.Refresh()
           [void] $p.CloseMainWindow()
           if (WaitFor "jtdx" 0 40) { Write-Host "ok: the program closed" } else { Write-Host "FAIL: the program is still there after the close"; $fail++; Shot "3-not-closed" }
           if (WaitFor "jtdxonjt9" 0 10) { Write-Host "ok: no decoder left" } else { Write-Host "FAIL: a decoder was left running"; $fail++ }
@@ -222,16 +243,18 @@ jobs:
           Sweep
 
           try {
-            Push-Location $shots
-            git init -q -b ci-screenshots-windows
-            git config user.name "github-actions"
-            git config user.email "github-actions@users.noreply.github.com"
-            git add .
-            git commit -q -m "screenshots of $($env:GITHUB_SHA.Substring(0,7))"
-            git push -q -f "https://x-access-token:$($env:GH_TOKEN)@github.com/$($env:GITHUB_REPOSITORY)" ci-screenshots-windows
-            Pop-Location
+            $url = "https://x-access-token:$($env:GH_TOKEN)@github.com/$($env:GITHUB_REPOSITORY)"
+            $repo = Join-Path (Get-Location) "winrepo"
+            git clone -q --depth 1 --branch ci-screenshots-windows $url $repo 2>$null
+            if (-not (Test-Path (Join-Path $repo ".git"))) { New-Item -ItemType Directory -Force $repo | Out-Null; git -C $repo init -q -b ci-screenshots-windows }
+            Copy-Item (Join-Path $shots "*") $repo -Force
+            git -C $repo config user.name "github-actions"
+            git -C $repo config user.email "github-actions@users.noreply.github.com"
+            git -C $repo add .
+            git -C $repo commit -q -m "pictures and symbols of $($env:GITHUB_SHA.Substring(0,7))"
+            git -C $repo push -q $url ci-screenshots-windows
           } catch { Write-Host "pictures not published: $_" }
-          Remove-Item -Recurse -Force $shots -ErrorAction SilentlyContinue
+          Remove-Item -Recurse -Force $shots, (Join-Path (Get-Location) "winrepo") -ErrorAction SilentlyContinue
 
           if ($fail) { Write-Host "::warning::Run test: $fail failure(s)"; exit 1 }
           Write-Host "Run test: all good"
